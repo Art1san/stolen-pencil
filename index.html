@@ -989,7 +989,7 @@ function movePlat(q,dx,dy){
   if(!q.off){const t=q.y,over=(x,p=6)=>x>q.x-p&&x<q.x+q.w+p;
     for(const e of [P,...E,...pals])if(!e.dead&&over(e.x)&&(e.ground?e.y>t-44&&e.y<t+4:e.spawn>0&&abs(e.y-t)<4)){e.x+=dx;e.y+=live&&e.y<t-3&&(e.y-TOP)%CS<.01&&DEN[matAt(e.x,e.y+3)]>7?my*CS:dy}
     for(const b of B)if(!b.held&&abs(b.y-t)<b.rad+48&&b.x>q.x-b.rad&&b.x<q.x+q.w+b.rad&&b.pts.some(p=>{const w=wp(b,p);return over(w.x,0)&&w.y>t-(b.sleep?46:9)&&w.y<t+19})){b.x+=dx;b.y+=dy;b.sx+=dx;b.sy+=dy}
-    if(!pencil.by&&over(pencil.x,0)&&abs(pencil.y-t+8)<3){pencil.x+=dx;pencil.y+=dy}}
+    if(!pencil.by&&over(pencil.x,0)&&(abs(pencil.y-t+8)<3||pencil.pow&&pencil.y<t&&pencil.y>t-168)){pencil.x+=dx;pencil.y+=dy}}
   q.x+=dx;q.y+=dy;if(q.off)return;
   if(!mx&&!my&&a.x1===b.x1&&a.y1===b.y1)return;
   setPlat(q,false);
@@ -1528,6 +1528,10 @@ function stepPencil(dt){
   p.vy+=GR*.7*dt;const oy=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.w*dt;
   if(p.x<XL+14||p.x>XR-14){p.vx*=-.6;p.x=clamp(p.x,XL+14,XR-14)}
   let g=p.y>FLOOR-8?FLOOR-8:0;for(const q of PLAT)if(!q.off&&p.x>q.x&&p.x<q.x+q.w&&oy<=q.y-7&&p.y>=q.y-8)g=q.y-8;
+  /* it lies on top of loose material, works its way up when buried, and comes out above a ledge it is packed under */
+  const was=p.pow,pt=live&&p.vy>=0?powTop(p.x,oy-7,p.y+8):null;p.pow=0;
+  if(pt!==null){const y=max(pt-8,oy-2.4);if(!g||y<g){g=y;p.pow=1}}
+  if(was&&p.vy>=0)for(const q of PLAT)if(!q.off&&p.x>q.x&&p.x<q.x+q.w&&oy>q.y-7&&oy<q.y+q.h+6){g=max(q.y-8,oy-2.4);p.pow=1}
   if(g){p.y=g;p.vy*=-.35;p.vx*=.7;p.w*=.5;if(abs(p.vy)<60){p.vy=0;p.w=0;p.a=0;p.vx*=.8}}
   if(p.cd<0){
     if(!P.dead&&hypot(P.x-p.x,P.y-36-p.y)<48){p.by=P;P.grip=26;snd('pop');say(P.x,P.y-100,'Got it!',COL.hero);return}
