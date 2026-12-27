@@ -222,6 +222,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
   .gtop{gap:12px;padding:12px 14px}.gtop h2{font-size:32px;gap:8px}.gtop h2 svg{width:30px;height:30px}
   .gmain{grid-template-columns:35% minmax(0,1fr)}
   .glead{padding:18px}.gbody{padding:16px 18px}.glead h3{font-size:32px}.glead p{font-size:16px}
+  .gduo{flex-direction:column;gap:8px}#guide .ghow{width:100px}
   .gart,.gart.pairart{width:76px}.gart.pairart b{font-size:17px}
   #guide .grow{gap:7px;padding:8px}.gmini{width:30px;height:30px}.gmini svg{width:27px;height:27px}
   .grow b{font-size:15px}.gfoot{padding:7px}.gfacts{gap:10px 16px}
@@ -245,12 +246,17 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
   .gfind{order:0;width:42%;height:34px;min-width:110px}#guide .gclose{width:32px;height:32px}
   #guide .gcat{padding:6px 2px;flex-direction:row;font-size:13px}.gcat span{display:none}
   .gfoot{padding:2px 6px}.gfoot span{font-size:12px}
+  .glead:has(.gduo){padding:10px 16px}.glead:has(.gduo) h3{margin:2px 0 4px;font-size:28px}.glead:has(.gduo) p{font-size:15px}.gduo{flex-direction:row;gap:10px}#guide .ghow{width:92px}.gduo .gart{width:62px}
   #guide .gmobile{margin:4px 10px;padding:5px}
 }
 @media(max-width:390px){.open-wide small{font-size:12px}.gtop h2{font-size:25px}}
 .gbody>section:first-child{margin-top:0}.gcheck{flex:none}.gcat,.grow,.gchips button{overflow-wrap:anywhere}.gbody,.glead{-webkit-user-select:text;user-select:text}
 #guide .gcat{font-size:15px;gap:6px}
 .gchips button{word-break:normal}
+/* the small moving drawing beside the picture on each drawing's page */
+.gduo{flex:none;display:flex;align-items:center;gap:14px}#guide .ghow{width:128px;border-radius:8px}.ghow svg{width:100%;height:auto;overflow:visible}
+.gghost{stroke:#b3b0cc;stroke-width:5;stroke-dasharray:1 14}.gland{stroke-width:7}.gdone{transform-origin:180px 85px}
+.gdot circle{fill:var(--desk);stroke-width:5}.gdot text{font:800 25px/1 system-ui,sans-serif;fill:var(--ink);stroke:none;text-anchor:middle}.gpen{stroke-width:2.4}
 /* pages you have not found yet */
 .unk svg{filter:brightness(0);opacity:.72}.gart.unk{border:3px dashed #8b88a8}
 .gchips .gmore{color:var(--muted);font-size:14px;line-height:1.3;padding:8px 2px}
@@ -810,14 +816,17 @@ function bowOf(ss){
   if(ss.length===2)for(const [c,s] of [ss,[ss[1],ss[0]]]){const lc=strokeLen(c),ls=strokeLen(s),a=c[0],b=c[c.length-1],p=s[0],q=s[s.length-1],ch=hypot(a.x-b.x,a.y-b.y),e=max(30,ch*.25);
     if(hypot(p.x-q.x,p.y-q.y)>ls*.9&&isCurve(c,lc)&&min(max(hypot(a.x-p.x,a.y-p.y),hypot(b.x-q.x,b.y-q.y)),max(hypot(a.x-q.x,a.y-q.y),hypot(b.x-p.x,b.y-p.y)))<e)return{mid:middle(a,b),belly:furthest(c,a,b).q}}
   if(ss.length!==1||!isClosed(ss[0]))return null;
-  const s=resample(ss[0],strokeLen(ss[0])/40),n=s.length,at=i=>s[i%n];
-  const run=(from,to)=>{let best=0,o=0;for(let i=from;i<to;i++)for(let k=best+1;k<n*.6&&(to===n||i+k<=to);k++){const a=at(i),b=at(i+k),l=hypot(a.x-b.x,a.y-b.y);let ok=l>k*strokeLen(ss[0])/40*.9;
-      for(let j=1;j<k&&ok;j++){const p=at(i+j);if(abs((b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x))/l>l*.05+1.5)ok=false}if(ok){best=k;o=i}else if(k>best+3)break}return[best,o]};
+  /* a neat D passes the strict look. A wobbly one gets a second, looser look, because the loose one alone misses some neat ones */
+  return dShape(ss[0],.05,1.05,.68)||dShape(ss[0],.07,1.2,.76)}
+function dShape(st,tol,cor,sec){
+  const s=resample(st,strokeLen(st)/40),n=s.length,at=i=>s[i%n];
+  const run=(from,to)=>{let best=0,o=0;for(let i=from;i<to;i++)for(let k=best+1;k<n*.6&&(to===n||i+k<=to);k++){const a=at(i),b=at(i+k),l=hypot(a.x-b.x,a.y-b.y);let ok=l>k*strokeLen(st)/40*.9;
+      for(let j=1;j<k&&ok;j++){const p=at(i+j);if(abs((b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x))/l>l*tol+1.5)ok=false}if(ok){best=k;o=i}else if(k>best+3)break}return[best,o]};
   const [k,o]=run(0,n);if(k<n*.31)return null;
   const a=at(o),b=at(o+k),l=hypot(a.x-b.x,a.y-b.y),arc=[];for(let i=o+k;i<=o+n;i++)arc.push(at(i));
   const {q,d}=furthest(arc,a,b);if(d<l*.2||d>l*.8)return null;
-  for(let i=5;i<arc.length-5;i++){const u=arc[i-3],v=arc[i],w=arc[i+3];let t=abs(atan2(w.y-v.y,w.x-v.x)-atan2(v.y-u.y,v.x-u.x));if(t>Math.PI)t=TAU-t;if(t>1.05)return null}
-  if(run(o+k,o+n)[0]>k*.68)return null;return{mid:middle(a,b),belly:q}}
+  for(let i=5;i<arc.length-5;i++){const u=arc[i-3],v=arc[i],w=arc[i+3];let t=abs(atan2(w.y-v.y,w.x-v.x)-atan2(v.y-u.y,v.x-u.x));if(t>Math.PI)t=TAU-t;if(t>cor)return null}
+  if(run(o+k,o+n)[0]>k*sec)return null;return{mid:middle(a,b),belly:q}}
 /* a zigzag or a coil that travels along */
 function isSpring(st,th){const s=resample(st);for(const t of [th,th+Math.PI/2]){const c=cos(t),d=sin(t),u=s.map(p=>p.x*c+p.y*d),v=s.map(p=>p.y*c-p.x*d),ru=max(...u)-min(...u),rv=max(...v)-min(...v);
     if(rv<18||rv<ru*.09||abs(u[u.length-1]-u[0])<ru*.7)continue;const n=turns(v,rv*.35);if(n>=4&&ru/n>rv*.13)return true}return false}
@@ -2857,6 +2866,55 @@ function stats(e){
 }
 const wash=e=>unk(e)?'#e9e7f1':drawings[e.icon]?.[0]||'#e4e6ff';
 $('gtabs').innerHTML=topics.map((name,i)=>'<button class="gcat" data-cat="'+i+'">'+name+' <span>'+guideEntries.filter(e=>e.cat===i).length+'</span></button>').join('');
+/* The simplest way to draw each item, 360 by 170 with the ground at 158. Each path is one line, in drawing order. t_draw.js checks that the game makes the right item from them */
+const SHOW={
+ blade:['M70 132L290 38'],
+ boomerang:['M108 132Q180 -42 252 132'],
+ shield:['M180 25a57 57 0 1 0 .1 0'],
+ bow:['M145 12V158C250 150 250 20 145 12'],
+ spring:['M72 116L108 52 144 116 180 52 216 116 252 52 288 116'],
+ spike:['M180 14L198 58 246 62 209 92 221 138 180 113 139 138 151 92 114 62 162 58 180 14'],
+ hammer:['M180 150V42','M128 42H232'],
+ club:['M100 118C130 0 170 30 180 85S235 165 260 52'],
+ ramp:['M85 155Q180 25 275 155'],
+ fan:['M180 20a40 40 0 1 0 .1 0','M180 102V155'],
+ gun:['M150 75a40 40 0 1 0 .1 0','M192 112H272']
+};
+function showHow(key){
+  const d=SHOW[key],two=d.length>1,starts=d.map(q=>q.match(/M([\d.]+) ([\d.]+)/));
+  return '<button class="ghow"><svg viewBox="50 -5 260 180" fill="none" stroke="#1a1830" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+    (/^(ramp|fan|gun)$/.test(key)?'<path class="gland" d="M62 164H298"/>':'')+
+    d.map(q=>'<path class="gghost" d="'+q+'"/>').join('')+'<g class="gdone">'+d.map(q=>'<path class="gline" d="'+q+'"/>').join('')+'</g>'+
+    starts.map(([,x,y],i)=>'<g class="gdot"><circle cx="'+x+'" cy="'+y+'" r="'+(two?17:12)+'"/>'+(two?'<text x="'+x+'" y="'+(+y+8)+'">'+(i+1)+'</text>':'')+'</g>').join('')+
+    '<g class="gpen"><path fill="#ffe6bd" d="M0 0 12-4.5v9z"/><path fill="#ffc917" d="M12-4.5h27v9H12z"/><path fill="#ff8fa8" d="M39-4.5h7v9h-7z"/></g></svg></button>';
+}
+/* plays the drawing on the open page. It stops by itself when the page changes or the book closes */
+function playHow(key){
+  const box=article.querySelector('.ghow');if(!box)return;
+  const all=q=>[...box.querySelectorAll(q)],lines=all('.gline'),dots=all('.gdot'),pen=box.querySelector('.gpen'),done=box.querySelector('.gdone');
+  const lens=lines.map(l=>l.getTotalLength()),plan=[];let end=.7;
+  lens.forEach((l,i)=>{if(i)end+=.45;const t=max(.6,l/300);plan.push([end,t]);end+=t});
+  const full=end+2.1,shut=lines.map((l,i)=>isClosed(Array.from({length:41},(_,k)=>l.getPointAtLength(lens[i]*k/40))));
+  const at=(i,p)=>lines[i].getPointAtLength(lens[i]*p);
+  function draw(t,still){
+    let tip=at(0,0);
+    lines.forEach((l,i)=>{const [a,n]=plan[i],p=still?1:clamp((t-a)/n,0,1),q=p*p*(3-2*p)*.5+p*.5;
+      l.style.visibility=p>0?'':'hidden';l.style.strokeDasharray=p<1?lens[i]*q+' 9999':'none';l.style.fill=p===1&&shut[i]&&key!=='bow'&&(still||t>end)?'#d7d5ea':'none';
+      if(p>0)tip=at(i,q);
+      if(p===1&&plan[i+1]&&t<plan[i+1][0]){const z=at(i+1,0),k=clamp((t-a-n)/.4,0,1),e=k*k*(3-2*k);tip={x:tip.x+(z.x-tip.x)*e,y:tip.y+(z.y-tip.y)*e-sin(k*Math.PI)*14}}
+    });
+    const pop=still?0:t-end,k=pop>0&&pop<.3?1+sin(pop/.3*Math.PI)*.12:1;
+    done.style.transform='scale('+k+')';done.style.strokeWidth=pop>0||still?13:10;
+    done.style.opacity=still?1:clamp((full-t)/.25,0,1);
+    pen.style.opacity=still?0:clamp(1-pop/.25,0,1);pen.setAttribute('transform','translate('+tip.x+' '+tip.y+') rotate(-48) scale(2)');
+    dots.forEach((g,i)=>g.style.opacity=still||t<plan[i][0]+.1?1:0);
+  }
+  let t=0,was=0,run=!calm;
+  const face=()=>{box.title=run?'Pause':'Play';box.setAttribute('aria-label','How to draw it. '+box.title+' the drawing')};
+  function tick(now1){if(!run||!box.isConnected||!fieldBook.open)return;t=(t+(was?min(.05,(now1-was)/1000):0))%full;was=now1;draw(t);requestAnimationFrame(tick)}
+  box.addEventListener('click',()=>{run=!run;was=0;face();if(run)requestAnimationFrame(tick)});
+  face();draw(0,!run);if(run)requestAnimationFrame(tick);
+}
 function renderArticle(e){
   if(unk(e)){
     article.innerHTML='<div class="glead"><div><div class="gkicker">'+(e.cat===1?'Enemy':'Interaction')+' · Not found yet</div><h3 id="gname" aria-label="Not found yet">???</h3><p>'+HUNT[e.id]+'</p></div>'+
@@ -2867,8 +2925,8 @@ function renderArticle(e){
   const reaction=e.cat===3,header=reaction?e.label:e.title;
   const subhead=reaction?e.tag+' · '+e.title:e.tag+' · '+e.label;
   const hero='<div class="glead"><div><div class="gkicker">'+subhead+'</div><h3 id="gname">'+header+'</h3><p>'+safeText(e.lead)+'</p></div>'+
-    '<div class="gart'+(e.pair?' pairart':'')+'" style="--wash:'+wash(e)+'">'+sketchIcon(e.icon)+
-    (e.pair?'<b aria-hidden="true">+</b>'+sketchIcon(e.pair):'')+'</div></div>';
+    (e.cat===4?'<div class="gduo">'+showHow(e.key):'')+'<div class="gart'+(e.pair?' pairart':'')+'" style="--wash:'+wash(e)+'">'+sketchIcon(e.icon)+
+    (e.pair?'<b aria-hidden="true">+</b>'+sketchIcon(e.pair):'')+'</div></div>'+(e.cat===4?'</div>':'');
   const facts=stats(e);
   const strip=facts.length?'<div class="gfacts">'+facts.map(([k,v])=>'<div><small>'+k+'</small><strong>'+safeText(String(v))+'</strong></div>').join('')+'</div>':'';
   const blocks=sections(e).map(([title,body,kind])=>'<section'+(kind==='tip'?' class="gtip"':kind==='level'?' class="livelevel"':'')+'><h4>'+safeText(title)+'</h4><p>'+safeText(body)+'</p></section>');
@@ -2883,7 +2941,7 @@ function renderArticle(e){
     blocks.push(chips('Related entries',links.filter(x=>x.cat!==3)));
   }else blocks.push(chips('Related entries',links));
   article.innerHTML=hero+'<div class="gbody">'+strip+blocks.join('')+'</div>';
-  article.scrollTop=0;
+  article.scrollTop=0;if(e.cat===4)playHow(e.key);
 }
 function showEntry(id){
   const i=matches.findIndex(e=>e.id===id);
