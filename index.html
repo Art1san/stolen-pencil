@@ -81,7 +81,7 @@ dt{font-weight:700}dd{margin:0}
 #btns .top{grid-column:1/-1;display:flex;justify-content:space-between;width:100%}
 #pad [data-k]{width:var(--b);height:var(--b);padding:0;border:3px solid var(--ink);border-radius:50%;background:var(--paper);box-shadow:0 4px 0 var(--ink);font-weight:700;font-size:13px;letter-spacing:-.02em;line-height:1;touch-action:none}
 #pad .big{width:var(--B);height:var(--B);font-size:17px;color:#fff}#pad [data-k=hit]{background:#d92a13;margin-top:14px}#pad [data-k=jump]{background:var(--hero);margin-bottom:14px}
-#pills{grid-area:slow;display:flex;gap:8px;justify-self:end}#pad .pill{width:auto;min-width:clamp(56px,19vw,84px);height:44px;border-radius:22px;padding:0 10px;pointer-events:auto}.land #pad .pill{min-width:84px}#pad [data-k=drop]{visibility:hidden}#pad.holding [data-k=drop]{visibility:visible}
+#pills{grid-area:slow;display:flex;gap:8px;justify-self:end}#pad .pill{width:auto;min-width:clamp(56px,19vw,84px);height:44px;border-radius:22px;padding:0 10px;pointer-events:auto}.land #pad .pill{min-width:84px}#pad [data-k=drop]{visibility:hidden}#pad.holding [data-k=drop]{visibility:visible}#pad.second [data-k=drop],#pad:not(.second) [data-k=alt]{display:none}#pad [data-k=alt]{background:#dfe7ff}#pad .wait{opacity:.5}
 #pad [data-k].act{background:var(--desk);color:var(--ink)}#pad [data-k].on{transform:translateY(4px);box-shadow:none}
 /* upright: a screen on top, the controls in the case below */
 .port{grid-template-rows:auto minmax(0,1fr) auto}
@@ -322,7 +322,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
         <dt>Right-drag</dt><dd data-t="Slow time and draw. Hold {draw} instead to draw more than one line."></dd>
         <dt>Shapes</dt><dd>A long line makes a blade, a curve a boomerang, a loop a shield. Try a D for a bow, a zigzag for a spring, a star for a spiked ball, a T for a hammer. A curve drawn on the ground is a ramp that turns bullets. Big drawings hit harder but slow you down. Tiny ones are weak.</dd>
         <dt data-t="{grab}"></dt><dd data-t="Grab, then throw at the cursor. To put it down: {drop}."></dd>
-        <dt data-t="{morph}"></dt><dd>Become the ink you picked. Press again to turn back.</dd>
+        <dt data-t="{morph}"></dt><dd data-t="Become the ink you picked. Press again to turn back. In a form your punches carry the ink, {alt} is a second attack and {grab} is a special move."></dd>
         <dt data-t="{inks}"></dt><dd>Pick an ink. The first three make objects. The rest pour: sand, water, fire, oil, gunpowder, lava, acid and ice.</dd>
         <dt data-t="{slot0}, {slot1}, {slot2}"></dt><dd>Save the drawing you're holding, then press again to draw it instantly. Hold to replace it.</dd>
         <dt>Points</dt><dd>You earn them for every wave you clear, and keep them when you lose. Spend them on Upgrades. Goals unlock more cards.</dd>
@@ -337,7 +337,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
         <dt>Shapes</dt><dd>A long line makes a blade, a curve a boomerang, a loop a shield. Try a D for a bow, a zigzag for a spring, a star for a spiked ball, a T for a hammer. A curve drawn on the ground is a ramp that turns bullets. Big drawings hit harder but slow you down. Tiny ones are weak.</dd>
         <dt>Grab</dt><dd>Pick up a drawing. While you hold it, this becomes Throw, and Drop appears by Slow.</dd>
         <dt>Slow</dt><dd>Tap for bullet time, tap again to stop. It drains stamina.</dd>
-        <dt>Morph</dt><dd>Become the ink you picked. Swipe the ink row for more.</dd>
+        <dt>Morph</dt><dd>Become the ink you picked. Swipe the ink row for more. In a form your punches carry the ink, Spray is a second attack and Grab becomes your special move.</dd>
         <dt>Boxes</dt><dd>Save the drawing you're holding, then tap to draw it again. Hold to replace it.</dd>
         <dt>Points</dt><dd>You earn them for every wave you clear, and keep them when you lose. Spend them on Upgrades. Goals unlock more cards.</dd>
         <dt>Yellow edge</dt><dd>In the air, push the stick down and tap Hit to stomp that panel</dd>
@@ -372,7 +372,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
 <div id="pad">
   <div id="stick" role="group" aria-label="Move"><i></i></div>
   <div id="btns"><div class="top"><button data-k="draw">Draw</button><button data-k="grab">Grab</button><button data-k="morph" id="morphb">Morph</button></div><button data-k="dash">Dash</button><button data-k="hit" class="big">Hit</button><button data-k="jump" class="big">Jump</button></div>
-  <div id="pills"><button data-k="guard" class="pill">Block</button><button data-k="drop" class="pill">Drop</button><button data-k="focus" class="pill">Slow</button></div>
+  <div id="pills"><button data-k="guard" class="pill">Block</button><button data-k="alt" class="pill">Spray</button><button data-k="drop" class="pill">Drop</button><button data-k="focus" class="pill">Slow</button></div>
   <div id="pow"><button data-k="swap" class="pill" hidden>Swap</button><button data-k="rub" class="pill" hidden>Rub out</button></div>
 </div>
 <dialog id="guide" aria-labelledby="gtitle">
@@ -649,7 +649,7 @@ function shock(x,y,r,d,skip){
 /* ---------- settings and keys ---------- */
 const ACTS=[
   ['kl','Move',[['left','Run left','KeyA ArrowLeft'],['right','Run right','KeyD ArrowRight'],['jump','Jump','KeyW Space ArrowUp'],['down','Down, melt','KeyS ArrowDown'],['dash','Dash, dodge','ShiftLeft ShiftRight']]],
-  ['kr','Fight and draw',[['guard','Block, parry','KeyX'],['hit','Hit','KeyJ','Left click'],['draw','Draw','KeyQ','Right-drag'],['grab','Grab, throw','KeyE'],['drop','Drop item','KeyB'],['swap','Swap drawing','KeyK'],['rub','Your own eraser','KeyL'],['morph','Become ink','KeyF'],['focus','Bullet time','KeyC']]],
+  ['kr','Fight and draw',[['guard','Block, parry','KeyX'],['hit','Hit','KeyJ','Left click'],['alt','Second attack in a form','KeyQ'],['draw','Draw','Tab','Right-drag'],['grab','Grab, throw, special move','KeyE'],['drop','Drop item','KeyB'],['swap','Swap drawing','KeyK'],['rub','Your own eraser','KeyL'],['morph','Become ink','KeyF'],['focus','Bullet time','KeyC']]],
   ['kl','Saved drawings',[['slot0','First','KeyZ'],['slot1','Second','KeyN'],['slot2','Third','KeyV']]],
   ['kr','Test mode',[['add','Add enemy','KeyT'],['fight','Fight back','KeyG'],['free','Unlimited','KeyY'],['ups','Upgrades','KeyU'],['clear','Clear all','KeyR']]],
   ['kl','Game',[['book','Encyclopedia','KeyH'],['pause','Pause','KeyP','Esc']]],
@@ -663,10 +663,12 @@ const NOKEY=/^(Escape|Control|Alt|Meta|OS|ContextMenu|F\d+$|PrintScreen|Unidenti
 try{const o=JSON.parse(localStorage.getItem('stolen-pencil-settings'));if(o){if(o.vol>=0&&o.vol<=100)opts.vol=+o.vol;opts.shake=o.shake!==false;opts.lefty=o.lefty===true;if(LEVELS[o.diff])opts.diff=o.diff;
   /* X was the second saved drawing before Block took it */
   if(o.binds&&!o.binds.guard&&o.binds.slot1?.[0]==='KeyX')o.binds.slot1=Object.values(o.binds).flat().includes('KeyN')?o.binds.slot1.slice(1):['KeyN',...o.binds.slot1.slice(1)];
+  /* Q was the draw key before the second attack took it */
+  if(o.binds&&!o.binds.alt&&Array.isArray(o.binds.draw)&&o.binds.draw.includes('KeyQ')){const used=Object.values(o.binds).flat(),t=['Tab','KeyO','KeyI','KeyM'].find(c=>!used.includes(c));o.binds.alt=['KeyQ'];o.binds.draw=[...(t?[t]:[]),...o.binds.draw.filter(c=>c!=='KeyQ')]}
   const seen=new Set();if(o.binds)for(const id of Object.keys(binds).sort((a,b)=>Array.isArray(o.binds[b])-Array.isArray(o.binds[a])))if(Array.isArray(o.binds[id]))binds[id]=o.binds[id].filter(c=>typeof c==='string'&&/^\w{1,24}$/.test(c)&&!NOKEY.test(c)&&!seen.has(c)&&seen.add(c)).slice(0,3);else binds[id]=binds[id].filter(c=>!seen.has(c)&&seen.add(c));
   if(o.binds&&!binds.guard.length&&!o.binds.guard&&!seen.has('KeyN'))binds.guard=['KeyN']
   /* keys saved before these two existed: use a free one if theirs is taken */
-  ;if(o.binds)for(const id in NEEDS)if(!o.binds[id]&&!binds[id].length){const c=['KeyM','KeyO','KeyI'].find(c=>!Object.values(binds).flat().includes(c));if(c)binds[id]=[c]}
+  ;if(o.binds)for(const id of ['alt',...Object.keys(NEEDS)])if(!o.binds[id]&&!binds[id].length){const c=['KeyM','KeyO','KeyI'].find(c=>!Object.values(binds).flat().includes(c));if(c)binds[id]=[c]}
 }}catch{}
 const saveOpts=()=>{try{localStorage.setItem('stolen-pencil-settings',JSON.stringify({...opts,binds}))}catch{}};
 const LAB={ShiftLeft:'Left Shift',ShiftRight:'Right Shift',ArrowLeft:'Left arrow',ArrowRight:'Right arrow',ArrowUp:'Up arrow',ArrowDown:'Down arrow',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Backquote:'`',Backslash:'\\',IntlBackslash:'\\',Comma:',',Period:'.',Slash:'/',CapsLock:'Caps Lock',NumpadAdd:'Num +',NumpadSubtract:'Num -',NumpadMultiply:'Num *',NumpadDivide:'Num /',NumpadDecimal:'Num .',NumpadEnter:'Num Enter',PageUp:'Page Up',PageDown:'Page Down'};
@@ -881,7 +883,7 @@ function makeBody(strokes,mat,team='hero'){
 const ext=b=>{const k=b.held?.atk;return k?.type==='spring'&&b.kind==='spring'?1+1.4*sin(Math.PI*min(1,k.t/k.dur)):1};
 const stretch=(b,p,k)=>{const u=cos(b.base),v=sin(b.base),d=((p.x-b.grip.x)*u+(p.y-b.grip.y)*v)*(k-1);return{x:p.x+u*d,y:p.y+v*d}};
 const wp=(b,p)=>{if(b.held&&b.kind==='spring'){const k=ext(b);if(k>1)p=stretch(b,p,k)}const c=cos(b.a),s=sin(b.a);return{x:b.x+p.x*c-p.y*s,y:b.y+p.x*s+p.y*c}};
-function kill(b){const i=B.indexOf(b);if(i>=0)B.splice(i,1);if(b.held){b.held.item=null;b.held=null}}
+function kill(b){const i=B.indexOf(b);if(i>=0)B.splice(i,1);if(b.held){if(b.held.item===b)b.held.item=null;b.held=null}}
 function shatter(b){snd('clang');for(let i=0;i<b.pts.length;i+=2){const p=wp(b,b.pts[i]);FX.push({x:p.x,y:p.y,vx:rnd(-200,200),vy:rnd(-300,60),r:rnd(2,5),c:COL[b.mat],t:rnd(.3,.8),drop:1})}if(b.ink&&!b.copy&&lv('recycle')){ink=min(INKMAX,ink+b.ink*(.15+.15*lv('recycle')));b.ink=0}kill(b)}
 /* spiked balls of yours wear slower with Pin cushion */
 const worn=b=>b.kind==='spike'&&b.team!=='foe'?1-.3*lv('pin'):1;
@@ -997,7 +999,7 @@ function movePlat(q,dx,dy){
   setPlat(q,true)}
 /* swap between the normal canvas and the big one, keeping loose ink where it was */
 function setMap(v){
-  if(v===big)return;const m=M.slice(0,GN),l=L.slice(0,GN),w=GW,h=GH,t=TOP;big=v;
+  if(v===big)return;clearTricks();const m=M.slice(0,GN),l=L.slice(0,GN),w=GW,h=GH,t=TOP;big=v;
   XR=v?2912:1920;WW=XR+64;TOP=v?-176:64;GW=(XR-XL)/CS|0;GH=(FLOOR-TOP)/CS|0;GN=GW*GH;M.fill(0);L.fill(0);U.fill(0);O.fill(0);
   const up=(t-TOP)/CS;for(let y=0;y<h;y++)for(let x=0;x<min(w,GW);x++){const k=m[y*w+x],Y=y+up;if(k&&Y>=0){M[Y*GW+x]=k;L[Y*GW+x]=l[y*w+x]}}
   PLAT.length=0;for(const q of v?[...SMALL,...MORE]:SMALL)PLAT.push({...q,x0:q.x,y0:q.y,t:0});for(const q of PLAT)setPlat(q,true);findWays();
@@ -1086,7 +1088,7 @@ function markBodies(){
           O[j]=2;marks.push(j)}}}}
 }
 function pour(x0,y0,x1,y1,m){const n=max(1,Math.ceil(hypot(x1-x0,y1-y0)/6));for(let k=0;k<=n;k++)around(lerp(x0,x1,k/n),lerp(y0,y1,k/n),13,i=>{if(m===FIRE&&(M[i]===OIL||M[i]===POWD)){find(M[i]===OIL?'r-burn':'r-explode');ignite(i)}else if(random()<.6)put1(i,m)})}
-function dot(e,d){if(e.dead||e.spawn>0)return;const hero=e===P;if(hero)spoil();e.hp-=hero?d*.5:d;if(hero&&S.test&&S.free)e.hp=max(1,e.hp);e.flash=max(e.flash,.05);if(!hero)ink=min(INKMAX,ink+d*1.5);if(e.hp<=0)die(e,rnd(-120,120),-260)}
+function dot(e,d){if(e.dead||e.spawn>0)return;const hero=e===P;if(hero)spoil();e.hp-=hero?d*.5:d;if(hero&&S.test&&S.free)e.hp=max(1,e.hp);e.flash=max(e.flash,.05);if(!hero)ink=min(INKMAX,ink+d*1.5*gain());if(e.hp<=0)die(e,rnd(-120,120),-260)}
 /* cold builds up until an enemy freezes. Wet ones freeze twice as fast */
 function chill(e,a){if(e===P||e.dead||e.spawn>0||e.frozen>0||e.thaw>0)return;e.cold=(e.cold||0)+a*(e.wetT>now?2:1)*(e.boss?.25:e.kind==='brute'?.5:1);if(e.cold<1)return;
   e.cold=0;e.frozen=e.boss?1.2:3;e.thaw=e.frozen+1.5;e.atk=e.act=null;e.wind=e.aim=e.jt=e.burn=e.tell=0;snd('clang');say(e.x,e.y-104*e.s,'Frozen!',COL.ice)}
@@ -1138,16 +1140,16 @@ const clearPowder=()=>{M.fill(0);grains=[];bangs=[];spill=null;live=0};
 /* sp speed, hurt damage taken, kb knockback taken, drain ink per second, shot ink per burst */
 const FORM={
   solid:{n:'Iron',sp:.85,hurt:.3,kb:.15,drain:85,d:'hits twice as hard, barely flinches. Dive to quake.'},
-  boom:{n:'Bomb',sp:1,hurt:.8,kb:1,drain:70,d:'click to blow up, and survive it.'},
+  boom:{n:'Bomb',sp:1,hurt:.8,kb:1,drain:70,d:'{alt} to blow up, and survive it.'},
   bounce:{n:'Rubber',sp:1.15,hurt:.6,kb:1.5,drain:70,d:'bounce off everything. Hold {down} to stay down.'},
-  sand:{n:'Sand',sp:1,hurt:.5,kb:.4,drain:75,shot:34,d:'click for a sand blast. Hold {down} to sink into a pile.'},
-  water:{n:'Water',sp:1.25,hurt:.6,kb:.8,drain:75,shot:30,d:'click for a jet. Hold {down} to melt. Fire boils you.'},
-  fire:{n:'Fire',sp:1.15,hurt:.8,kb:1,drain:105,shot:40,d:'hold jump to fly, touch to burn. Avoid water.'},
-  oil:{n:'Oil',sp:1.75,hurt:.8,kb:1,drain:70,shot:30,d:'slide fast and leave a slick. A spark turns you to fire.'},
-  powder:{n:'Gunpowder',sp:1.05,hurt:.8,kb:1,drain:70,shot:38,d:'click to scatter it. Any flame sets you off.'},
-  lava:{n:'Lava',sp:.72,hurt:.35,kb:.2,drain:115,shot:46,d:'slow, and burns whatever you touch. Avoid water.'},
-  acid:{n:'Acid',sp:1.05,hurt:.6,kb:.8,drain:100,shot:42,d:'dissolves enemies on touch. Hold {down} to melt.'},
-  ice:{n:'Ice',sp:1.1,hurt:.6,kb:.7,drain:75,shot:32,d:'touch or click to freeze enemies, then shatter them. Water freezes under you.'}};
+  sand:{n:'Sand',sp:1,hurt:.5,kb:.4,drain:75,shot:34,d:'hits slow enemies down. Hold {down} to sink into a pile.'},
+  water:{n:'Water',sp:1.25,hurt:.6,kb:.8,drain:75,shot:30,d:'hits push enemies far. Hold {down} to melt. Fire boils you.'},
+  fire:{n:'Fire',sp:1.15,hurt:.8,kb:1,drain:105,shot:40,d:'hits and touch set enemies on fire. Hold jump to fly. Avoid water.'},
+  oil:{n:'Oil',sp:1.75,hurt:.8,kb:1,drain:70,shot:30,d:'slide fast, and heavy hits make enemies slip. A spark turns you to fire.'},
+  powder:{n:'Gunpowder',sp:1.05,hurt:.8,kb:1,drain:70,shot:38,d:'the last hit of a combo goes bang. Any flame sets you off.'},
+  lava:{n:'Lava',sp:.72,hurt:.35,kb:.2,drain:115,shot:46,d:'slow, but hits hard and burns. Avoid water.'},
+  acid:{n:'Acid',sp:1.05,hurt:.6,kb:.8,drain:100,shot:42,d:'hits and touch dissolve enemies. Hold {down} to melt.'},
+  ice:{n:'Ice',sp:1.1,hurt:.6,kb:.7,drain:75,shot:32,d:'hits and touch freeze enemies, then shatter them. Water freezes under you.'}};
 const MELT=new Set(['sand','water','oil','lava','acid']);
 const formCol=k=>k==='ice'?['#5cc3e0','#8fd8ee','#3aa6c9','#5cc3e0']:POUR[k]?SHX[POUR[k]]:{solid:['#1a1830','#2d2a55','#434078','#1a1830'],boom:['#f2361d','#ff6a4a','#c9230d','#ffd23f'],bounce:['#16b364','#0b8f4d','#5fdc9b','#16b364']}[k];
 function puff(k,n=26,P0=P){const c=formCol(k);for(let i=0;i<n;i++){const a=random()*TAU,v=rnd(80,420);FX.push({x:P0.x+rnd(-12,12),y:P0.y-rnd(8,80),vx:cos(a)*v,vy:sin(a)*v-120,r:rnd(2,5),c:c[i&3],t:rnd(.3,.7),drop:1})}}
@@ -1163,7 +1165,7 @@ function become(k){
 function endForm(why){if(!P.form)return;puff(P.form,16);P.form=null;P.melt=false;snd('pop');if(why)say(P.x,P.y-104,why,COL.boom)}
 function detonate(cost,n){const e=P;if(e.shot>0)return;e.shot=.42;ink-=cost;e.bcd=now+.3;bang(e.x,e.y-34,n,P.form==='boom'?2:true);e.vy=min(e.vy,-480);e.ground=false;e.inv=max(e.inv,.25)}
 function spray(k,a){
-  const e=P,m=POUR[k],o=shoulder(e),n=k==='lava'?9:13,v=k==='fire'?620:k==='lava'?560:760;e.shot=k==='lava'?.2:.11;ink-=FORM[k].shot;e.f=cos(a)>=0?1:-1;
+  const e=P,m=POUR[k],o=shoulder(e),n=k==='lava'?9:13,v=k==='fire'?620:k==='lava'?560:760;e.shot=k==='lava'?.2:.11;ink-=FORM[k].shot*SPRAY;e.f=cos(a)>=0?1:-1;
   e.atk={type:'cross',aim:a,t:.05,dur:.16,hit:new Set(E),dud:1};
   for(let i=0;i<n&&grains.length<1400;i++){const q=a+rnd(-.13,.13),w=v*rnd(.75,1.15);grains.push({x:clamp(o.x+cos(a)*24+rnd(-5,5),XL+3,XR-3),y:clamp(o.y+sin(a)*24+rnd(-5,5),TOP+3,FLOOR-5),vx:cos(q)*w+e.vx*.3,vy:sin(q)*w-60,m,t:3,mine:1})}
   if(k==='water'||k==='sand'){e.vx-=cos(a)*26;if(!e.ground)e.vy-=sin(a)*70}
@@ -1176,7 +1178,7 @@ function stepForm(dt){
   /* drink your own element back up as ink */
   if(m&&ink<INKMAX){let n=0;const c=[];around(e.x,e.y-(e.melt?6:30),e.melt?34:26,i=>{if(M[i]===m){n++;c.push(i)}});if(n>9)for(let q=0;q<3;q++){const i=c[random()*c.length|0];if(M[i]===m){M[i]=0;find('r-absorb');ink=min(INKMAX,ink+2.2)}}}
   if(k==='ice')around(e.x+e.f*12,e.y+6,30,(i,X,Y)=>{if(M[i]===WATER&&Y>-8){M[i]=ICE;L[i]=130}});
-  if(k==='fire'){e.vy-=GR*.62*dt;if(keys.jump&&e.stun<=0){e.vy=max(e.vy-3300*dt,-440);e.ground=false;ink-=45*dt}if(e.vy>260)e.vy=260}
+  if(k==='fire'&&!e.trip){e.vy-=GR*.62*dt;if(keys.jump&&e.stun<=0){e.vy=max(e.vy-3300*dt,-440);e.ground=false;ink-=45*dt}if(e.vy>260&&e.atk?.type!=='dive')e.vy=260}
   if(e.dash>0&&m){const y=e.y-rnd(6,60);for(let q=0;q<3;q++)put1(cellAt(e.x-e.f*rnd(4,16),k==='fire'?y:e.y-rnd(4,30)),m,k==='fire'?60+random()*40:0)}
   if(random()<dt*(k==='oil'&&abs(e.vx)>200?70:k==='fire'?22:7)&&m&&!e.melt)put1(cellAt(e.x-e.f*rnd(6,14),e.y-(k==='fire'?rnd(20,80):4)),m,k==='fire'?30+random()*30:0);
   for(const o of [...E]){if(o.dead||o.spawn>0||abs(o.x-e.x)>30*o.s||abs(o.y-e.y)>(e.melt?26:70))continue;
@@ -1186,6 +1188,173 @@ function stepForm(dt){
     else if(k==='bounce'&&!(o.rub>now)&&hypot(e.vx,e.vy)>240){o.rub=now+.5;const v=hypot(e.vx,e.vy);hurt(o,7+v*.012,(sign(o.x-e.x)||1)*720,-420,false);e.vy=-max(420,abs(e.vy)*.7);e.ground=false;snd('boing')}
     else if(k==='water'||k==='sand')o.vx+=(sign(o.x-e.x)||1)*(e.melt?1500:700)*dt}
   if(ink<=0){ink=0;endForm('Out of ink')}
+}
+/* ---------- special moves: one for each form, on the grab key ---------- */
+/* n name, d what it does (finishes "Press grab to..."), h how it works for the encyclopedia */
+const TRICK={
+  solid:{n:'Magnet',d:'pull in bullets and weapons, then again to fling them',h:'Pulls bullets and enemy weapons towards you for 4 seconds. Press again to fling them all at once, or wait and they fly by themselves.'},
+  boom:{n:'Decoy',d:'leave a bomb that looks like you',h:'Leaves a lit copy of you behind. Nearby enemies go for it, and after 2.4 seconds it blows up. The blast does not hurt you.'},
+  bounce:{n:'Slingshot',d:'stretch back, and let go to launch',h:'Hold to stretch, aim, and let go. You fly off every surface for a moment, and each bounce makes the next hit harder.'},
+  sand:{n:'Quicksand',d:'sink everyone near you',h:'Enemies standing near you sink to the waist and stay stuck for 2 seconds. Bosses only slow down.'},
+  water:{n:'Big wave',d:'send a wave along the floor',h:'The wave carries enemies with it and slams them into the wall. It puts out fire on the way.'},
+  fire:{n:'Meteor',d:'shoot up and crash down where you aim',h:'You shoot up, then crash down where you aim and leave flames behind. Nothing can hurt you on the way.'},
+  oil:{n:'Slip',d:'make everyone near you fall over',h:'Oil bursts out around you. Enemies fall over, drop their weapons and burn for twice as long if you light them.'},
+  powder:{n:'Fuse',d:'leave a trail, then again to light it',h:'Leaves a trail for 4 seconds while you run. Press again to light it, or it lights by itself. The spark blows up everything along the trail except you.'},
+  lava:{n:'Eruption',d:'burst lava out of the floor in a line',h:'Lava bursts out of the floor in a line the way you aim, throws enemies up and cools into lumps of stone.'},
+  acid:{n:'Bubble',d:'trap an enemy in a bubble',h:'The first enemy the bubble touches floats up in it and slowly dissolves. Bosses are too big for it and just get hurt.'},
+  ice:{n:'Flash freeze',d:'freeze everyone and every bullet near you',h:'Freezes enemies near you and stops bullets in mid-air for 5 seconds. Hit a stopped bullet to send it back. Bosses only get colder.'}};
+const TCOST=168,TWAIT=5,SPRAY=1.15,GAIN=.2;let tricks=[],tcd=0;const gain=()=>P.form?GAIN:1;
+const second=k=>k==='boom'||k&&!!FORM[k].shot,soft=o=>!o.boss&&!o.rig,targets=()=>E.filter(o=>!o.dead&&o.spawn<=0),trickOf=k=>tricks.find(t=>t.k===k);
+/* the first thing to stand on at x, looking down from y */
+const floorAt=(x,y)=>{let g=FLOOR;for(const q of PLAT)if(!q.off&&x>q.x&&x<q.x+q.w&&q.y>=y-6&&q.y<g)g=q.y;return g};
+const lure=e=>{if(e.boss)return P;const d=trickOf('decoy');return d&&hypot(d.x-e.x,d.y-e.y)<640?d:P};
+const bits=(k,x,y,n,v)=>{const c=formCol(k);for(let i=0;i<n;i++){const a=random()*TAU,w=v*rnd(.3,1);FX.push({x,y,vx:cos(a)*w,vy:sin(a)*w-90,r:rnd(2,5),c:c[i&3],t:rnd(.3,.7),drop:1})}};
+const ringFX=(x,y,r,k)=>FX.push({x,y,vx:0,vy:0,t:.28,T:.28,ring:r,rc:formCol(k)[0]});
+const spill1=(m,x,y,vx,vy)=>{if(grains.length<1400)grains.push({x:clamp(x,XL+3,XR-3),y:clamp(y,TOP+3,FLOOR-5),vx,vy,m,t:3})};
+const letGoArms=t=>{for(const b of t.arms)if(b.held===P&&P.item!==b){b.held=null;wake(b)}t.arms=[]};
+function clearTricks(){for(const t of tricks)if(t.arms)letGoArms(t);tricks=[];tcd=0;if(P)P.trip=null}
+function special(){
+  const e=P,k=e.form;if(!k||e.dead||S.mode!=='play'||e.trip)return;
+  const on=k==='solid'?trickOf('magnet'):k==='powder'?tricks.find(t=>t.k==='fuse'&&!t.lit):null;
+  if(on){if(on.k==='magnet')fling(on);else on.lit=1;return}
+  if(e.stun>0)return;
+  if(tcd>0){say(e.x,e.y-104,'Not ready yet',COL.ink);return}
+  if(ink<TCOST){say(e.x,e.y-104,'Not enough ink',COL.boom);return}
+  ink-=TCOST;tcd=TWAIT;e.atk=null;e.melt=false;e.parryUntil=0;say(e.x,e.y-108,TRICK[k].n+'!',COL[k]);DO[k](e,aim());
+}
+const DO={
+  solid(e){tricks.push({k:'magnet',t:4,a:0,got:[],arms:[]});ringFX(e.x,e.y-42,330,'solid');snd('clang')},
+  boom(e){tricks.push({k:'decoy',x:e.x,y:e.y,y0:e.y,vy:0,t:2.4,J:pose(e),f:e.f});ringFX(e.x,e.y-42,70,'boom');snd('pop')},
+  bounce(e){e.trip={k:'sling',ph:'pull',t:0,a:aim(),n:0,hit:new Map()};snd('jump')},
+  sand(e){tricks.push({k:'quick',x:e.x,y:floorAt(e.x,e.y),t:3.2,w:230,got:new Set()});bits('sand',e.x,e.y-6,30,420);snd('spray')},
+  water(e,a){const d=cos(a)>=0?1:-1;e.f=d;tricks.push({k:'wave',x:e.x+d*20,y:floorAt(e.x,e.y),d,t:3.5,hit:new Set()});snd('spray')},
+  fire(e){e.trip={k:'meteor',ph:'up',t:.34};e.ground=false;snd('fire');bits('fire',e.x,e.y-10,24,380)},
+  oil(e){ringFX(e.x,e.y-20,240,'oil');snd('spray');shake=max(shake,6);
+    for(let i=0;i<54;i++){const a=-Math.PI*i/53;spill1(OIL,e.x+cos(a)*18,e.y-14+sin(a)*12,cos(a)*rnd(200,520),sin(a)*rnd(80,300)-60)}
+    for(const o of targets()){if(o.rig||abs(o.x-e.x)>240||abs(o.y-e.y)>120)continue;const d=sign(o.x-e.x)||1;o.oily=6;
+      if(!soft(o)){hurt(o,9,d*260,-120,true);continue}
+      const b=o.item;if(b){o.item=null;b.held=null;wake(b);b.vx=d*160;b.vy=-320}
+      hurt(o,5,d*150,-240,false);if(!o.dead){o.fell=1.7;o.fd=d;o.stun=max(o.stun,1.7)}}},
+  powder(e){tricks.push({k:'fuse',t:4,pts:[[e.x,e.y]],lit:0,i:0,b:0});snd('scrib')},
+  lava(e,a){const d=cos(a)>=0?1:-1;e.f=d;tricks.push({k:'erupt',x:e.x,y:e.y,d,i:0,t:.05,hit:new Set()});shake=max(shake,6);snd('fire')},
+  acid(e,a){const s=shoulder(e);e.f=cos(a)>=0?1:-1;tricks.push({k:'bubble',x:s.x+cos(a)*34,y:s.y+sin(a)*34,vx:cos(a)*540,vy:sin(a)*540,t:1.5,o:null});snd('pop')},
+  ice(e){ringFX(e.x,e.y-42,290,'ice');bits('ice',e.x,e.y-42,40,560);snd('clang');shake=max(shake,7);
+    for(const o of targets())if(!o.rig&&hypot(o.x-e.x,o.y-e.y)<280){if(soft(o)){o.thaw=0;o.cold=2;chill(o,1)}else chill(o,1.4)}
+    const q=[];shots=shots.filter(s=>{if(s.team!=='foe'||hypot(s.x-e.x,s.y-e.y+42)>350)return true;q.push({x:s.x,y:s.y,a:atan2(s.vy,s.vx)});return false});
+    if(q.length){tricks=tricks.filter(t=>t.k!=='icy'||t.t>0);tricks.push({k:'icy',t:5,q})}}
+};
+function fling(t){
+  const e=P,a=aim(),s=shoulder(e);t.t=0;if(!t.got.length&&!t.arms.length)return;e.f=cos(a)>=0?1:-1;snd('swing');shake=max(shake,6);
+  t.got.forEach((q,i)=>{const z=a+(i-(t.got.length-1)/2)*.05;shots.push({x:q.x,y:q.y,vx:cos(z)*1150,vy:sin(z)*1150,t:1.8,team:'hero',d:16,tr:[]})});t.got=[];
+  const arms=t.arms;letGoArms(t);arms.forEach((b,i)=>{if(!B.includes(b))return;const z=a+(i-(arms.length-1)/2)*.12,v=clamp(1350/(b.m**.33),620,1300);
+    b.x=s.x+cos(z)*30;b.y=s.y+sin(z)*30;b.vx=cos(z)*v;b.vy=sin(z)*v;b.w=(sign(b.vx)||1)*9;b.thrown=2;b.fly=0;b.owner=e;b.team='hero';b.hit.clear()});
+  e.atk={type:'cross',aim:a,t:.05,dur:.2,hit:new Set([...E,P]),dud:1};
+}
+function letGo(){const e=P,t=e.trip;if(t?.k!=='sling'||t.ph!=='pull')return;const c=min(1,.45+t.t*1.1),v=760+620*c;t.ph='fly';t.t=1.5;t.a=aim();
+  e.vx=cos(t.a)*v;e.vy=sin(t.a)*v;if(e.ground&&e.vy>-160)e.vy=-160;e.ground=false;e.f=cos(t.a)>=0?1:-1;snd('boing');ringFX(e.x,e.y-42,70,'bounce')}
+/* the slingshot and the meteor steer you themselves. Returns true when it has already moved you */
+function ride(e,dt){
+  const t=e.trip;if(!t)return false;keys.hitq=0;e.db=e.buf=0;
+  if(t.ph==='pull'){t.t+=dt;t.a=aim();e.f=cos(t.a)>=0?1:-1;e.vx*=.0005**dt;if(e.vy>60)e.vy=60;if(t.t>.9||!e.form)letGo();return false}
+  e.inv=max(e.inv,.12);e.stun=0;e.atk=null;e.wall=0;e.drop=0;t.t-=dt;
+  if(t.ph==='up'){e.vx=0;e.vy=-1050;if(t.t<=0){t.ph='down';t.t=1;const s=shoulder(e),n=touch&&nearest();let x=n?n.x:mouse.wx,y=n?n.y:mouse.wy;if(touch&&!n){x=e.x+e.f*220;y=FLOOR}
+      const dx=x-e.x,a=atan2(max(y-e.y,abs(dx)*.4,60),dx);e.vx=cos(a)*1500;e.vy=sin(a)*1500;e.f=dx>=0?1:-1;t.ty=y}}
+  else if(t.k==='sling')e.vy+=GR*.35*dt;
+  const oy=e.y;e.x+=e.vx*dt;e.y+=e.vy*dt;e.ground=false;let bump1=0,down=0;
+  if(e.x<XL+12||e.x>XR-12){e.x=clamp(e.x,XL+12,XR-12);e.vx*=-1;bump1=1}
+  if(e.y-88*e.s<TOP){e.y=TOP+88*e.s;if(t.ph!=='up')e.vy=abs(e.vy);bump1=t.ph!=='up'}
+  let g=e.y>=FLOOR?FLOOR:null;if(e.vy>0)for(const q of PLAT)if(!q.off&&!(q.y<t.ty-60)&&e.x>q.x-6&&e.x<q.x+q.w+6&&oy<=q.y+1&&e.y>=q.y&&(g===null||q.y<g))g=q.y;
+  if(g!==null){e.y=g;down=1}
+  if(t.k==='meteor'){
+    if(random()<dt*90)FX.push({x:e.x+rnd(-10,10),y:e.y-rnd(10,70),vx:-e.vx*.1,vy:-e.vy*.1,r:rnd(3,7),c:formCol('fire')[random()*4|0],t:.4});
+    if(t.ph==='down'&&(down||bump1||t.t<=0)){e.trip=null;e.bcd=now+.3;bang(e.x,e.y-12,95,2);shake=16;for(let i=0;i<46;i++)spill1(FIRE,e.x+rnd(-12,12),e.y-16,rnd(-460,460),-rnd(40,420));e.vx*=.1;e.vy=-430;e.jumps=1}
+    return true}
+  if(down){e.vy=-max(420,abs(e.vy)*.96);bump1=1}
+  if(bump1){t.n++;e.f=sign(e.vx)||1;e.sq=1;snd('boing');ringFX(e.x,e.y-42,46,'bounce')}
+  for(const o of targets())if(!(t.hit.get(o)>now)&&capsule(o,{x:e.x,y:e.y-42})<34*o.s){t.hit.set(o,now+.35);hurt(o,10+5*min(t.n,5),(sign(e.vx)||1)*640,-420,true)}
+  if(t.t<=0){e.trip=null;e.jumps=1;e.vx*=.5}
+  return true;
+}
+/* a punch or kick in a form carries its ink */
+function inkHit(o,type,hv){
+  const k=P.form;if(!k||!POUR[k]||o.dead)return;bits(k,o.x,o.y-46*o.s,7,260);
+  if(k==='fire')o.burn=max(o.burn||0,2.6);else if(k==='lava')o.burn=max(o.burn||0,3.4);
+  else if(k==='ice')chill(o,hv?.6:.34);else if(k==='acid')o.acid=3;else if(k==='sand')o.slow=2;
+  else if(k==='water'){o.wetT=now+1.5;o.burn=0}
+  else if(k==='oil'){o.oily=6;if(hv&&soft(o)){o.fell=.9;o.fd=sign(o.x-P.x)||1;o.stun=max(o.stun,.9)}}
+  else if(k==='powder'&&(type==='wheel'||type==='fly')){P.bcd=now+.2;bang(o.x,o.y-40,24,false)}
+}
+/* what the ink you left on an enemy keeps doing to it */
+function stepInked(o,dt){
+  if(o.fell>0){o.fell-=dt;if(o.ground)o.spin=1.45*(o.fd||1)*min(1,o.fell*5)}
+  if(o.mire>0){o.mire-=dt;o.vx=0;if(o.vy<0)o.vy=0;if(!(o.frozen>0))o.stun=max(o.stun,.1);dot(o,5*dt);if(o.dead)return}
+  if(o.slow>0){o.slow-=dt;if(o.stun<=0&&o.ground)o.vx=clamp(o.vx,-o.sp*.5,o.sp*.5)}
+  if(o.oily>0){o.oily-=dt;if(o.burn>0)o.burn+=dt*.5}
+  if(o.acid>0){o.acid-=dt;if(random()<dt*14)FX.push({x:o.x+rnd(-12,12),y:o.y-rnd(10,80)*o.s,vx:0,vy:30,r:rnd(2,4),c:formCol('acid')[random()*4|0],t:.4,drop:1});dot(o,4.5*dt)}
+}
+function stepTricks(dt){
+  const e=P;if(tcd>0&&(tcd-=dt)<=0&&e.form&&!e.dead){snd('pop');ringFX(e.x,e.y-42,54,e.form)}
+  if(e.dead)return;
+  for(const t of [...tricks]){t.t-=dt;
+    if(t.k==='magnet'){t.a+=dt*5;const cx0=e.x,cy=e.y-44;
+      if(e.form!=='solid'||t.t<=0){fling(t);t.t=0;continue}
+      shots=shots.filter(s=>{if(s.team!=='foe'||t.got.length>13||hypot(s.x-cx0,s.y-cy)>330)return true;t.got.push({x:s.x,y:s.y});snd('clang');return false});
+      for(const o of targets())if(soft(o)&&o.item&&t.arms.length<6&&hypot(o.x-e.x,o.y-e.y)<360){const b=o.item;o.item=null;b.held=e;b.fuse=0;t.arms.push(b);say(o.x,o.y-100*o.s,'Yoink',COL.hero);snd('steal')}
+      t.arms=t.arms.filter(b=>B.includes(b)&&b.held===e);const all=[...t.got,...t.arms],n=all.length,w=1-.0001**dt;
+      all.forEach((q,i)=>{const a=t.a+i/n*TAU;q.x=lerp(q.x,cx0+cos(a)*78,w);q.y=lerp(q.y,cy+sin(a)*58,w);if(q.pts)q.a+=dt*4})}
+    else if(t.k==='decoy'){const g=floorAt(t.x,t.y);t.vy+=GR*dt;t.y=min(g,t.y+t.vy*dt);if(t.y>=g)t.vy=0;
+      if(t.t<=0){e.bcd=now+.25;bang(t.x,t.y-34,110,2);snd('boom')}}
+    else if(t.k==='quick'){for(const o of targets()){if(!o.ground||o.rig||abs(o.x-t.x)>t.w||abs(o.y-t.y)>30)continue;if(soft(o)){if(!t.got.has(o)){t.got.add(o);o.mire=2;o.atk=null;o.wind=0;say(o.x,o.y-100*o.s,'Stuck!',COL.sand)}}else{o.vx*=.02**dt;dot(o,5*dt)}}}
+    else if(t.k==='wave'){t.x+=t.d*640*dt;const g=floorAt(t.x,t.y);t.y=min(g,t.y+760*dt);
+      around(t.x,t.y-30,50,i=>{if(M[i]===FIRE){M[i]=STEAM;L[i]=90}});if(random()<dt*70)put1(cellAt(t.x-t.d*rnd(10,50),t.y-rnd(3,30)),WATER);
+      const end=t.x<XL+24||t.x>XR-24;
+      for(const o of targets()){if(o.rig)continue;const near=abs(o.x-t.x)<(end?120:54)&&o.y>t.y-120&&o.y<t.y+26;if(!near)continue;o.burn=0;o.wetT=now+1.5;
+        if(!t.hit.has(o)){t.hit.add(o);hurt(o,soft(o)?7:15,t.d*560,-150,!soft(o));if(o.dead)continue}
+        if(soft(o)){if(!(o.frozen>0))o.stun=max(o.stun,.25);o.vx=t.d*(o.kind==='brute'?600:660);if(o.x*t.d<t.x*t.d-10)o.x+=t.d*200*dt}}
+      if(end){t.t=0;snd('heavy');shake=max(shake,10);bits('water',t.x,t.y-50,40,520);for(let i=0;i<40;i++)spill1(WATER,t.x-t.d*rnd(4,30),t.y-rnd(10,90),-t.d*rnd(60,360),-rnd(60,380));
+        for(const o of targets())if(soft(o)&&t.hit.has(o)&&abs(o.x-t.x)<130&&abs(o.y-t.y)<130){say(o.x,o.y-100*o.s,'Slam!',COL.hero);hurt(o,17,-t.d*260,-320,true)}}}
+    else if(t.k==='fuse'){const p=t.pts,l=p[p.length-1];
+      if(!t.lit){if(hypot(e.x-l[0],e.y-l[1])>14&&p.length<260)p.push([e.x,e.y]);if(t.t<=0||e.form!=='powder')t.lit=1;t.t=max(t.t,.1);if(t.lit)snd('fire')}
+      if(t.lit){t.t=1;t.i+=dt*75;for(;t.b<=t.i&&t.b<p.length;t.b+=5){const q=p[t.b];e.bcd=now+.25;bang(q[0],q[1]-24,60,false)}if(t.i>=p.length)t.t=0;else{const q=p[t.i|0];FX.push({x:q[0],y:q[1]-6,vx:rnd(-90,90),vy:rnd(-160,0),r:3,c:'#ffc917',t:.25})}}}
+    else if(t.k==='erupt'){if(t.t<=0){const x=t.x+t.d*(56+64*t.i);t.i++;if(t.i>7||x<XL+14||x>XR-14)continue;t.t=.075;const y=floorAt(x,t.y-50);snd('fire');shake=max(shake,7);
+        for(let i=0;i<9;i++)spill1(LAVA,x+rnd(-8,8),y-8,rnd(-70,70),-rnd(240,820));bits('lava',x,y-20,10,420);
+        FX.push({x,y:y-60,vx:0,vy:-60,t:.22,T:.22,ring:44,rc:formCol('lava')[0]});
+        if(t.i%2)for(let X=-10;X<=10;X+=4)for(let Y=3;Y<30;Y+=4)put1(cellAt(x+X,y-Y),STONE);
+        for(const o of targets())if(!t.hit.has(o)&&!o.rig&&abs(o.x-x)<44+10*o.s&&o.y>y-150&&o.y<y+20){t.hit.add(o);o.burn=max(o.burn||0,3);hurt(o,15,t.d*110,-740,true)}}}
+    else if(t.k==='bubble'){const o=t.o;
+      if(!o){t.x+=t.vx*dt;t.y+=t.vy*dt;t.vx*=.55**dt;if(t.x<XL+24||t.x>XR-24||t.y<TOP+20||t.y>FLOOR-20){t.x=clamp(t.x,XL+24,XR-24);t.y=clamp(t.y,TOP+20,FLOOR-20);t.vx*=-.5;t.vy*=-.5}
+        const h=targets().find(q=>!q.bub&&!q.rig&&capsule(q,t)<32*q.s);
+        if(h&&soft(h)){t.o=h;h.bub=1;h.atk=null;h.wind=0;t.t=h.kind==='brute'?1.8:2.7;t.x=h.x;t.y=h.y;snd('pop')}
+        else if(h){t.t=0;h.acid=4;hurt(h,16,(sign(t.vx)||1)*200,-80,true)}
+        if(t.t<=0){bits('acid',t.x,t.y,22,300);for(let i=0;i<14;i++)spill1(ACID,t.x,t.y,rnd(-160,160),rnd(-200,60));snd('pop')}}
+      else if(o.dead||!E.includes(o))t.t=0;
+      else{t.y=max(TOP+100*o.s,t.y-66*dt);t.x+=sin(now*3)*14*dt;o.x=t.x;o.y=t.y;o.vx=o.vy=0;o.ground=false;if(!(o.frozen>0))o.stun=max(o.stun,.2);dot(o,13*dt);
+        if(t.t<=0&&!o.dead){o.bub=0;bits('acid',o.x,o.y-44,26,340);snd('pop');hurt(o,8,0,160,false)}}
+      if(t.t<=0&&t.o)t.o.bub=0}
+    else if(t.k==='icy'){const k=e.atk,s=shoulder(e);if(k&&!k.dud&&k.t>k.dur*.06)t.q=t.q.filter(q=>{if(hypot(q.x-s.x,q.y-s.y)>(e.item?min(150,e.item.reach)+20:66))return true;const n=nearest(),a=n?atan2(n.y-46*n.s-q.y,n.x-q.x):k.aim;shots.push({x:q.x,y:q.y,vx:cos(a)*1150,vy:sin(a)*1150,t:2,team:'hero',d:0,tr:[]});snd('clang');bits('ice',q.x,q.y,6,200);score+=50;return false});
+      if(t.t<=0)for(const q of t.q)bits('ice',q.x,q.y,5,120);if(!t.q.length)t.t=0}
+  }
+  tricks=tricks.filter(t=>t.t>0);
+}
+function drawTricks(){
+  for(const t of tricks){
+    if(t.k==='magnet'){cx.globalAlpha=.25;cx.beginPath();cx.ellipse(P.x,P.y-44,78,58,0,0,TAU);cx.strokeStyle=COL.hero;cx.lineWidth=4;cx.setLineDash([9,11]);cx.lineDashOffset=-now*90;cx.stroke();cx.setLineDash([]);cx.lineDashOffset=0;cx.globalAlpha=1;
+      for(const q of t.got){cx.beginPath();cx.arc(q.x,q.y,6,0,TAU);cx.fillStyle=COL.hero;cx.fill()}for(const b of t.arms)drawBody(b)}
+    else if(t.k==='decoy'){cx.save();cx.translate(0,t.y-t.y0);const fast=t.t<.9?22:9,c=floor(now*fast)%2?'#ffd23f':COL.boom,h=t.J.head;limbs(t.J,c,9);cx.beginPath();cx.arc(h.x,h.y,14,0,TAU);cx.fillStyle=c;cx.fill();
+      cx.beginPath();cx.moveTo(h.x,h.y-13);cx.quadraticCurveTo(h.x+8,h.y-26,h.x+14,h.y-22);cx.strokeStyle=COL.ink;cx.lineWidth=3;cx.stroke();cx.beginPath();cx.arc(h.x+14,h.y-22,3+random()*4,0,TAU);cx.fillStyle=COL.desk;cx.fill();
+      for(const d of [0,7]){cx.beginPath();cx.ellipse(h.x+t.f*d,h.y-1,2.4,4,0,0,TAU);cx.fillStyle='#fff';cx.fill()}cx.restore()}
+    else if(t.k==='quick'){const c=formCol('sand'),a=min(1,t.t*2,(3.2-t.t)*5);cx.globalAlpha=a;for(let x=-t.w;x<t.w;x+=8){const X=t.x+x;if(X<XL||X>XR-8)continue;const z=5+4*sin(now*7+x*.09)*(1-abs(x)/t.w);cx.fillStyle=c[(x*3+(now*6|0)&3)];cx.fillRect(X,t.y-z,8,z+4)}cx.globalAlpha=1}
+    else if(t.k==='wave'){const c=formCol('water');for(let y=0;y<96;y+=6){const u=y/96,w=54*(1-u*.75),lean=t.d*(u*u*44-10)+sin(now*16+y*.1)*3;for(let x=-w;x<w;x+=6){cx.fillStyle=u>.84||x*t.d>w-9?'#e8f4ff':c[(x*5+y*3+(now*18|0)&3)];cx.fillRect(t.x+lean+x,t.y-y-6,6,6)}}}
+    else if(t.k==='fuse'){const p=t.pts;for(let i=t.lit?t.i|0:0;i<p.length;i++){cx.fillStyle=i&1?'#4c4a57':'#8b8798';cx.fillRect(p[i][0]-5+(i%3)*2,p[i][1]-6+(i%2)*2,7,5)}
+      if(t.lit&&p[t.i|0]){const q=p[t.i|0];cx.beginPath();cx.arc(q[0],q[1]-6,7+random()*5,0,TAU);cx.fillStyle=COL.desk;cx.fill()}}
+    else if(t.k==='bubble'){const s=t.o?t.o.s:1,x=t.x,y=t.o?t.y-44*s:t.y,r=(t.o?56:24)*s,w=1+.05*sin(now*9);cx.beginPath();cx.ellipse(x,y,r*w,r/w,0,0,TAU);cx.globalAlpha=.32;cx.fillStyle='#a4ea1c';cx.fill();cx.globalAlpha=1;cx.strokeStyle=COL.acid;cx.lineWidth=4;cx.stroke();cx.beginPath();cx.arc(x,y,r*.72,Math.PI*1.1,Math.PI*1.4);cx.strokeStyle='#fff';cx.stroke()}
+    else if(t.k==='icy')for(const q of t.q){rr(q.x-11,q.y-11,22,22,5,'#a9e6f7',COL.ice,3);line([{x:q.x-cos(q.a)*6,y:q.y-sin(q.a)*6},{x:q.x+cos(q.a)*6,y:q.y+sin(q.a)*6}],COL.ink,5)}
+  }
+  /* sand up to the waist */
+  for(const o of E)if(o.mire>0){const c=formCol('sand'),w=30*o.s,h=36*o.s*min(1,o.mire*4,(2-o.mire)*6);for(let x=-w;x<w;x+=5){const z=h*sqrt(max(0,1-(x/w)**2));for(let y=0;y<z;y+=5){cx.fillStyle=c[(x*3+y*7+(now*3|0)&3)];cx.fillRect(o.x+x,o.y-y-5,5,5)}}}
+  const e=P;if(e.dead||!e.form)return;
+  if(e.trip?.ph==='pull'){const a=e.trip.a,u=min(1,e.trip.t/.55),s={x:e.x,y:e.y-42},c=COL.bounce;for(let i=1;i<7;i++){cx.beginPath();cx.arc(s.x+cos(a)*i*26*(.4+u*.6),s.y+sin(a)*i*26*(.4+u*.6),6-i*.6,0,TAU);cx.fillStyle=c;cx.fill()}line([{x:s.x-sin(a)*24,y:s.y+cos(a)*24},{x:s.x-cos(a)*40*u,y:s.y-sin(a)*40*u},{x:s.x+sin(a)*24,y:s.y-cos(a)*24}],c,5)}
+  if(tcd>0&&S.mode==='play'){const x=e.x,y=e.y-(e.melt?40:122);cx.beginPath();cx.arc(x,y,9,0,TAU);cx.lineWidth=5;cx.strokeStyle='#cfcde4';cx.stroke();cx.beginPath();cx.arc(x,y,9,-Math.PI/2,-Math.PI/2+TAU*(1-tcd/TWAIT));cx.strokeStyle=COL[e.form]||COL.hero;cx.stroke()}
 }
 /* what the world does to the form you are in */
 function formReact(k,wat,hot,dt){
@@ -1389,7 +1558,7 @@ function attack(e,a){
     let t=null,d=430;for(const o of E){const x=(o.x-e.x)*e.f;if(!o.dead&&o.spawn<=0&&x>0&&x<d&&abs(o.y-e.y)<260){d=x;t=o}}if(t)e.vy=clamp((t.y-24-e.y)/max(.12,d/abs(e.vx)),-420,620);e.wrun=false}
   else if(hero){type=CHAIN[e.ci%6];dur=DUR[type]}
   else{type=['jab','cross','kick'][e.ci%3];dur=type==='kick'?.27:.17}
-  if(hero)tire(b?effort(b.m):3);
+  if(hero&&e.form==='lava')dur*=1.25;if(hero)tire(b?effort(b.m):3);
   e.atk={type,dur,t:0,aim:a,hit:new Set()};e.ci++;e.ct=.6;
   if(hero){e.lean=0;if(type!=='dive'&&type!=='fly'){
     /* glide to whoever you are aiming at, so chains flow from one body to the next */
@@ -1422,9 +1591,9 @@ function stepAttack(e,dt){
   const s=shoulder(e),low=k.type==='round'?-6*e.s:k.type==='wheel'?-12*e.s:k.type==='fly'||k.type==='knee'||k.type==='kick'||k.type==='dive'||k.type==='slide'?16*e.s:0,tp={x:s.x+cos(k.aim)*36*e.s,y:s.y+low+sin(k.aim)*36*e.s};
   if(live)around(tp.x,tp.y,20,i=>{if(M[i]&&random()<.5)launch(i,cos(k.aim)*rnd(260,560),sin(k.aim)*380-rnd(60,300))});
   for(const o of foes){if(o===P&&o.evade>0&&capsule(o,tp)<34*e.s)perfect();if(o.dead||o.spawn>0||k.hit.has(o)||o.inv>0)continue;
-    if(capsule(o,tp)<(REACH[k.type]||27)*max(1,e.s)){k.hit.add(o);let [d,kx,ky]=DMG[k.type];if(hero)d*=1+.2*lv('knuck');if(hero&&e.form==='solid'){d*=2;kx*=1.4}if(hero&&e.form==='bounce'){kx*=2.2;ky*=1.3}d*=might(e);if(!hero){d=e.dmg*might(e);kx=e.kind==='brute'||e.kind==='rubber'?620:260;ky=-220}
+    if(capsule(o,tp)<(REACH[k.type]||27)*max(1,e.s)){k.hit.add(o);let [d,kx,ky]=DMG[k.type];if(hero)d*=1+.2*lv('knuck');if(hero&&e.form==='solid'){d*=2;kx*=1.4}if(hero&&e.form==='bounce'){kx*=2.2;ky*=1.3}if(hero&&e.form==='water')kx=kx*1.7+120;if(hero&&e.form==='lava')d*=1.4;d*=might(e);if(!hero){d=e.dmg*might(e);kx=e.kind==='brute'||e.kind==='rubber'?620:260;ky=-220}
       const hv=HEAVY.has(k.type)||e.kind==='brute'||e.kind==='rubber';if(o===P&&defend('melee',e,sign(e.x-P.x)||-e.f,hv))return;
-      const ct=hero&&riposteHit(k,o);hurt(o,ct?d*2+8:d,(sign(o.x-e.x)||e.f)*(ct?610:kx),ct?-350:ky,ct||hv);
+      const ct=hero&&riposteHit(k,o);hurt(o,ct?d*2+8:d,(sign(o.x-e.x)||e.f)*(ct?610:kx),ct?-350:ky,ct||hv);if(hero)inkHit(o,k.type,hv);
       if(hero&&k.type==='wheel'&&!k.six){k.six=1;bump('finish')}
       if(hero&&k.type==='wheel'&&lv('finish')&&!k.rang){k.rang=1;const l=lv('finish');shock(o.x,o.y-38,by([0,170,250,420],[0,150,220,310])[l],by([0,16,26,36],[0,14,20,28])[l],o)}
       if(hero&&k.type==='fly'){e.vx*=-.28;e.vy=-430;e.jumps=0;e.flip=1;e.atk=null;return}
@@ -1459,7 +1628,7 @@ function hurt(e,d,kx,ky,heavy){
   splat(e.x,e.y-44*e.s,heavy?12:6,hero?COL.hero:isEr(e)?COL.rub:COL.ink);
   if(hero){e.inv=.55;combo=0;e.grip-=heavy?26:d;if(pencil.by===P&&e.grip<=0)dropPencil(kx)}
   else{
-    combo++;comboT=2.2;ink=min(INKMAX,ink+by(10,6,5,4)+min(combo,15)*.5);score+=10*combo;
+    combo++;comboT=2.2;ink=min(INKMAX,ink+(by(10,6,5,4)+min(combo,15)*.5)*gain());score+=10*combo;
     if(e.hp<=0&&heavy&&!(e.kind==='cut'&&!e.half)&&(E.length===1&&!queue.length&&!S.test))cine=.75;
     if(pencil.by===e)dropPencil(-kx*.5);
     if(e.item&&heavy){const b=e.item;e.item=null;b.held=null;wake(b);b.vy=-350;b.team='hero'}
@@ -1472,12 +1641,12 @@ function tally(e){
 function die(e,kx,ky){
   if(e===P&&drafts<lv('again')){drafts++;P.hp=P.mh*.5;P.inv=2.2;P.burn=P.stun=0;P.grip=26;pencil.by=P;ink=max(ink,INKMAX*.6);shots=shots.filter(q=>q.team!=='foe');cine=.6;shock(P.x,P.y-38,300,22);snd('morph');say(P.x,P.y-112,'Second draft!',COL.hero);return}
   if(e===P&&S.test){refill();P.inv=2;P.burn=P.stun=0;P.grip=26;combo=0;snd('morph');say(P.x,P.y-112,'Knocked out! Refilled',COL.boom);return}
-  if(e===P&&e.form){puff(e.form,40);e.form=null}e.dead=true;if(e.item){const b=e.item;e.item=null;b.held=null;wake(b);b.vy=-260}
+  if(e===P){for(const t of tricks)if(t.arms)letGoArms(t);e.trip=null}if(e===P&&e.form){puff(e.form,40);e.form=null}e.dead=true;if(e.item){const b=e.item;e.item=null;b.held=null;wake(b);b.vy=-260}
   if(pencil.by===e)dropPencil(0);
   if(e.back){const b=e.back;e.back=null;b.x=e.x;b.y=e.y-40;B.push(b);wake(b);b.vy=-200}
   if(e.rig||e.kind==='anim'){snd('clang');for(let i=0;i<(e.boss?50:16);i++)FX.push({x:e.x+rnd(-26,26),y:e.y-rnd(4,80)*e.s,vx:rnd(-320,320),vy:rnd(-460,40),r:rnd(2,6),c:COL.ink,t:rnd(.4,.9),drop:1})}else ragdoll(e,kx,ky);splat(e.x,e.y-40,16,e===P?COL.hero:isEr(e)?COL.rub:COL.ink,420);
   if(e===P){S.mode='over';stop=.25;setTimeout(gameOver,1300)}
-  else{ink=min(INKMAX,ink+by(15,8));if(!P.dead)P.hp=min(P.mh,P.hp+base('hp')*by(.04,.02)*lv('blot'));tally(e);E.splice(E.indexOf(e),1);score+=e.pts;
+  else{ink=min(INKMAX,ink+by(15,8)*gain());if(!P.dead)P.hp=min(P.mh,P.hp+base('hp')*by(.04,.02)*lv('blot'));tally(e);E.splice(E.indexOf(e),1);score+=e.pts;
     if(e.kind==='rocket'){const b=makeBody([ring(6,10)],'boom','foe');b.x=e.x;b.y=e.y-20;B.push(b);explode(b)}
     if(e.kind==='ball')snapBall(e);
     if(e.kind==='anim')for(const o of [...E])if(o.by===e||o.rig&&!E.some(a=>a.kind==='anim')){o.pts=0;o.half=1;if(o.kind==='rocket')E.splice(E.indexOf(o),1);else die(o,0,-200)}
@@ -1575,7 +1744,7 @@ function stepHero(dt){
   const e=P;tick(e,dt);if(e.dead)return;soak(e,dt);if(e.dead)return;
   e.grip=min(26,e.grip+dt*2.2);
   const ix=(keys.right?1:0)-(keys.left?1:0);
-  if(e.stun<=0&&e.dash<=0){
+  if(e.stun<=0&&e.dash<=0&&!e.trip){
     const a=(e.ground?4200:2600)*(e.form==='oil'?.4:onIce(e)&&e.form!=='ice'?.13:1),F=e.form&&FORM[e.form],tv=ix*(keys.ax||1)*e.sp*(1-load())*(F?F.sp:1)*(e.melt?1.35:1)*(e.form==='ice'&&onIce(e)?1.5:1)+(e.wx||0);if(e.lean>0)e.vx*=.0005**dt;else if(!(e.atk&&!e.atk.dud&&(e.atk.type==='dive'||e.atk.type==='fly'||!e.item&&e.atk.t<e.atk.dur*.5)))e.vx+=clamp(tv-e.vx,-a*dt,a*dt);
     if(ix&&!e.atk)e.f=ix;
   }
@@ -1599,13 +1768,11 @@ function stepHero(dt){
   const fk=e.form;
   if(e.atk||e.dash>0||e.evade>0)e.parryUntil=0;
   if(counterAttack()||e.atk?.counter);
-  else if(fk&&(FORM[fk].shot||fk==='boom')){
-    if((keys.hold||keys.hitq>0)&&!(e.shot>0)&&e.stun<=0&&!e.melt){if(fk==='boom')detonate(210,62);else spray(fk,aim())}
-    if(keys.hitq>0)keys.hitq-=dt;
-  }else if(keys.hitq>0){keys.hitq-=dt;if(attack(e,aim()))keys.hitq=0}
+  else if(keys.alt&&second(fk)&&!e.trip&&!e.melt&&!(e.atk&&!e.atk.dud)){if(!(e.shot>0)&&e.stun<=0){if(fk==='boom')detonate(210,62);else spray(fk,aim())}}
+  else if(keys.hitq>0&&!e.melt){keys.hitq-=dt;if(attack(e,aim()))keys.hitq=0}
   if(e.atk&&e.glide&&!e.atk.dud){const g=(e.glide.x-e.x)*e.f;if(g<42&&e.vx*e.f>0)e.vx=max(0,(e.glide.vx||0)*e.f)*e.f}else if(e.glide){e.vx*=.3;e.glide=null}
   if(e.atk?.type==='fly')e.vy-=GR*.9*dt;
-  move(e,dt);
+  if(!ride(e,dt))move(e,dt);
   if(e.ground)e.wr=.62;
   if(!e.wall&&!e.ground&&ix&&keys.jump&&e.wr>0)for(const b of B){if(b.held||b.rad<48||abs(b.x-e.x)>b.rad+14||!(b.sleep||hypot(b.vx,b.vy)<60))continue;if(b.pts.some(p=>{const w=wp(b,p);return(w.x-e.x)*ix>0&&abs(w.x-e.x)<13&&w.y<e.y-14&&w.y>e.y-60})){e.wall=ix;break}}
   e.wrun=false;
@@ -1617,7 +1784,7 @@ function stepHero(dt){
 /* ---------- bullets and bullet time ---------- */
 function perfect(){if(P.pf>now)return;P.pf=now+.18;P.streak=P.streakT>0?P.streak+1:1;P.streakT=1.6;stam=min(STMAX,stam+28);ink=min(INKMAX,ink+20);score+=50;cine=max(cine,.32);say(P.x,P.y-104,P.streak>1?'Dodged x'+P.streak:'Dodged!',COL.hero);snd('morph');bump('gift');
   if(lv('gift'))for(const g of lv('gift')>2?[-1,0,1]:[0]){const b=makeBody([ring(16,lv('gift')>1?21:12)],'boom');b.x=P.x+g*40;b.y=P.y-20;b.vx=g*260;b.vy=g?-220:0;b.fuse=.45+abs(g)*.12;b.safe=true;B.push(b)}}
-function shoot(e){const x=e.x+e.f*32,y=e.y-58*e.s,a=atan2(P.y-46-y,P.x-x)+rnd(-.04,.04);shots.push({x,y,vx:cos(a)*760,vy:sin(a)*760,t:2.6,by:e,team:'foe',d:9*hurts(),tr:[]});e.vx-=e.f*60;FX.push({x:x+e.f*6,y,vx:0,vy:0,t:.07,T:.07,ring:17});snd('gun')}
+function shoot(e,Q=P){const x=e.x+e.f*32,y=e.y-58*e.s,a=atan2(Q.y-46-y,Q.x-x)+rnd(-.04,.04);shots.push({x,y,vx:cos(a)*760,vy:sin(a)*760,t:2.6,by:e,team:'foe',d:9*hurts(),tr:[]});e.vx-=e.f*60;FX.push({x:x+e.f*6,y,vx:0,vy:0,t:.07,T:.07,ring:17});snd('gun')}
 function deflect(q){const e=q.by&&!q.by.dead?q.by:nearest(),a=e?atan2(e.y-46-q.y,e.x-q.x):Math.PI-atan2(q.vy,q.vx);q.team='hero';q.d=0;q.vx=cos(a)*1150;q.vy=sin(a)*1150;q.t=2;q.tr=[];snd('clang');say(q.x,q.y-20,'Deflected',COL.hero);hold(.035);score+=50;stam=min(STMAX,stam+14)}
 /* a curve lying on the ground turns a bullet by the angle of the bit it touches */
 function redirect(q,b){
@@ -1667,10 +1834,10 @@ function aim(){
 }
 function grab(){
   if(P.dead||S.mode!=='play')return;
-  if(P.form&&POUR[P.form]){say(P.x,P.y-104,'No hands in this form',COL.boom);return}
+  if(P.form&&POUR[P.form]||P.trip||trickOf('magnet')){special();return}
   if(P.item){toss(P,aim());step('throw');return}
   let q=null,d=88;for(const b of B){if(b.held||b.copy)continue;for(const p of b.pts){const w=wp(b,p),r=hypot(w.x-P.x,w.y-(P.y-40));if(r<d){d=r;q=b}}}
-  if(q){take(P,q);step('grab')}
+  if(q){take(P,q);step('grab')}else if(P.form)special();
 }
 /* put it down gently: a dropped bomb stays quiet */
 function drop(){
@@ -1691,7 +1858,7 @@ function thiefDraw(e){
   const b=makeBody(shape,shape[0].length===2&&random()<.3?'boom':'solid','foe');b.x=o.x;b.y=o.y-50;b.pop=0;B.push(b);take(o,b);say(e.x,e.y-100,NAME[b.kind]+'!',COL.boom);
 }
 function stepFoe(e,dt){
-  tick(e,dt);
+  tick(e,dt);const Q=lure(e);
   if(e.spawn>0)return;
   soak(e,dt);if(e.dead)return;
   if(e.cold>0)e.cold-=dt*.2;if(e.frozen>0){e.vx*=(onIce(e)?.6:.02)**dt;move(e,dt);placeItem(e);return}
@@ -1701,7 +1868,7 @@ function stepFoe(e,dt){
   if(e.boss&&e.stun<=0&&!P.dead&&!e.dummy&&bossMoves(e,dt)){move(e,dt);stepAttack(e,dt);placeItem(e);return}
   if(e.kind==='rough'&&e.stun<=0&&!P.dead&&!e.dummy&&pencil.by!==e&&roughMoves(e,dt)){move(e,dt);stepAttack(e,dt);placeItem(e);return}
   if(e.stun<=0&&!P.dead&&!e.dummy){
-    let tx=P.x,ty=P.y,flee=false,loose=!pencil.by;
+    let tx=Q.x,ty=Q.y,flee=false,loose=!pencil.by;
     if(pencil.by===e){flee=true;pencil.draw-=dt;
       if(pencil.draw<.6)e.tell=.1;if(pencil.draw<=0){pencil.draw=3.4;thiefDraw(e)}}
     else if(loose&&(e.kind==='thief'||(e.kind==='grunt'&&hypot(pencil.x-e.x,pencil.y-e.y)<260))){tx=pencil.x;ty=pencil.y+20}
@@ -1711,28 +1878,28 @@ function stepFoe(e,dt){
       if(q){tx=q.x;ty=q.y+30}
     }else if(!e.item&&e.kind==='grunt'&&!flee)for(const b of B)if(!b.held&&b.sleep&&!b.stuck&&b.m<4.5&&b.age>1.4&&abs(b.x-e.x)<34&&abs(b.y-e.y+20)<52&&e.cd<=0){take(e,b);say(e.x,e.y-100,'Yoink');break}
     let climb=null;
-    if(!flee&&(ty<e.y-90||(!e.ground&&e.up))){const h=e.ground?nodeOf(e):e.from??FL,n=NEXT[h][nodeOf({x:tx,y:ty})];if(e.ground)e.from=h;if(n!==undefined&&n!==FL&&(!e.ground||NODES[n].y<e.y-8)&&NODES[h].y>NODES[n].y&&!NODES[n].off){climb=NODES[n];tx=clamp(e.x,climb.x+26,climb.x+climb.w-26)+(P.x-e.x)*1e-4}}
+    if(!flee&&(ty<e.y-90||(!e.ground&&e.up))){const h=e.ground?nodeOf(e):e.from??FL,n=NEXT[h][nodeOf({x:tx,y:ty})];if(e.ground)e.from=h;if(n!==undefined&&n!==FL&&(!e.ground||NODES[n].y<e.y-8)&&NODES[h].y>NODES[n].y&&!NODES[n].off){climb=NODES[n];tx=clamp(e.x,climb.x+26,climb.x+climb.w-26)+(Q.x-e.x)*1e-4}}
     if(e.ground||climb)e.up=!!climb;
-    const dx=tx-e.x,dy=ty-e.y,dist=abs(P.x-e.x),reach=(e.item?min(150,e.item.reach*.85)+22:38)*max(1,e.s*.9);
-    let dir=sign(dx);if(flee)dir=e.x<XL+90?1:e.x>XR-90?-1:abs(P.x-e.x)<420?-sign(P.x-e.x)||1:0;
-    const near=!flee&&tx===P.x&&dist<reach&&abs(P.y-e.y)<70;
+    const dx=tx-e.x,dy=ty-e.y,dist=abs(Q.x-e.x),reach=(e.item?min(150,e.item.reach*.85)+22:38)*max(1,e.s*.9);
+    let dir=sign(dx);if(flee)dir=e.x<XL+90?1:e.x>XR-90?-1:abs(Q.x-e.x)<420?-sign(Q.x-e.x)||1:0;
+    const near=!flee&&tx===Q.x&&dist<reach&&abs(Q.y-e.y)<70;
     if(climb&&abs(dx)<6)dir=0;
     if(near&&!e.atk)dir=0;
     /* keep a loose ring around the hero */
     const busy=E.filter(o=>o!==e&&(o.wind>0||o.atk)).length;
-    if(!flee&&tx===P.x&&busy>1&&dist<150)dir=-sign(dx);
+    if(!flee&&tx===Q.x&&busy>1&&dist<150)dir=-sign(dx);
     /* spray cans stay back and send an arc of loose ink your way */
-    if(e.kind==='spray'&&!flee){const far=hypot(P.x-e.x,P.y-e.y),s=shoulder(e);e.mat??=random()<.5?'fire':'acid';
-      if(e.jt>0){dir=0;e.jt-=dt;e.f=sign(P.x-e.x)||1;if(e.jt<.42&&random()<dt*55&&grains.length<1200){const a=e.aimA+rnd(-.09,.09),v=e.aimV*rnd(.94,1.06);grains.push({x:clamp(s.x+cos(a)*30,XL+3,XR-3),y:clamp(s.y+sin(a)*30,TOP+3,FLOOR-5),vx:cos(a)*v,vy:sin(a)*v,m:POUR[e.mat],t:2,foe:1});if(now-(spray.t||0)>.09){spray.t=now;snd('fire')}}if(e.jt<=0)e.cd=rnd(2,3.2)}
-      else if(tx===P.x||climb){if(far<220&&!climb)dir=-sign(P.x-e.x);else if(far<440&&abs(P.y-e.y)<260)dir=0;
-        if(far>90&&far<560&&e.cd<=0&&!e.atk&&E.filter(o=>o.jt>0).length<2){e.jt=1.05;e.tell=.6;const t=.34+far*.0007,vx=(P.x-s.x)/t,vy=(P.y-46-s.y)/t-GR*.3*t;e.aimV=hypot(vx,vy);e.aimA=atan2(vy,vx)}}}
-    if(e.kind==='suit'&&!flee){const far=hypot(P.x-e.x,P.y-e.y);
-      if(e.aim>0){dir=0;e.aim-=dt;e.f=sign(P.x-e.x)||1;if(e.aim<=0){shoot(e);e.burst=(e.burst||0)-1;if(e.burst>0)e.aim=.13;else e.cd=rnd(1.5,2.6)}}
-      else if(tx===P.x||climb){if(far<250&&far>70&&!climb)dir=-sign(P.x-e.x);else if(far<560&&abs(P.y-e.y)<300)dir=0;
+    if(e.kind==='spray'&&!flee){const far=hypot(Q.x-e.x,Q.y-e.y),s=shoulder(e);e.mat??=random()<.5?'fire':'acid';
+      if(e.jt>0){dir=0;e.jt-=dt;e.f=sign(Q.x-e.x)||1;if(e.jt<.42&&random()<dt*55&&grains.length<1200){const a=e.aimA+rnd(-.09,.09),v=e.aimV*rnd(.94,1.06);grains.push({x:clamp(s.x+cos(a)*30,XL+3,XR-3),y:clamp(s.y+sin(a)*30,TOP+3,FLOOR-5),vx:cos(a)*v,vy:sin(a)*v,m:POUR[e.mat],t:2,foe:1});if(now-(spray.t||0)>.09){spray.t=now;snd('fire')}}if(e.jt<=0)e.cd=rnd(2,3.2)}
+      else if(tx===Q.x||climb){if(far<220&&!climb)dir=-sign(Q.x-e.x);else if(far<440&&abs(Q.y-e.y)<260)dir=0;
+        if(far>90&&far<560&&e.cd<=0&&!e.atk&&E.filter(o=>o.jt>0).length<2){e.jt=1.05;e.tell=.6;const t=.34+far*.0007,vx=(Q.x-s.x)/t,vy=(Q.y-46-s.y)/t-GR*.3*t;e.aimV=hypot(vx,vy);e.aimA=atan2(vy,vx)}}}
+    if(e.kind==='suit'&&!flee){const far=hypot(Q.x-e.x,Q.y-e.y);
+      if(e.aim>0){dir=0;e.aim-=dt;e.f=sign(Q.x-e.x)||1;if(e.aim<=0){shoot(e,Q);e.burst=(e.burst||0)-1;if(e.burst>0)e.aim=.13;else e.cd=rnd(1.5,2.6)}}
+      else if(tx===Q.x||climb){if(far<250&&far>70&&!climb)dir=-sign(Q.x-e.x);else if(far<560&&abs(Q.y-e.y)<300)dir=0;
         if(far>110&&far<760&&e.cd<=0&&!e.atk&&E.filter(o=>o.aim>0).length<2){e.aim=.6;e.burst=wave>=5?3:1}}}
-    if(e.wind>0){dir=0;e.wind-=dt;if(e.wind<=0){const s=shoulder(e);attack(e,atan2(e.boss?P.y-46-s.y:clamp(P.y-46-s.y,-40,40),(P.x-e.x)||1));if(e.kind==='brute')e.vx+=e.f*260}}
-    else if(near&&e.cd<=0&&!e.atk&&busy<2){e.wind=e.kind==='brute'?.62:e.kind==='rubber'?.5:e.kind==='copy'?.2:e.kind==='rough'?.32:.36;e.cd=e.kind==='copy'?rnd(.35,.8):e.kind==='rough'?rnd(.8,1.4):rnd(1,1.9);e.f=sign(P.x-e.x)||1}
-    else if(e.item&&!flee&&e.kind==='grunt'&&dist>190&&dist<480&&abs(P.y-e.y)<130&&e.cd<=0&&random()<dt*.6){const s=shoulder(e);toss(e,atan2(P.y-60-s.y,P.x-s.x),.72);e.cd=1.5}
+    if(e.wind>0){dir=0;e.wind-=dt;if(e.wind<=0){const s=shoulder(e);attack(e,atan2(e.boss?Q.y-46-s.y:clamp(Q.y-46-s.y,-40,40),(Q.x-e.x)||1));if(e.kind==='brute')e.vx+=e.f*260}}
+    else if(near&&e.cd<=0&&!e.atk&&busy<2){e.wind=e.kind==='brute'?.62:e.kind==='rubber'?.5:e.kind==='copy'?.2:e.kind==='rough'?.32:.36;e.cd=e.kind==='copy'?rnd(.35,.8):e.kind==='rough'?rnd(.8,1.4):rnd(1,1.9);e.f=sign(Q.x-e.x)||1}
+    else if(e.item&&!flee&&e.kind==='grunt'&&dist>190&&dist<480&&abs(Q.y-e.y)<130&&e.cd<=0&&random()<dt*.6){const s=shoulder(e);toss(e,atan2(Q.y-60-s.y,Q.x-s.x),.72);e.cd=1.5}
     if(e.block){if(!e.atk&&e.cd<=0){const b=e.block;attack(e,e.f>0?0:Math.PI);e.cd=.7;if(B.includes(b)){wear(b);snd('hit')}}if(e.jc<=0){e.vy=-860;e.ground=false;e.jc=1.4}e.block=null}
     if(!e.atk){const gr=(onIce(e)?320:1900)*dt;e.vx+=clamp(dir*e.sp-e.vx,-gr,gr);if(dir)e.f=dir}else if(e.ground)e.vx*=.02**dt;
     if(e.kind!=='rubber'&&(e.kind!=='brute'||random()<.5)){
@@ -1960,6 +2127,7 @@ function drawAnimator(e){
 /* ---------- poses and ragdolls ---------- */
 function ik(a,b,l,bend){const dx=b.x-a.x,dy=b.y-a.y,d=clamp(hypot(dx,dy),1,l*2-.5),h=sqrt(max(0,l*l-d*d/4)),n=hypot(dx,dy)||1,ex=a.x+dx/n*d,ey=a.y+dy/n*d;return[{x:(a.x+ex)/2-dy/n*h*bend,y:(a.y+ey)/2+dx/n*h*bend},{x:ex,y:ey}]}
 function pose(e){
+  if(e.fell>0&&e.ground)e={...e,y:e.y+24*e.s*min(1,e.fell*5)};
   const s=e.s,k=e.atk,kp=k?clamp(k.t/k.dur,0,1):0,f=k?.type==='round'&&kp<.3?-e.f:e.f,sp=e.wrun?1:min(1,abs(e.vx)/300),dirx=e.wrun?e.wall:sign(e.vx),run=e.wrun||e.ground&&abs(e.vx)>30&&!(e.lean>0),ph=e.run,br=sin(now*4+e.id)*1.2,sq=e.sq*5;
   const lean=clamp(e.vx*.02,-7,7)*s,hip={x:e.x-lean*.3,y:e.y-(34-sq-(run?abs(cos(ph))*3:0))*s},neck={x:e.x+lean,y:hip.y-(29-sq*.4)*s+br*.4};
   const bk=e.lean>0?min(1,e.lean*9,(.46-e.lean)*9):0;if(bk){hip.x+=f*7*bk;hip.y+=8*bk;neck.x=lerp(neck.x,hip.x-f*(e.lv?-25:27)*s,bk);neck.y=lerp(neck.y,hip.y-(e.lv?4:8)*s,bk)}
@@ -2080,7 +2248,8 @@ function hintText(){
   if(sketch?.ramp)return'Ramp: stays here and turns bullets by its angle';
   if(sketch)return sketch.kind?sketch.wt<TINY?`Tiny ${NAME[sketch.kind].toLowerCase()}: weak, and breaks fast. Draw it bigger.`:sketch.wt>HEAVY_W?`Heavy ${NAME[sketch.kind].toLowerCase()}: hits hard, but slows you down and tires you.`:`${NAME[sketch.kind]}: ${{blade:'fast, sticks into walls when thrown',shield:'blocks hits, rolls when thrown',boomerang:'comes back when thrown',club:'the more ink, the harder it hits',bow:'hit to shoot arrows',spring:'punches far, or put it down to launch off it',spike:'rolls through enemies, then waits as a trap',hammer:'two hands. Slow, but hits hardest and sends them flying'}[sketch.kind]}`:'Time is slow. Draw something.';
   if(P.melt&&P.y<FLOOR-1)return touch?'Melted. Tap Jump to seep through the platform.':'Melted. Press jump to seep through the platform.';
-  if(P.form&&P.formT<4.5)return`${FORM[P.form].n} form: ${FORM[P.form].d}`;
+  if(P.form&&P.formT<4.5)return`${FORM[P.form].n} form: ${touch?FORM[P.form].d.replace('{alt}','tap Blow up'):FORM[P.form].d}`;
+  if(P.form&&P.formT<10){const q=TRICK[P.form],k=second(P.form)&&P.form!=='boom';return touch?`${k?'Hold Spray to spray. ':''}Tap Special to ${q.d}.`:`${k?'Hold {alt} to spray. ':''}Press {grab} to ${q.d}.`}
   if(pencil.by!==P)return pencil.by?'They have your pencil! Hit the one carrying it.':'Your pencil is loose. Grab it first!';
   const pn=P.ground&&(S.test||wave>1)&&under(P);
   if(pn&&USE[pn.n]&&!(pn.cd>0)){const how=touch?'Jump, push the stick down and tap Hit to stomp.':'Jump, then click below you to stomp.';
@@ -2143,14 +2312,14 @@ function stepWave(dt){
   if(waveT<=0&&at>=0&&(E.length<cap||prestige)){waveT=rnd(.7,1.5)*max(.45,1-.045*late());const k=queue.splice(at,1)[0];let x;do x=rnd(max(XL+60,P.x-800),min(XR-60,P.x+800));while(abs(x-P.x)<260);const big=KIND[k].boss,q=!big&&random()<.45?PLAT[floor(random()*PLAT.length)]:null,qd=q&&abs(q.x+q.w/2-P.x);if(q&&!q.off&&qd>260&&qd<950)E.push(fighter(k,q.x+q.w/2,q.y));else E.push(fighter(k,x,FLOOR));if(twist.has('small'))shrinkFoe(E[E.length-1]);if(big){const e=E[E.length-1];e.hp=e.mh=e.hp*(1+.35*floor((wave-1)/10))*(wave>10&&wave%10===0&&wave%30?.6:1);snd('heavy');shake=12}toughen(E[E.length-1])}
   if(!queue.length&&!E.length){if(!stepWave.w)stepWave.w=1.6;stepWave.w-=dt;if(stepWave.w<=0){stepWave.w=0;P.hp=min(P.mh,P.hp+P.mh*by(.6,.5,.35,.2));ink=INKMAX;score+=wave*250;pay(wave);if(wave>=30)rise();else offer()}}else stepWave.w=0;
 }
-function reset(n=1,sc=0,up={},pr=0){$('undoAsk').hidden=true;
+function reset(n=1,sc=0,up={},pr=0){$('undoAsk').hidden=true;clearTricks();
   prestige=pr;  E=[];B=[];shots=[];pals=[];drafts=0;pencil??={by:1};setMap(n>=20);
   P=fighter('hero',680,FLOOR);UP={...up};fitUps();P.hp=P.mh;P.f=1;P.scarf=Array.from({length:7},()=>({x:680,y:FLOOR-68,ox:680,oy:FLOOR-68}));camSnap=true;E=[];B=[];R=[];FX=[];pencil={by:P,x:0,y:0,vx:0,vy:0,a:0,w:0,cd:0,draw:3};
   clearGuard();setTwist([]);for(const q of PLAT)q.warn=0;score=sc;combo=0;ink=INKMAX;sketch=null;step1=n>1?9:0;helper=0;stepWave.w=0;dc.clearRect(0,0,decal.width,decal.height);clearPowder();shots=[];stam=STMAX;cine=0;for(const q of PLAT){if(q.off)setPlat(q,true);q.off=q.shake=q.cd=0}trail=[];zoom={t:0,k:0};flood=null;
 }
 let tb=0;const fitBar=()=>{tb=S.test?$('tbar').offsetHeight+10:0;document.body.style.setProperty('--tb',tb+'px')};
 const setTest=v=>{S.test=v;document.body.classList.toggle('test',v);fitBar()};
-function clearAll(){clearGuard();setTwist([]);for(const q of PLAT)q.warn=0;E=[];pals=[];B=[];shots=[];FX=[];P.item=P.back=null;pencil.by=P;clearPowder();dc.clearRect(0,0,decal.width,decal.height)}
+function clearAll(){clearTricks();clearGuard();setTwist([]);for(const q of PLAT)q.warn=0;E=[];pals=[];B=[];shots=[];FX=[];P.item=P.back=null;pencil.by=P;clearPowder();dc.clearRect(0,0,decal.width,decal.height)}
 function addDummy(){const tw=$('tkind').value.match(/^tw-(.+)/)?.[1];if(tw){const on=!twist.has(tw);setTwist(on?[...twist,tw]:[...twist].filter(k=>k!==tw));say(P.x,P.y-110,TWIST[tw][0]+(on?' on':' off'),COL.hero);return}
   if($('tkind').value==='map'){setMap(!big);say(P.x,P.y-110,big?'Bigger canvas':'Normal canvas',COL.hero);return}
   if(E.length>11)return;const v=$('tkind').value,doll=v==='dummy',k=doll?'grunt':v,d=KIND[k].boss?300:150,x=P.x+P.f*d>XR-40||P.x+P.f*d<XL+40?P.x-P.f*d:P.x+P.f*d,e=fighter(k,x,P.y-10);Object.assign(e,{doll,dummy:doll||!S.fight,f:sign(P.x-x)||1},doll?{hp:120,mh:120}:{});if(twist.has('small'))shrinkFoe(e);if(!doll)toughen(e);E.push(e);snd('pop')}
@@ -2180,10 +2349,10 @@ function demo(){
 /* ---------- main step ---------- */
 function update(dt){
   now+=dt;if(foc){stepHero(dt*1.15);if(!P.dead)stepHero(dt*1.15)}else stepHero(dt);
-  for(const e of [...E])if(!e.dead){stepFoe(e,dt);if(e.wham&&!e.dead){const d=e.wham;e.wham=0;shake=max(shake,8);say(e.x,e.y-100*e.s,'Slam!',COL.hero);hurt(e,d,-e.wall*240,-240,true)}}
+  for(const e of [...E])if(!e.dead){stepFoe(e,dt);if(!e.dead)stepInked(e,dt);if(e.wham&&!e.dead){const d=e.wham;e.wham=0;shake=max(shake,8);say(e.x,e.y-100*e.s,'Slam!',COL.hero);hurt(e,d,-e.wall*240,-240,true)}}
   for(const e of [...pals]){tick(e,dt);if(e.rig)stepRig(e,dt);else stepPal(e,dt)}
   for(const b of [...B])if(B.includes(b)){stepBody(b,dt);if(b.gone&&!b.held)kill(b)}
-  stepPowder(dt);stepShots(dt);
+  stepTricks(dt);stepPowder(dt);stepShots(dt);
   stepPencil(dt);stepPlats(dt);stepWindow(dt);
   if(comboT>0){comboT-=dt;if(comboT<=0)combo=0}
   if(canDraw()&&!P.form)ink=min(INKMAX,ink+dt*REFILL*(owned('spare')?2:1)*INKMAX/1400);
@@ -2281,7 +2450,7 @@ function drawFighter(e){
   const J=pose(e),hero=e===P,twin=e.kind==='copy',s=e.s,fm=(hero||twin)&&e.form,prog=e.spawn>0?1-e.spawn/.75:1;
   if(e.pal&&e.life<2&&floor(real*10)%2)cx.globalAlpha=.4;let c=hero||e.pal?COL.hero:e.dummy?'#8480a8':e.kind==='thief'?'#6a35c9':isEr(e)?'#c2476a':e.kind==='cut'?CUT:e.kind==='rough'?'#56535f':COL.ink;if(e.flash>0)c=hero?'#fff':COL.boom;
   if(e.ground&&prog===1){cx.beginPath();cx.ellipse(e.x,e.y+1,17*s,3.5,0,0,TAU);cx.fillStyle='#1a183030';cx.fill()}
-  if(hero&&e.inv>0&&e.dash<=0&&floor(real*18)%2)cx.globalAlpha=.45;
+  if(hero&&e.inv>0&&e.dash<=0&&!e.trip&&floor(real*18)%2)cx.globalAlpha=.45;
   if(e.back&&!fm&&!e.dead)drawBack(e,J);
   if(e.item)drawBody(e.item);
   if(fm)drawForm(e,J);
@@ -2322,7 +2491,7 @@ function draw(){
   for(const b of B)if(!b.held)drawBody(b);
   for(const r of R){cx.globalAlpha=min(1,r.t);limbs(r.pts,r.col,6.5*r.s);cx.beginPath();cx.arc(r.pts.head.x,r.pts.head.y,12*r.s,0,TAU);cx.fillStyle=r.col;cx.fill();cx.globalAlpha=1}
   for(const p of FX)if(p.ghost){cx.globalAlpha=p.t/p.T*.4;limbs(p.ghost,COL.hero,6);cx.globalAlpha=1}
-  for(const e of pals)drawFighter(e);for(const e of E)drawFighter(e);if(!P.dead)drawFighter(P);drawShots();if(S.mode!=='menu')drawDefence();
+  for(const e of pals)drawFighter(e);for(const e of E)drawFighter(e);if(!P.dead)drawFighter(P);drawTricks();drawShots();if(S.mode!=='menu')drawDefence();
   if(!pencil.by)drawPencil(pencil.x,pencil.y,pencil.a,1.15,1);
   for(const p of FX){if(p.r){cx.beginPath();cx.arc(p.x,p.y,p.r*min(1,p.t*3),0,TAU);cx.fillStyle=p.c;cx.fill()}
     else if(p.ring){const t=1-p.t/p.T;cx.beginPath();cx.arc(p.x,p.y,p.ring*(.3+.7*t),0,TAU);cx.globalAlpha=1-t;if(!p.rc){cx.fillStyle='#ffd23f';cx.fill()}cx.lineWidth=14*(1-t)+1;cx.strokeStyle=p.rc||COL.boom;cx.stroke();cx.globalAlpha=1}}
@@ -2345,7 +2514,10 @@ function draw(){
 }
 const shown={};const put=(id,v)=>{if(shown[id]!==v){shown[id]=v;$(id).textContent=v}};
 function hud(){
-  if(touch&&shown.hold!==!!P.item){shown.hold=!!P.item;$('pad').classList.toggle('holding',shown.hold);document.querySelector('#pad [data-k=grab]').textContent=shown.hold?'Throw':'Grab'}
+  if(touch){const g=P.item?'Throw':P.form&&!P.dead?'Special':'Grab',w=g==='Special'&&tcd>0,n=second(P.form)?P.form==='boom'?'Blow up':'Spray':'';
+    if(shown.hold!==!!P.item){shown.hold=!!P.item;$('pad').classList.toggle('holding',shown.hold)}
+    if(shown.gr!==g){shown.gr=g;document.querySelector('#pad [data-k=grab]').textContent=g}if(shown.gw!==w){shown.gw=w;document.querySelector('#pad [data-k=grab]').classList.toggle('wait',w)}
+    if(shown.al!==n){shown.al=n;$('pad').classList.toggle('second',!!n);if(n)document.querySelector('#pad [data-k=alt]').textContent=n;else keys.alt=false}}
   if(touch)for(const [k,dim] of [['swap',!P.item&&!P.back],['rub',rubbed]]){const v=!usable(k)?0:dim?1:2;if(shown['w'+k]!==v){shown['w'+k]=v;const b=document.querySelector(`#pow [data-k=${k}]`);b.hidden=!v;b.classList.toggle('dim',v===1)}}
   if(touch)for(const [k,v] of [['draw',!!sketch],['morph',!!P.form],['focus',foc],['guard',guarding()]])if(shown['p'+k]!==v){shown['p'+k]=v;document.querySelector(`#pad [data-k=${k}]`).classList.toggle('act',v)}
   document.querySelectorAll('[data-slot]').forEach((b,i)=>{const d=!slots[i]||!canDraw()||!gratis(slots[i].mat)&&ink<slotCost(slots[i]);if(shown['s'+i]!==d){shown['s'+i]=d;b.classList.toggle('dim',d)}});
@@ -2373,8 +2545,8 @@ function frame(t){
 }
 
 /* ---------- input ---------- */
-const HELD=new Set(['left','right','jump','down','dash','focus','guard']);
-function press(k){if(k==='guard')raiseGuard();if(k==='jump')P.buf=.12;if(k==='dash')P.db=.3;keys[k]=true}
+const HELD=new Set(['left','right','jump','down','dash','focus','guard','alt']);
+function press(k){if(k==='guard')raiseGuard();if(k==='jump')P.buf=.12;if(k==='dash')P.db=.3;if(k==='alt'&&!second(P.form))say(P.x,P.y-104,P.form?'No second attack in this form':touch?'Only in a form':'Hold '+keyName('draw')+' to draw',COL.ink);keys[k]=true}
 function setInk(k){S.ink=k;if(sketch&&!sketch.st.length)sketch.mat=k;document.querySelectorAll('[data-ink]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ink===k))}
 let gulp=false;
 /* ---------- encyclopedia ---------- */
@@ -2511,7 +2683,7 @@ for(const [key,title,first,label,lead,tip,links] of enemies){
 }
 const inkData={
  solid:['Solid','Rigid drawings','The stroke defines the shape. Start at the grip for a blade or club. The longer and heavier the drawing, the more effort it takes to swing.','A downward dive in Iron form sends out a shockwave. Unarmed attacks hit twice as hard.','d-hammer d-blade'],
- boom:['Boom','Explosive drawings','A damaging impact, a hard thrown landing or contact with heat can detonate a loose object. Bigger drawings create wider blasts.','Drop a bomb gently and ignite it from a distance. In Bomb form an attack costs 15 ink and launches you.','u-boom d-bow'],
+ boom:['Boom','Explosive drawings','A damaging impact, a hard thrown landing or contact with heat can detonate a loose object. Bigger drawings create wider blasts.','Drop a bomb gently and ignite it from a distance. In Bomb form, blowing up costs 15 ink and launches you.','u-boom d-bow'],
  bounce:['Bounce','Elastic drawings','Drawings rebound from surfaces. A held Bounce shield can launch nearby attackers.','Launch a spring shot or use Rubber form and hold jump to bounce higher.','d-spring d-shield'],
  sand:['Sand','Falling grains','Loose grains collect in low spots and sink through lighter liquids. A wide pile supports fighters.','Build a staircase, or a wall to hide behind.',''],
  water:['Water','Cooling liquid','Puts out burning fighters, cools lava, floats oil and leaves rivals wet.','Douse a rival before using Ice. It also puts out a boss made of fire.','e-copy'],
@@ -2523,11 +2695,11 @@ const inkData={
  ice:['Ice','Freezing ink','Temporary ice falls onto surfaces, spreads into nearby water and makes the ground slippery. Cold builds up on opponents.','Wet a rival and spray frost until it freezes. Hit it before the ice thaws. In Ice form water below your feet freezes as you move.','r-shatter']
 };
 for(const key of INKS){
- const [title,label,lead,tip,links]=inkData[key],f=FORM[key];
+ const [title,label,lead,tip,links]=inkData[key],f=FORM[key],q=TRICK[key];
  add({id:'m-'+key,cat:2,key,title,label,lead,icon:key,tag:POUR[key]?'Loose ink':'Object ink',related:toIDs(links),aliases:'morph '+f.n+' '+key,
-   blocks:[[f.n+' form · {morph}',f.d[0].toUpperCase()+f.d.slice(1)],['Try it',tip,'tip'],
+   blocks:[[f.n+' form · {morph}',f.d[0]==='{'?'Press '+f.d:f.d[0].toUpperCase()+f.d.slice(1)],['Special move: '+q.n+' · {grab}',q.h],['Try it',tip,'tip'],
       ['Form stats','Move at '+Math.round(f.sp*100)+'% of normal speed. Take '+Math.round(f.hurt*100)+'% of normal direct hit damage and '+Math.round(f.kb*100)+'% of normal knockback.'],
-      ['Ink costs','Costs above include your current upgrades. You need 9 ink to transform, and it uses 4. Press {morph} again on the same ink to return.']]});
+      ['Ink costs','Costs above include your current upgrades. You need 9 ink to transform, and it uses 4. A special move uses 12 and takes 5 seconds to come back. Hits give back only a fifth of the usual ink while you are transformed. Press {morph} again on the same ink to return.']]});
 }
 /* One record per interaction. Both ingredients point to the same page. */
 const interactions=[
@@ -2589,7 +2761,7 @@ const combat=[
  ['counter','Counterattack','650 ms window','reflect','When PARRY appears, click or press {hit} before the gold bar empties. Your fighter lunges at the attacker if it is close.','The first successful counter connection gets extra damage and heavy knockback. An empty-handed cross deals double damage plus 8. A weapon counter deals 1.6 times damage plus 6.','In Test mode add an enemy, enable Fight back and let it approach. Face it, tap Block late in the wind-up, then click once.','f-guard e-grunt d-hammer'],
  ['combo','Combos','Six-hit chain','power','Click or press {hit} to chain a jab, cross, hook, knee, roundhouse and wheel kick. Aim up for an uppercut.','Attack during a dash to slide. While moving in the air, aim at a rival for a flying kick. Aim down while airborne to dive.','Watch stamina. Exhausted attacks are weaker. Stop attacking briefly so the meter recovers.','u-finish f-move'],
  ['move','Movement and stamina','Dash and dodge','time','Use {left} and {right} to run. Press {jump} twice to double jump. Hold jump against a wall to run up it.','Press {dash} while moving for a dash, or stand still on the ground to dodge. Either costs 16 stamina without Fresh legs. A last-moment dodge restores 28. Hold {focus} for bullet time, at 24 stamina a second without Frame by frame.','Dash just as a bullet reaches you. A successful dodge can also leave a Parting gift if you have the upgrade.','u-gift u-jump f-guard'],
- ['form','Transform','Become the ink','well','Select an ink and press {morph} with the pencil. Press again with the same ink to change back.','Loose ink forms release your held drawing. Hold attack to spray. Sand, Water, Oil, Acid and Lava can flatten while grounded. Each form has its own speed, damage resistance and drain.','Choose Ice, transform and run over a pool. Turn Unlimited off in Test mode to see the cost.','m-ice r-seep r-absorb u-form'],
+ ['form','Transform','Become the ink','well','Select an ink and press {morph} with the pencil. Press again with the same ink to change back.','Loose ink forms release your held drawing. Punches and kicks carry the ink. Hold {alt} to spray, or to blow up as a Bomb. Press {grab} for the special move of that form. In Iron, Bomb and Rubber you need empty hands and nothing to pick up. Sand, Water, Oil, Acid and Lava can flatten while grounded.','Choose Ice, transform and run over a pool. Turn Unlimited off in Test mode to see the cost.','m-ice r-seep r-absorb u-form'],
  ['save','Saved drawings','Three slots','stamp','Hold a drawing and tap {slot0}, {slot1} or {slot2} for an empty slot. Hold a slot key for 0.45 seconds to replace a saved sketch.','With the pencil and free hands, tap a saved slot to recreate its shape and material for ink.','Make a bow and save it. Drop it with {drop}, then tap the slot again. Settings lets you change all three keys.','d-bow'],
  ['paint','Paint controls','Stomp a yellow edge','tool','Jump above a highlighted panel and attack downward. Each control then takes 18 seconds to recharge.','History rewinds your position and can restore lost health, ink or pencil from roughly four seconds ago. Zoom shrinks rivals on the left or enlarges you on the right for ten seconds.','Pick a loose ink and stomp Colours for a flood. Try Water followed by Ice.','r-paint r-freeze'],
  ['waves','Waves and prestige','30 waves','heart','Pick a card after each ordinary wave. Bosses come on waves 5, 10, 20 and 30, and wave 20 brings two at once.','The canvas expands at wave 20. Beat the last boss at wave 30 to reach the next prestige. You go back to wave 1 without your cards, but keep your points, upgrades and unlocked cards, and pick one of three powers to keep forever. Once you have all six there is nothing more to pick.','Every wave, enemies have 6% more health and hit 5% harder than the wave before. For bosses that is 2% and 5%. A prestige counts as five more waves. It also doubles the bosses, up to 4 on the canvas at once, but each has 25% less health. Between waves you recover 30, 20, 10 or 0 HP on Very easy, Easy, Normal or Hard respectively. Ink refills on all four.','e-rubber e-copy e-anim f-twist f-perfect f-spare f-eraser f-hands f-bookmark f-undo'],
@@ -2652,9 +2824,9 @@ function badge(e){
 }
 /* Use current key labels in the guide and escape anything supplied by the keyboard layout. */
 /* on a phone, name the buttons on the screen instead of keys */
-const PAD={draw:'Draw',grab:'Grab',drop:'Drop',swap:'Swap',rub:'Rub out',morph:'Morph',guard:'Block',hit:'Hit',jump:'Jump',dash:'Dash',focus:'Slow',add:'Add',fight:'Fight back',free:'Unlimited',ups:'Upgrades',clear:'Clear'};
+const PAD={alt:'Spray',draw:'Draw',grab:'Grab',drop:'Drop',swap:'Swap',rub:'Rub out',morph:'Morph',guard:'Block',hit:'Hit',jump:'Jump',dash:'Dash',focus:'Slow',add:'Add',fight:'Fight back',free:'Unlimited',ups:'Upgrades',clear:'Clear'};
 const TAPS=[['Right-drag for a single stroke. For several strokes, hold {draw} while drawing with the left button, then release the key.','Tap Draw, sketch on the screen, then lift. To add another line, start it within half a second.'],
- ['Hold {draw} while you draw both lines.','Start the second line within half a second of the first.'],['hold {draw}','tap Draw'],['Hold {draw}','Tap Draw'],['Hold attack to fire at the cursor','Hold Hit to fire'],['Hold attack','Hold Hit'],
+ ['Hold {draw} while you draw both lines.','Start the second line within half a second of the first.'],['hold {draw}','tap Draw'],['Hold {draw}','Tap Draw'],['Hold attack to fire at the cursor','Hold Hit to fire'],['Hold attack','Hold Hit'],['Press {alt} to blow up','Tap Blow up to explode'],['Press {grab} for','Tap Special for'],['Hold {alt}','Hold Spray'],
  ['click or press {hit}','tap Hit'],['Click or press {hit}','Tap Hit'],['then click once','then tap Hit once'],['Use {left} and {right} to run','Use the stick to run'],['Press {jump}','Tap Jump'],['Hold {focus}','Tap Slow'],
  ['tap {slot0}, {slot1} or {slot2} for an empty slot. Hold a slot key for','tap an empty box to save it. Hold a box for'],['tap the slot again. Settings lets you change all three keys.','tap the box again.'],['click for each level','tap for each level']];
 const words4=s=>touch?kt(TAPS.reduce((t,[a,b])=>t.replaceAll(a,b),s).replace(/\{(\w+)\}/g,(m,k)=>PAD[k]||m).replace(/\bclick(?= to| for)/gi,m=>m[0]==='C'?'Tap Hit':'tap Hit')):kt(s);
@@ -2673,7 +2845,7 @@ function stats(e){
   if(e.cat===2){
     const key=e.key,f=FORM[key],eff=S.mode==='menu'?0:lv('form'),bulk=POUR[key]&&S.mode!=='menu'?lv('bulk'):0;
     const facts=[...(touch?[]:[['Select',keyName('ink-'+key)]]),['Draw cost',+(COST[key]*[1,.5,.33,.2][bulk]).toFixed(3)+'×'],['Form drain',+(f.drain*[1,.6,.4,.25][eff]/14).toFixed(1)+' ink a second']];
-    if(f.shot)facts.push(['Per burst',+(f.shot/14).toFixed(1)+' ink']);return facts;
+    if(f.shot)facts.push(['Per burst',+(f.shot*SPRAY/14).toFixed(1)+' ink']);return facts;
   }
   if(e.cat===4&&e.key==='bow')return Object.keys(ARROW).map(id=>[inkData[id][0]+' arrow',+(ARROW[id]*(S.mode!=='menu'&&lv('double')>2?.5:1)/14).toFixed(1)+' ink']);
   if(e.cat!==0)return e.facts||[];
@@ -2839,7 +3011,7 @@ addEventListener('keydown',e=>{
 });
 /* a key that was just chosen must not also press the button it lands on */
 addEventListener('keyup',e=>{if(gulp){gulp=false;e.preventDefault()}},true);
-addEventListener('keyup',e=>{const a=KEY[e.code];if(!a)return;if(fieldBook.open){if(HELD.has(a))keys[a]=false;return}if(HELD.has(a))keys[a]=false;else if(a==='hit'){if(mouse.pid==null)keys.hold=false}else if(a.startsWith('slot'))slotUp(+a[4]);else if(a==='draw'){penUp();endSketch()}});
+addEventListener('keyup',e=>{const a=KEY[e.code];if(!a)return;if(fieldBook.open){if(HELD.has(a))keys[a]=false;return}if(HELD.has(a))keys[a]=false;else if(a==='hit'){if(mouse.pid==null)keys.hold=false}else if(a.startsWith('slot'))slotUp(+a[4]);else if(a==='grab')letGo();else if(a==='draw'){penUp();endSketch()}});
 $('set').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b){if(hear?.id===b.dataset.act&&hear.i===+b.dataset.i)return;listen(b.dataset.act,+b.dataset.i)}else if(hear){hear=null;drawKeys();kmsg(KTIP)}});
 $('vol').addEventListener('input',()=>{opts.vol=+$('vol').value;$('volo').textContent=opts.vol;setVol();saveOpts()});
 $('vol').addEventListener('change',()=>{audio();snd('pop')});
@@ -2873,8 +3045,8 @@ const up=e=>{if(mouse.pid===e.pointerId&&(e.button===0||e.type==='pointercancel'
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 document.querySelectorAll('#pad [data-k]').forEach(b=>{const k=b.dataset.k;
   b.addEventListener('pointerdown',e=>{e.preventDefault();audio();b.classList.add('on');if(S.mode!=='play')return;
-    if(k==='guard'){b.setPointerCapture?.(e.pointerId);press(k)}else if(k==='draw')sketch?endSketch():beginSketch();else if(k==='grab')grab();else if(k==='drop')drop();else if(k==='swap')swapHands();else if(k==='rub')rubFoe();else if(k==='morph')become(S.ink);else if(k==='hit'){keys.hitq=.2;keys.hold=keys.auto=true}else if(k==='focus')keys.focus=!keys.focus&&stam>0;else press(k)});
-  for(const n of ['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>{if(!b.classList.contains('on'))return;b.classList.remove('on');if(k==='hit')keys.hold=keys.auto=false;if(k==='jump'||k==='dash'||k==='guard')keys[k]=false});b.addEventListener('contextmenu',e=>e.preventDefault())});
+    if(k==='guard'||k==='alt'){b.setPointerCapture?.(e.pointerId);press(k)}else if(k==='draw')sketch?endSketch():beginSketch();else if(k==='grab')grab();else if(k==='drop')drop();else if(k==='swap')swapHands();else if(k==='rub')rubFoe();else if(k==='morph')become(S.ink);else if(k==='hit'){keys.hitq=.2;keys.hold=keys.auto=true}else if(k==='focus')keys.focus=!keys.focus&&stam>0;else press(k)});
+  for(const n of ['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>{if(!b.classList.contains('on'))return;b.classList.remove('on');if(k==='hit')keys.hold=keys.auto=false;if(k==='jump'||k==='dash'||k==='guard'||k==='alt')keys[k]=false;if(k==='grab')letGo()});b.addEventListener('contextmenu',e=>e.preventDefault())});
 /* after two-finger play a browser can swallow the click of the next tap, so finish the tap ourselves, once */
 let tapOn=null,clicked=true,own=null,ownT=0;
 addEventListener('pointerdown',e=>{const b=e.pointerType==='touch'&&e.target.closest?.('button');tapOn=b&&!b.dataset.k&&!b.dataset.slot?{b,id:e.pointerId,x:e.clientX,y:e.clientY}:null},true);
