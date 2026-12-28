@@ -342,11 +342,20 @@ body.rxLearn #rxDrill[hidden]{display:none}
 body.rxLearn .veil{z-index:6}
 [data-ink]{position:relative;overflow:hidden}
 [data-ink].rxCold:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--recover);background:#ffd423;pointer-events:none}
-@media(max-height:705px) or (max-width:900px){.hl,.hr{gap:12px;padding:18px 24px}.links{gap:7px}.links button{min-height:44px;font-size:22px}.sheet h1{font-size:clamp(45px,7vw,87px)}#play{min-height:56px;font-size:32px}}
-@media(max-width:760px){.hl,.hr{padding:14px 15px;gap:10px}.sheet h1{font-size:clamp(30px,10vw,63px)}.links button{font-size:21px;padding:4px 9px}#rxContent{padding:14px}#rxContent .rxGrid{gap:10px}#rxContent .rxLesson{padding:10px}#rxDialog .rxHead{padding:10px 14px}#rxDialog h2{font-size:31px}}
-@media(max-width:500px){#rxContent .rxGrid{grid-template-columns:1fr}.rxLesson svg{height:62px}.rxLesson small{min-height:0}}
-@media(max-height:540px) and (min-width:761px){.hl,.hr{padding:10px 15px;gap:7px}.links button{min-height:44px;font-size:20px;padding:3px 12px}.sheet h1{font-size:7vw}.hl>p{display:none}#rxContent .rxGrid{gap:8px}.rxLesson svg{height:60px}}
+@media(max-width:760px){#rxContent{padding:14px}#rxContent .rxGrid{gap:10px}#rxContent .rxLesson{padding:10px}#rxDialog .rxHead{padding:10px 14px}#rxDialog h2{font-size:31px}}
+/* small screens: the picture goes next to the words, so all four fit without scrolling */
+@media(max-width:760px),(max-height:600px){#rxContent{gap:10px;padding:12px 18px 18px}#rxContent .rxGrid{gap:9px}#rxContent .rxLesson{grid-template-columns:84px minmax(0,1fr);align-content:center;align-items:center;gap:3px 12px;padding:8px 12px 10px}.rxLesson svg{width:84px;height:44px;grid-row:1/3}.rxLesson b{font-size:23px;align-self:end}.rxLesson small{min-height:0;align-self:start}#rxDialog .rxHead{padding:8px 18px}#rxDialog h2{font-size:31px}}
+@media(max-width:600px){#rxContent .rxGrid{grid-template-columns:1fr}}
+@media(max-width:760px),(max-height:480px){.sheet h1{margin-bottom:5px}}
+/* with Start from and Bookmark there too, a low or narrow start screen closes up a little */
+@media(max-height:620px) and (min-width:761px){.sheet:has(#fromR:not([hidden])) :is(.hl,.hr){gap:7px;padding-block:10px}.sheet:has(#fromR:not([hidden])) .hl>p{display:none}.sheet:has(#fromR:not([hidden])) #play{min-height:56px;font-size:32px}.sheet:has(#fromR:not([hidden])) h1{margin-bottom:5px}}
+@media(max-width:760px){.sheet:has(#fromR:not([hidden])) :is(.hl,.hr){gap:9px;padding-block:11px}}
+#set #rxPadOpen{background:var(--paper)}#set #rxPadOpen:hover{background:#cfdaff}
+body:not(.touch) .opts .tonly{display:none}.touch #sdone{margin-left:auto}
+#rxDrill.ok #rxNext{background:var(--desk)}
 @media(max-width:920px) or (max-height:560px){#rxDrill{width:calc(100% - 12px);max-width:none;gap:5px;top:4px;padding:4px 6px;box-shadow:1px 2px var(--ink);border-width:2px}#rxDrill button{padding:5px 8px;font-size:14px;min-height:33px}#rxDrillStep{font-size:14px}#rxDrill b{font-size:20px}#rxDrill>div{padding:2px;flex:1 1 180px}}
+/* upright: the words on top, the buttons in one row below them */
+@media(max-width:600px){#rxDrill{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 8px 8px}#rxDrill:has(#rxStepInk:not([hidden])){grid-template-columns:repeat(5,minmax(0,1fr))}#rxDrill>div{grid-column:1/-1;grid-row:1}#rxDrill button,#rxDrill #rxStepInk{min-width:0;min-height:40px;padding:5px 4px}}
 #rxTabs button[aria-pressed=true]{background:var(--hero);color:#fff}
 #rxPadState{font-size:14px;color:#474460;margin-left:auto}
 #rxBinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -418,7 +427,7 @@ body.rxLearn .veil{z-index:6}
     <div><h2 id="hwt">How to play</h2><p>Whatever you sketch becomes real: weapons, walls, water, fire. You can even become the ink. Just don't let them take the pencil.</p></div>
     <section>
       <dl class="keys">
-        <dt data-t="{left} {right}, {jump*}"></dt><dd data-t="Run and double jump. Hold {jump} against a wall to run up it."></dd>
+        <dt data-t="{left} {right}, {jump*}"></dt><dd data-t="Run and double jump. Hold {jump} against a wall to run up it. Tap {down} to drop through a platform."></dd>
         <dt data-t="{dash}"></dt><dd>Dash when moving, dodge when still. Both use stamina, but a last-moment dodge gives it back.</dd>
         <dt>Left click</dt><dd>Keep clicking for a six-hit combo, or a flying kick in the air. Hits use stamina and are weak without it.</dd>
         <dt data-t="{focus}"></dt><dd>Hold for bullet time. It drains stamina.</dd>
@@ -426,8 +435,13 @@ body.rxLearn .veil{z-index:6}
         <dt>Right-drag</dt><dd data-t="Slow time and draw. Hold {draw} instead to draw more than one line."></dd>
         <dt>Shapes</dt><dd>A long line makes a blade, a curve a boomerang, a loop a shield. Try a D for a bow, a zigzag for a spring, a star for a spiked ball, a T for a hammer. A curve drawn on the ground is a ramp that turns bullets. Big drawings hit harder but slow you down. Tiny ones are weak.</dd>
         <dt data-t="{grab}"></dt><dd data-t="Grab, then throw at the cursor. To put it down: {drop}."></dd>
-        <dt data-t="{morph}"></dt><dd data-t="Become the ink you picked. Press again to turn back. In a form your punches carry the ink, {alt} is a second attack and {grab} is a special move."></dd>
-        <dt data-t="{inks}, or scroll"></dt><dd>Pick an ink. The first three make objects. The rest pour: sand, water, fire, oil, gunpowder, lava, acid and ice.</dd>
+        <dt data-t="{morph}"></dt><dd data-t="Become the ink you picked. Press again to turn back. Solid makes you Iron, Boom a Bomb and Bounce Rubber. Your punches carry the ink."></dd>
+        <dt data-t="{inks}, or scroll"></dt><dd>Pick an ink. The first three make objects. The rest pour: sand, water, fire, oil, gunpowder, lava, acid and ice. In a form, the key of another ink changes you at once, and so does a click on it. Scrolling only picks one.</dd>
+        <dt data-t="{alt} in a form"></dt><dd>Your second move. Rubber pulls an enemy to you, Iron charges through them, Bomb blows up, Ice skates. The rest spray.</dd>
+        <dt data-t="{grab} in a form"></dt><dd>Your special move. It costs 12 ink, and each ink has its own 5 second wait.</dd>
+        <dt>Skate and fly</dt><dd data-t="As Ice, run and hold {alt} to skate. Hold {jump} to climb or {down} to dive. The ice ramp you leave stays for about 5 seconds, and a friend can use it too. As Fire, hold {jump} to fly. Run and aim to steer."></dd>
+        <dt data-t="{down}, {melt}"></dt><dd data-t="As Sand, Water, Oil, Lava or Acid, hold {down} to melt into a puddle. Tap {melt} to stay a puddle without holding a key, and tap it again to stand up."></dd>
+        <dt>Ink combos</dt><dd>Change ink in the middle of a move. Pull an enemy as Rubber, change to Iron and hit to launch it. Try combos on the start screen lets you practise all four.</dd>
         <dt data-t="{slot0}, {slot1}, {slot2}"></dt><dd>Save the drawing you're holding, then press again to draw it instantly. Hold to replace it.</dd>
         <dt>Points</dt><dd>You earn them for every wave you clear, and keep them when you lose. Spend them on Upgrades. Goals unlock more cards.</dd>
         <dt>Yellow edge</dt><dd>Jump and click below you to stomp that panel: Undo, Zoom or Colours</dd>
@@ -441,7 +455,12 @@ body.rxLearn .veil{z-index:6}
         <dt>Shapes</dt><dd>A long line makes a blade, a curve a boomerang, a loop a shield. Try a D for a bow, a zigzag for a spring, a star for a spiked ball, a T for a hammer. A curve drawn on the ground is a ramp that turns bullets. Big drawings hit harder but slow you down. Tiny ones are weak.</dd>
         <dt>Grab</dt><dd>Pick up a drawing. While you hold it, this becomes Throw, and Drop appears by Slow.</dd>
         <dt>Slow</dt><dd>Tap for bullet time, tap again to stop. It drains stamina.</dd>
-        <dt>Morph</dt><dd>Become the ink you picked. Swipe the ink row for more. In a form your punches carry the ink, Spray is a second attack and Grab becomes your special move.</dd>
+        <dt>Morph</dt><dd>Become the ink you picked. Swipe the ink row for more. Solid makes you Iron, Boom a Bomb and Bounce Rubber. Your punches carry the ink. Tap another ink to change at once, or Undo to turn back.</dd>
+        <dt>Spray</dt><dd>Your second move. It shows up in a form, and its name changes with the ink. Pull drags an enemy to you, Charge runs through them, Blow up explodes.</dd>
+        <dt>Special</dt><dd>Grab turns into this in a form. It costs 12 ink, and each ink has its own 5 second wait.</dd>
+        <dt>Skate and fly</dt><dd>As Ice, run and hold Skate. Push the stick up to climb or down to dive. The ice ramp you leave stays for about 5 seconds, and a friend can use it too. As Fire, hold Jump to fly and steer with the stick.</dd>
+        <dt>Melt</dt><dd>As Sand, Water, Oil, Lava or Acid, hold the stick down to become a puddle.</dd>
+        <dt>Ink combos</dt><dd>Change ink in the middle of a move. Pull an enemy as Rubber, change to Iron and hit to launch it. Try combos on the start screen lets you practise all four.</dd>
         <dt>Boxes</dt><dd>Save the drawing you're holding, then tap to draw it again. Hold to replace it.</dd>
         <dt>Points</dt><dd>You earn them for every wave you clear, and keep them when you lose. Spend them on Upgrades. Goals unlock more cards.</dd>
         <dt>Yellow edge</dt><dd>In the air, push the stick down and tap Hit to stomp that panel</dd>
@@ -861,7 +880,7 @@ function shock(x,y,r,d,skip){
 /* ---------- settings and keys ---------- */
 const ACTS=[
   ['kl','Move',[['left','Run left','KeyA ArrowLeft'],['right','Run right','KeyD ArrowRight'],['jump','Jump','KeyW Space ArrowUp'],['down','Down, melt','KeyS ArrowDown'],['melt','Stay melted, on or off','ControlLeft ControlRight'],['dash','Dash, dodge','ShiftLeft ShiftRight']]],
-  ['kr','Fight and draw',[['guard','Block, parry','KeyX'],['hit','Hit','KeyJ','Left click'],['alt','Second attack in a form','KeyQ'],['draw','Draw','Tab','Right-drag'],['grab','Grab, throw, special move','KeyE'],['drop','Drop item','KeyB'],['swap','Swap drawing','KeyK'],['rub','Your own eraser','KeyL'],['morph','Become ink','KeyF'],['focus','Bullet time','KeyC']]],
+  ['kr','Fight and draw',[['guard','Block, parry','KeyX'],['hit','Hit','KeyJ','Left click'],['alt','Second move in a form','KeyQ'],['draw','Draw','Tab','Right-drag'],['grab','Grab, throw, special move','KeyE'],['drop','Drop item','KeyB'],['swap','Swap drawing','KeyK'],['rub','Your own eraser','KeyL'],['morph','Become ink','KeyF'],['focus','Bullet time','KeyC']]],
   ['kl','Saved drawings',[['slot0','First','KeyZ'],['slot1','Second','KeyN'],['slot2','Third','KeyV']]],
   ['kr','Test mode',[['add','Add enemy','KeyT'],['fight','Fight back','KeyG'],['free','Unlimited','KeyY'],['ups','Upgrades','KeyU'],['clear','Clear all','KeyR']]],
   ['kl','Game',[['book','Encyclopedia','KeyH'],['pause','Pause','KeyP','Esc']]],
@@ -1358,17 +1377,22 @@ const clearPowder=()=>{M.fill(0);grains=[];bangs=[];spill=null;live=0};
 /* ---------- becoming the ink ---------- */
 /* sp speed, hurt damage taken, kb knockback taken, drain ink per second, shot ink per burst */
 const FORM={
-  solid:{n:'Iron',sp:.85,hurt:.3,kb:.15,drain:85,d:'{alt} to charge through enemies. Break frozen enemies for extra damage.'},
-  boom:{n:'Bomb',sp:1,hurt:.8,kb:1,drain:70,d:'{alt} to blow up, and survive it.'},
-  bounce:{n:'Rubber',sp:1.15,hurt:.6,kb:1.5,drain:70,d:'{alt} to pull. Switch to Iron and hit as the arm reels in.'},
-  sand:{n:'Sand',sp:1,hurt:.5,kb:.4,drain:75,shot:34,d:'hits slow enemies down. Hold {down} to sink into a pile.'},
-  water:{n:'Water',sp:1.25,hurt:.6,kb:.8,drain:75,shot:30,d:'hits push enemies far. Hold {down} to melt. Fire boils you.'},
-  fire:{n:'Fire',sp:1.15,hurt:.8,kb:1,drain:105,shot:40,d:'hits and touch set enemies on fire. Hold jump to fly. Avoid water.'},
-  oil:{n:'Oil',sp:1.75,hurt:.8,kb:1,drain:70,shot:30,d:'slide fast, and heavy hits make enemies slip. A spark turns you to fire.'},
+  solid:{n:'Iron',sp:.85,hurt:.3,kb:.15,drain:85,d:'press {alt} to charge through enemies.'},
+  boom:{n:'Bomb',sp:1,hurt:.8,kb:1,drain:70,d:'press {alt} to blow up. The blast does not hurt you.'},
+  bounce:{n:'Rubber',sp:1.15,hurt:.6,kb:1.5,drain:70,d:'press {alt} to pull an enemy to you. A boss pulls you to it.'},
+  sand:{n:'Sand',sp:1,hurt:.5,kb:.4,drain:75,shot:34,d:'hits slow enemies down. Hold {down} to melt, or tap {melt} to stay melted.'},
+  water:{n:'Water',sp:1.25,hurt:.6,kb:.8,drain:75,shot:30,d:'hits push enemies far. Hold {down} to melt, or tap {melt} to stay melted. Fire boils you.'},
+  fire:{n:'Fire',sp:1.15,hurt:.8,kb:1,drain:105,shot:40,d:'hits and touch set enemies on fire. Hold jump to fly. Run and aim to steer. Avoid water.'},
+  oil:{n:'Oil',sp:1.75,hurt:.8,kb:1,drain:70,shot:30,d:'slide fast, and heavy hits make enemies slip. Hold {down} to melt, or tap {melt} to stay melted. A spark turns you to fire.'},
   powder:{n:'Gunpowder',sp:1.05,hurt:.8,kb:1,drain:70,shot:38,d:'the last hit of a combo goes bang. Any flame sets you off.'},
-  lava:{n:'Lava',sp:.72,hurt:.35,kb:.2,drain:115,shot:46,d:'slow, but hits hard and burns. Avoid water.'},
-  acid:{n:'Acid',sp:1.05,hurt:.6,kb:.8,drain:100,shot:42,d:'hits and touch dissolve enemies. Hold {down} to melt.'},
-  ice:{n:'Ice',sp:1.1,hurt:.6,kb:.7,drain:75,shot:32,d:'move and hold {alt} to skate. Hold jump to climb or down to dive.'}};
+  lava:{n:'Lava',sp:.72,hurt:.35,kb:.2,drain:115,shot:46,d:'slow, but hits hard and burns. Hold {down} to melt, or tap {melt} to stay melted. Avoid water.'},
+  acid:{n:'Acid',sp:1.05,hurt:.6,kb:.8,drain:100,shot:42,d:'hits and touch dissolve enemies. Hold {down} to melt, or tap {melt} to stay melted.'},
+  ice:{n:'Ice',sp:1.1,hurt:.6,kb:.7,drain:75,shot:32,d:'run and hold {alt} to skate. Hold jump to climb or {down} to dive.'}};
+/* the same words for a phone, where the second move is a button with its own name and nothing keeps you melted */
+const tapForm=s=>s.replaceAll(', or tap {melt} to stay melted','').replace('Run and aim to steer','Steer with the stick').replace('or {down} to dive','or down to dive').replace(/hold \{alt\} to skate\. Hold jump to climb/i,'hold Skate. Push the stick up to climb')
+  .replace(/(p)ress \{alt\} to (charge through|blow up|pull)/i,(m,p,v)=>(p==='P'?'Tap ':'tap ')+{'charge through':'Charge to run through','blow up':'Blow up to explode',pull:'Pull to drag'}[v]);
+/* the second line of the hint in a form: a combo to try from here */
+const TRYNEXT={solid:'Charge through frozen enemies to shatter them.',bounce:'Pull an enemy, then change to Iron and hit it.',sand:'Then change to Ice and freeze them.',ice:'At the top of a ramp, change to Fire and fly off.'};
 const MELT=new Set(['sand','water','oil','lava','acid']);
 const formCol=k=>k==='ice'?['#5cc3e0','#8fd8ee','#3aa6c9','#5cc3e0']:POUR[k]?SHX[POUR[k]]:{solid:['#1a1830','#2d2a55','#434078','#1a1830'],boom:['#f2361d','#ff6a4a','#c9230d','#ffd23f'],bounce:['#16b364','#0b8f4d','#5fdc9b','#16b364']}[k];
 function puff(k,n=26,P0=P){const c=formCol(k);for(let i=0;i<n;i++){const a=random()*TAU,v=rnd(80,420);FX.push({x:P0.x+rnd(-12,12),y:P0.y-rnd(8,80),vx:cos(a)*v,vy:sin(a)*v-120,r:rnd(2,5),c:c[i&3],t:rnd(.3,.7),drop:1})}}
@@ -2490,8 +2514,9 @@ function hintText(){
   if(me.sketch)return me.sketch.kind?me.sketch.wt<TINY?`Tiny ${NAME[me.sketch.kind].toLowerCase()}: weak, and breaks fast. Draw it bigger.`:me.sketch.wt>HEAVY_W?`Heavy ${NAME[me.sketch.kind].toLowerCase()}: hits hard, but slows you down and tires you.`:`${NAME[me.sketch.kind]}: ${{blade:'fast, sticks into walls when thrown',shield:'blocks hits, rolls when thrown',boomerang:'comes back when thrown',club:'the more ink, the harder it hits',bow:'hit to shoot arrows',spring:'punches far, or put it down to launch off it',spike:'rolls through enemies, then waits as a trap',hammer:'two hands. Slow, but hits hardest and sends them flying'}[me.sketch.kind]}`:'Time is slow. Draw something.';
   const help=comboHint();if(help)return help;
   if(P.melt&&P.y<FLOOR-1)return touch?'Melted. Tap Jump to seep through the platform.':'Melted. Press jump to seep through the platform.';
-  if(P.form&&P.formT<4.5)return`${FORM[P.form].n} form: ${touch?FORM[P.form].d.replace('{alt}','tap Blow up'):FORM[P.form].d}`;
-  if(P.form&&P.formT<10){const q=TRICK[P.form],k=!!FORM[P.form].shot;return touch?`${k?'Hold Spray to spray. ':''}Tap Special to ${q.d}.`:`${k?'Hold {alt} to spray. ':''}Press {grab} to ${q.d}.`}
+  if(P.form&&P.formT<10){const k=P.form,f=FORM[k],pad=padManager.using?.(),word=(a,b,c)=>pad?a:touch?b:c;
+    if(P.formT<5){const d=f.n+' form: '+f.d;return pad?d.replace(', or tap {melt} to stay melted','').replace('{alt}',padManager.name('alt')).replace('{down}','the stick down'):touch?tapForm(d):d}
+    return(f.shot&&k!=='ice'?`Hold ${word(padManager.name('alt'),'Spray','{alt}')} to spray. `:'')+`${(k==='bounce'?'Hold ':word('Press ','Tap ','Press '))+word(padManager.name('special'),'Special','{grab}')} to ${TRICK[k].d}.`+(TRYNEXT[k]?' '+TRYNEXT[k]:'')}
   if(duo()){if(P.dead)return me.down>0?'You are down. Your friend can draw a heart next to you.':'You are out. You come back next wave.';if(fallen())return'Draw a heart next to your friend to help them up!';if(players.some(p=>p.down>0))return'Your friend is down! Get close and draw a heart.'}
   if(me.pencil.by!==P)return me.pencil.by?'They have your pencil! Hit the one carrying it.':'Your pencil is loose. Grab it first!';
   const pn=P.ground&&(S.test||wave>1)&&under(P);
@@ -2797,7 +2822,7 @@ function hud(){
   document.querySelectorAll('[data-slot]').forEach((b,i)=>{const d=!me.slots[i]||!canDraw()||!gratis(me.slots[i].mat)&&me.ink<slotCost(me.slots[i]);if(shown['s'+i]!==d){shown['s'+i]=d;b.classList.toggle('dim',d)}});
   const pen=S.mode==='play'&&canDraw()&&!P.dead;if(shown.pen!==pen){shown.pen=pen;document.body.classList.toggle('pen',pen)}
   document.body.classList.toggle('bossy',S.mode==='play'&&E.some(e=>e.boss));
-  const h=max(0,Math.ceil(P.hp)),i=floor(me.ink/me.INKMAX*100);put('hpn',h);put('inkn',floor(me.ink/14+.001));$('inkm').classList.toggle('off',!!P.form||!canDraw());put('inkl',P.form?FORM[P.form].n+(touch?'':' form'):me.pencil.by===P?'Ink':canDraw()?'Spare ink':'Pencil lost');put('morphb',P.form&&P.form===me.sel?'Undo':'Morph');put('wave',S.test?'Test mode':(prestige?`P${prestige} `:'')+'Wave '+max(1,wave));put('score',S.test?'':score.toLocaleString());put('hint',kt(hintText()));
+  const h=max(0,Math.ceil(P.hp)),i=floor(me.ink/me.INKMAX*100);put('hpn',h);put('inkn',floor(me.ink/14+.001));$('inkm').classList.toggle('off',!!P.form||!canDraw());put('inkl',P.form?touch&&P.form==='powder'?'Powder':FORM[P.form].n+(touch?'':' form'):me.pencil.by===P?'Ink':canDraw()?'Spare ink':'Pencil lost');put('morphb',P.form&&P.form===me.sel?'Undo':'Morph');put('wave',S.test?'Test mode':(prestige?`P${prestige} `:'')+'Wave '+max(1,wave));put('score',S.test?'':score.toLocaleString());put('hint',kt(hintText()));
   put('fon',floor(me.stam));$('fobar').style.transform=`scaleX(${me.stam/me.STMAX})`;$('fobar').classList.toggle('low',me.stam<dashCost());$('fobar').parentNode.classList.toggle('tired',me.tired>real);$('hpbar').style.transform=`scaleX(${h/P.mh})`;$('inkbar').style.transform=`scaleX(${canDraw()||P.form?i/100:0})`;
   showCombos();
 }
@@ -2826,7 +2851,7 @@ function frame(t,extra){
 
 /* ---------- input ---------- */
 const HELD=new Set(['left','right','jump','down','dash','focus','guard','alt']);
-function press(k){if(net.role&&net.tell('press',k)){me.keys[k]=true;return}if(k==='alt'&&!me.keys.alt)triggerAction();if(k==='guard')raiseGuard();if(k==='jump')P.buf=.12;if(k==='dash')P.db=.3;if(k==='alt'&&!second(P.form))say(P.x,P.y-104,P.form?'No second attack in this form':me.touch?'Only in a form':'Hold '+keyName('draw')+' to draw',COL.ink);me.keys[k]=true}
+function press(k){if(net.role&&net.tell('press',k)){me.keys[k]=true;return}if(k==='alt'&&!me.keys.alt)triggerAction();if(k==='guard')raiseGuard();if(k==='jump')P.buf=.12;if(k==='dash')P.db=.3;if(k==='alt'&&!second(P.form))say(P.x,P.y-104,P.form?'No second move in this form':me.touch?'Only in a form':'Hold '+keyName('draw')+' to draw',COL.ink);me.keys[k]=true}
 function setInk(k){me.sel=k;if(me.sketch&&!me.sketch.st.length)me.sketch.mat=k;if(me===you)document.querySelectorAll('[data-ink]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ink===k))}
 let gulp=false;
 /* ---------- encyclopedia ---------- */
@@ -2893,6 +2918,7 @@ symbol('spray','M8 10h15v19H8Zm3 0V6h8v4m-5-5V2h4m4 3 6-2m-6 4h7M9 16h13','#e6fb
 symbol('anim','M4 28l2-9L22 3l7 7-16 16Zm2-9 7 7m6-19 6 6M18 28h10','#fff0b1');
 symbol('time','M16 4a12 12 0 1 0 .1 0m0 5v7l6 4','#e9deff');
 symbol('reflect','M3 5l13 12L29 4m-8 0h8v8M4 21q13 10 24 0','#ffe9ac');
+symbol('mix','M10 4Q3 13 4 18a6 6 0 0 0 12 0Q17 13 10 4Z M19 11h9l-4-4m4 4-4 4 M28 23h-9l4-4m-4 4 4 4','#d7f6eb');
 symbol('tool','M3 5h26v22H3ZM3 12h26M8 9h1m4 0h1m-5 11h13m-5-4 5 4-5 4');
 const topics=['Upgrades','Enemies','Materials','Interactions','Drawings','Combat'];
 const guideEntries=[],add=e=>guideEntries.push(e);
@@ -2967,19 +2993,19 @@ const inkData={
  bounce:['Bounce','Elastic drawings','Drawings rebound from surfaces. A held Bounce shield can launch nearby attackers.','Launch a spring shot or use Rubber form and hold jump to bounce higher.','d-spring d-shield'],
  sand:['Sand','Falling grains','Loose grains collect in low spots and sink through lighter liquids. A wide pile supports fighters.','Build a staircase, or a wall to hide behind.',''],
  water:['Water','Cooling liquid','Puts out burning fighters, cools lava, floats oil and leaves rivals wet.','Douse a rival before using Ice. It also puts out a boss made of fire.','e-copy'],
- fire:['Fire','Flame','Ignites oil, gunpowder and loose Boom drawings. Water puts it out.','Lay a thin trail of oil and touch one end with Fire. While in Fire form, hold jump to fly at about 3 extra ink per second.','r-burn'],
+ fire:['Fire','Flame','Ignites oil, gunpowder and loose Boom drawings. Water puts it out.','Lay a thin trail of oil and touch one end with Fire. Flying in Fire form costs about 3 extra ink per second.','r-burn'],
  oil:['Oil','Flammable liquid','Flows over water and can catch fire from a bullet or heat.','Use Oil form to move fast, leave a trail, then light it behind you.','r-slick'],
  powder:['Gunpowder','Explosive grains','Heat or a bullet can set off a pile. Nearby ignitions combine into a stronger blast.','Draw a short trail, step away and light one end.','r-chain'],
  lava:['Lava','Molten liquid','Slow, dense liquid that burns opponents and wears down drawings. Water turns it to stone.','Pour it from a ledge onto the enemies below.',''],
  acid:['Acid','Corrosive liquid','Dissolves many types of material, wears away loose drawings and damages fighters on contact.','Drip acid onto a sand wall. Try spraying it from above.','r-acid'],
- ice:['Ice','Freezing ink','Temporary ice falls onto surfaces, spreads into nearby water and makes the ground slippery. Cold builds up on opponents.','Wet a rival and spray frost until it freezes. Hit it before the ice thaws. In Ice form water below your feet freezes as you move.','r-shatter']
+ ice:['Ice','Freezing ink','Temporary ice falls onto surfaces, spreads into nearby water and makes the ground slippery. Cold builds up on opponents.','Wet a rival, stand still and spray cold until it freezes. Hit it before the ice thaws. In Ice form water below your feet freezes as you move.','r-shatter']
 };
 for(const key of INKS){
  const [title,label,lead,tip,links]=inkData[key],f=FORM[key],q=TRICK[key];
  add({id:'m-'+key,cat:2,key,title,label,lead,icon:key,tag:POUR[key]?'Loose ink':'Object ink',related:toIDs(links),aliases:'morph '+f.n+' '+key,
-   blocks:[[f.n+' form · {morph}',f.d[0]==='{'?'Press '+f.d:f.d[0].toUpperCase()+f.d.slice(1)],['Special move: '+q.n+' · {grab}',q.h],['Try it',tip,'tip'],
+   blocks:[[f.n+' form · {morph}',f.d[0].toUpperCase()+f.d.slice(1)+(key==='ice'?' Stand still and hold {alt} to spray cold.':f.shot?' Hold {alt} to spray.':'')],['Special move: '+q.n+' · {grab}',q.h],['Try it',tip,'tip'],
       ['Form stats','Move at '+Math.round(f.sp*100)+'% of normal speed. Take '+Math.round(f.hurt*100)+'% of normal direct hit damage and '+Math.round(f.kb*100)+'% of normal knockback.'],
-      ['Ink costs','Costs above include your current upgrades. You need 9 ink to transform, and it uses 4. A special move uses 12 and takes 5 seconds to come back. Hits give back only a fifth of the usual ink while you are transformed. Press {morph} again on the same ink to return.']]});
+      ['Ink costs','Costs above include your current upgrades. You need 9 ink to transform, and it uses 4. Changing from one form to another costs the same. A special move uses 12 and takes 5 seconds to come back. Every ink has its own wait. Hits give back only a fifth of the usual ink while you are transformed. Press {morph} again on the same ink to return.']]});
 }
 /* One record per interaction. Both ingredients point to the same page. */
 const interactions=[
@@ -3000,14 +3026,14 @@ const interactions=[
  ['break','boom sand lava water','Blast + stone','Loose sand','Blasts turn solidified stone into sand and scatter it.','Cool lava with water first, then hit the stone with a thrown explosive.'],
  ['shot','oil powder sand ice lava water acid','Bullets + material','Ignite, slow or stop','Bullets ignite oil and powder. Sand, stone and ice stop a bullet. Dense liquids slow it.','Take cover behind a sand pile while a gunman fires. Avoid using powder.'],
  ['bank','solid bounce boom','Bullet + ramp','Redirected shot','A loose, resting ramp turns a bullet according to its local angle. Bounce ink increases the reflected speed. Boom objects cannot redirect shots.','Draw a curve touching the ground in front of a gunman and adjust its slope.'],
- ['shatter','ice water','Ice + enemies','Freeze and shatter','Wet enemies build cold twice as fast for 1.5 seconds. Ordinary enemies freeze for 3 seconds. The next direct hit deals twice its damage plus 20 before other modifiers. Bosses freeze for 1.2 seconds and take 1.5 times damage plus 10.','Use Water, then spray Ice while the rival is wet. Hit it with a hammer before it thaws.'],
+ ['shatter','ice water','Ice + enemies','Freeze and shatter','Wet enemies build cold twice as fast for 1.5 seconds. Ordinary enemies freeze for 3 seconds. The next direct hit deals twice its damage plus 20 before other modifiers. Bosses freeze for 1.2 seconds and take 1.5 times damage plus 10.','Use Water, then spray Ice while the rival is wet. Hit it with a hammer before it thaws, or charge through it in Iron form.'],
  ['forms','oil powder water fire lava ice','Heat + ink forms','Transform or detonate','Heat turns Oil form into Fire and can detonate Gunpowder form for 8 ink. Heat drains Water and Ice forms. Water drains Fire and Lava forms and can put out Fire.','Change form before entering a hot pool. Watch the ink meter.'],
  ['spring','bounce','Bounce + fighters','Launch or repel','Landing on a loose Bounce drawing can launch you. A held Bounce shield can repel and stun nearby enemies on a block.','Draw a short bridge and jump onto it. Close a loop to make a shield.'],
  ['pool','water oil lava acid solid bounce boom','Liquid + movement','Drag and buoyancy','Deep liquid slows motion, softens a fall and restores jumps. Light drawings float more easily. Lava and acid still hurt.','Compare the weight of a short line with a heavy hammer in a pool.'],
  ['paint','water ice fire lava acid sand powder oil','Colours + loose ink','Flood fill','Stomping the Colours panel spreads your selected loose ink across the floor for 1.6 seconds. Object inks cannot start a flood.','Select Water. Jump over the panel and attack downward to land on it.'],
  ['hazard','fire lava acid water ice','Hazards + fighters','Burns and contact damage','Burns tick every quarter second. In normal form, standing in lava also costs 12 HP per second, and acid costs 10.','Cool off in Water or change form to stop an active burn.'],
  ['jet','water sand oil powder fire lava ice acid','Spray + enemies','Push or interrupt','Water and Sand sprays can interrupt a melee wind-up. Oil and Gunpowder push less. Fire and Lava ignite enemies, Acid deals damage and Ice builds cold.','Jump in Water or Sand form and aim downward. The recoil gives you a small lift.'],
- ['seep','water sand oil lava acid','Melted forms + ledges','Slip through a platform','Hold {down} in one of these forms. You flatten out, move 35% faster and use 1.9 times the usual ink. Spraying stops.','Hold down and jump to pass through a floating panel. Release down to stand up.'],
+ ['seep','water sand oil lava acid','Melted forms + ledges','Slip through a platform','Hold {down} in one of these forms, or tap {melt} to stay melted. You flatten out, move 35% faster and use 1.9 times the usual ink. You cannot spray or hit.','Melt on a floating panel and jump to pass through it. Let go of down to stand up, or tap {melt} again if you used that.'],
  ['wall','solid bounce boom water sand oil powder lava acid','Drawings + loose material','Build a dam','Loose drawings block flowing material along the stroke. A gap lets it leak.','Draw a slope, let it settle and drop sand onto it. Pour water from the high end to test for gaps.'],
  ['absorb','sand water oil fire lava ice acid powder','Form + matching ink','Recover ink','While transformed into a loose material, stand in enough of the matching substance to absorb it as ink. Your form still drains ink over time.','In Test mode, turn Unlimited off. Stand in a pool of your own ink and watch the meter.'],
  ['douse','water fire','Water + Copycat','Cancel Fire form','Enough water touching the Copycat in Fire form cancels the form and stuns it for 1.6 seconds.','Pour water into its path when the flames appear.'],
@@ -3041,7 +3067,15 @@ const combat=[
  ['counter','Counterattack','650 ms window','reflect','When PARRY appears, click or press {hit} before the gold bar empties. Your fighter lunges at the attacker if it is close.','The first successful counter connection gets extra damage and heavy knockback. An empty-handed cross deals double damage plus 8. A weapon counter deals 1.6 times damage plus 6.','In Test mode add an enemy, enable Fight back and let it approach. Face it, tap Block late in the wind-up, then click once.','f-guard e-grunt d-hammer'],
  ['combo','Combos','Six-hit chain','power','Click or press {hit} to chain a jab, cross, hook, knee, roundhouse and wheel kick. Aim up for an uppercut.','Attack during a dash to slide. While moving in the air, aim at a rival for a flying kick. Aim down while airborne to dive.','Watch stamina. Exhausted attacks are weaker. Stop attacking briefly so the meter recovers.','u-finish f-move'],
  ['move','Movement and stamina','Dash and dodge','time','Use {left} and {right} to run. Press {jump} twice to double jump. Hold jump against a wall to run up it.','Press {dash} while moving for a dash, or stand still on the ground to dodge. Either costs 16 stamina without Fresh legs. A last-moment dodge restores 28. Hold {focus} for bullet time, at 24 stamina a second without Frame by frame.','Dash just as a bullet reaches you. A successful dodge can also leave a Parting gift if you have the upgrade.','u-gift u-jump f-guard'],
- ['form','Transform','Become the ink','well','Select an ink and press {morph} with the pencil. Press again with the same ink to change back.','Loose ink forms release your held drawing. Punches and kicks carry the ink. Hold {alt} to spray, or to blow up as a Bomb. Press {grab} for the special move of that form. In Iron, Bomb and Rubber you need empty hands and nothing to pick up. Sand, Water, Oil, Acid and Lava can flatten while grounded.','Choose Ice, transform and run over a pool. Turn Unlimited off in Test mode to see the cost.','m-ice r-seep r-absorb u-form'],
+ ['form','Transform','Become the ink','well','Pick an ink and press {morph} with the pencil. Press again with the same ink to change back.','Punches and kicks carry the ink. In a form, press the key of another ink to change into it at once. Forms made of loose ink drop the drawing you hold.','Choose Ice, transform and run over a pool. Turn Unlimited off in Test mode to see the cost.','m-ice r-seep r-absorb u-form',[
+  ['Second move · {alt}','Iron charges through enemies and shatters frozen ones. Rubber pulls an enemy to you, but a boss pulls you to it. Bomb blows up. Ice skates while you run and leaves a ramp for about 5 seconds, which a friend can use too. All the others spray, and so does Ice when you stand still.'],
+  ['Special move · {grab}','Every form has its own. It costs 12 ink, and each ink has its own 5 second wait. In Iron, Bomb and Rubber you need empty hands and nothing to pick up.'],
+  ['Melting · {down}','Sand, Water, Oil, Lava and Acid melt into a puddle while you hold {down} on the ground. Tap {melt} to stay a puddle without holding a key, and tap it again to stand up.']]],
+ ['mix','Ink combos','Change mid-move','mix','Start a move in one form and finish it in another. In a form, press the key of another ink to change into it at once.','These four work in any fight. Each change costs 4 ink.','Pick Try combos on the start screen to practise all four. Your ink never runs out there.','f-form m-solid m-bounce m-sand m-ice m-fire r-shatter',[
+  ['Pull and launch','As Rubber, press {alt} to pull an enemy to you. Change to Iron and hit while the arm comes back. The enemy flies off. A boss only gets hurt.'],
+  ['Trap and shatter','As Sand, press {grab} for Quicksand. Change to Ice and press {grab} to freeze everyone in it. Then change to Iron and charge through them.'],
+  ['Ice into Fire','As Ice, skate and climb to build a ramp. Keep skating while you change to Fire, and you fly off the end. Hold jump to stay in the air.'],
+  ['Flaming blade','Swing a blade as Iron, Bomb or Rubber. Change to Fire before it hits, and the blade sets enemies on fire. Then you drop it.']]],
  ['save','Saved drawings','Three slots','stamp','Hold a drawing and tap {slot0}, {slot1} or {slot2} for an empty slot. Hold a slot key for 0.45 seconds to replace a saved sketch.','With the pencil and free hands, tap a saved slot to recreate its shape and material for ink.','Make a bow and save it. Drop it with {drop}, then tap the slot again. Settings lets you change all three keys.','d-bow'],
  ['paint','Paint controls','Stomp a yellow edge','tool','Jump above a highlighted panel and attack downward. Each control then takes 18 seconds to recharge.','History rewinds your position and can restore lost health, ink or pencil from roughly four seconds ago. Zoom shrinks rivals on the left or enlarges you on the right for ten seconds.','Pick a loose ink and stomp Colours for a flood. Try Water followed by Ice.','r-paint r-freeze'],
  ['waves','Waves and prestige','30 waves','heart','Pick a card after each ordinary wave. Bosses come on waves 5, 10, 20 and 30, and wave 20 brings two at once.','The canvas expands at wave 20. Beat the last boss at wave 30 to reach the next prestige. You go back to wave 1 without your cards, but keep your points, upgrades and unlocked cards, and pick one of three powers to keep forever. Once you have all six there is nothing more to pick.','Every wave, enemies have 6% more health and hit 5% harder than the wave before. For bosses that is 2% and 5%. A prestige counts as five more waves. It also doubles the bosses, up to 4 on the canvas at once, but each has 25% less health. Between waves you recover 60%, 50%, 35%, 20% or 10% of your health on Very easy, Easy, Normal, Hard or Very hard. Ink refills on all five.','e-rubber e-copy e-anim f-twist f-perfect f-spare f-eraser f-hands f-bookmark f-undo'],
@@ -3049,7 +3083,7 @@ const combat=[
  ['twist','Arena twists','Changing conditions','tool','Starting at wave 12, ordinary waves can change the arena rules. Later waves can combine two effects.','Leaky ceiling drops material. Lights out limits visibility. Ice sheet freezes the floor. Missing panels warns you before a platform disappears. Shrunk makes smaller, quicker enemies.','In Test mode select a twist in the enemy list and press Add. Repeat to remove it. Try Bigger canvas to explore the moving panels.','f-waves m-ice'],
  ['practice','Test mode','Choose a sparring partner','catch','Pick an enemy from the list, then press {add} to add it. Press {fight} to toggle enemy attacks.','Press {free} to toggle unlimited resources. Press {ups} to browse every card, click for each level and choose Done. Press {clear} to clear the scene.','Try an enemy that shoots with a ramp, or a simple one to practise your block timing.','e-suit f-guard d-ramp']
 ];
-for(const [key,title,label,icon,lead,body,tip,links] of combat)add({id:'f-'+key,cat:5,key,title,label,icon,lead,tag:'Combat',blocks:[['How it works',body],['Try it',tip,'tip']],related:toIDs(links)});
+for(const [key,title,label,icon,lead,body,tip,links,more=[]] of combat)add({id:'f-'+key,cat:5,key,title,label,icon,lead,tag:'Combat',blocks:[['How it works',body],...more,['Try it',tip,'tip']],related:toIDs(links)});
 /* prestige powers sit with the combat pages */
 const powers=[
  ['perfect','Repairs what you hold','Parry with a drawing in your hand to give it back a third of its full strength. It never goes above full.','A shield you hold only gets this from a parry, not from blocking by itself. A drawing on your back is not repaired.','Watch for the white dashes on a worn drawing. A parry is the moment to save it.','f-guard'],
@@ -3106,10 +3140,12 @@ function badge(e){
 /* on a phone, name the buttons on the screen instead of keys */
 const PAD={alt:'Spray',draw:'Draw',grab:'Grab',drop:'Drop',swap:'Swap',rub:'Rub out',morph:'Morph',guard:'Block',hit:'Hit',jump:'Jump',dash:'Dash',focus:'Slow',add:'Add',fight:'Fight back',free:'Unlimited',ups:'Upgrades',clear:'Clear'};
 const TAPS=[['Right-drag for a single stroke. For several strokes, hold {draw} while drawing with the left button, then release the key.','Tap Draw, sketch on the screen, then lift. To add another line, start it within half a second.'],
- ['Hold {draw} while you draw both lines.','Start the second line within half a second of the first.'],['hold {draw}','tap Draw'],['Hold {draw}','Tap Draw'],['Hold attack to fire at the cursor','Hold Hit to fire'],['Hold attack','Hold Hit'],['Press {alt} to blow up','Tap Blow up to explode'],['Press {grab} for','Tap Special for'],['Hold {alt}','Hold Spray'],
+ ['Hold {draw} while you draw both lines.','Start the second line within half a second of the first.'],['hold {draw}','tap Draw'],['Hold {draw}','Tap Draw'],['Hold attack to fire at the cursor','Hold Hit to fire'],['Hold attack','Hold Hit'],['Hold {alt}','Hold Spray'],
+ ['hold {alt} to spray cold','hold Skate to spray cold'],['· {alt}','· next to Block'],[' · {grab}',''],[' · {down}',''],['press {grab}','tap Special'],['press the key of another ink','tap another ink'],
+ [', or tap {melt} to stay melted',''],[', or tap {melt} again if you used that',''],[' Tap {melt} to stay a puddle without holding a key, and tap it again to stand up.',''],
  ['click or press {hit}','tap Hit'],['Click or press {hit}','Tap Hit'],['then click once','then tap Hit once'],['Use {left} and {right} to run','Use the stick to run'],['Press {jump}','Tap Jump'],['Hold {focus}','Tap Slow'],
  ['tap {slot0}, {slot1} or {slot2} for an empty slot. Hold a slot key for','tap an empty box to save it. Hold a box for'],['tap the slot again. Settings lets you change all three keys.','tap the box again.'],['click for each level','tap for each level']];
-const words4=s=>touch?kt(TAPS.reduce((t,[a,b])=>t.replaceAll(a,b),s).replace(/\{(\w+)\}/g,(m,k)=>PAD[k]||m).replace(/\bclick(?= to| for)/gi,m=>m[0]==='C'?'Tap Hit':'tap Hit')):kt(s);
+const words4=s=>touch?kt(TAPS.reduce((t,[a,b])=>t.replaceAll(a,b),tapForm(s)).replace(/\{(\w+)\}/g,(m,k)=>PAD[k]||m).replace(/\bclick(?= to| for)/gi,m=>m[0]==='C'?'Tap Hit':'tap Hit')):kt(s);
 const safeText=s=>words4(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const cardText=e=>by(CARDS[e.key].v||CARDS[e.key].d,CARDS[e.key].d);
 function sections(e){
@@ -4564,10 +4600,10 @@ function closeSheet(){
   rxReturn=null;
 }
 const lessons=[
-  ['Pull & launch','Reel in a target with Rubber. Change to Iron and punch while the arm is out.','bounce'],
-  ['Trap & shatter','Cast Quicksand, freeze all three targets and charge through them with Iron.','sand'],
-  ['Ice into Fire','Build a ramp with Ice. Change to Fire at the crest and fly off it.','ice'],
-  ['Flaming blade','Start a swing in Rubber. Switch to Fire just before the blade connects.','bounce']
+  ['Pull and launch','Pull an enemy to you as Rubber. Change to Iron and hit while the arm comes back.','bounce'],
+  ['Trap and shatter','Sink three enemies in Quicksand. Freeze them as Ice, then charge through them as Iron.','sand'],
+  ['Ice into Fire','Skate up a ramp as Ice. Change to Fire at the top and fly off.','ice'],
+  ['Flaming blade','Swing a sword as Rubber. Change to Fire just before it hits.','bounce']
 ];
 function lessonArt(i){
   const paths=[
@@ -4581,7 +4617,7 @@ function lessonArt(i){
 function listLessons(){
   if(net.role)return;
   const cards=lessons.map(([n,detail],i)=>'<button class="rxLesson" data-scenario="'+i+'">'+lessonArt(i)+'<b>'+n+'</b><small>'+detail+'</small></button>').join('');
-  showSheet('lessons','Try combos','<p>Choose a move to practise. You start in the first form with unlimited ink. Your campaign stays saved.</p><div class="rxGrid">'+cards+'</div>');
+  showSheet('lessons','Try combos','<p>Pick one to practise. Your ink never runs out here.</p><div class="rxGrid">'+cards+'</div>');
   for(const b of document.querySelectorAll('[data-scenario]'))b.onclick=()=>beginLesson(+b.dataset.scenario);
 }
 function leaveLab(){
@@ -4625,52 +4661,39 @@ function toastLesson(){
   const l=lesson;if(!l)return;
   if(l.i===1){if(trickOf('quick'))labEvent('quick');if(E.length===3&&E.every(o=>o.frozen>0))labEvent('freeze')}
   if(l.i===3&&P.atk?.type==='swing')labEvent('swing');
-  const active=padManager.using?.(),key=k=>active?padManager.name(k):keyName(k);
-  const hit=active?key('hit'):touch?'Hit':'Click';
-  const alt=touch&&!active?actionLabel(P.form):key('alt'),sp=touch&&!active?'Special':key('grab');
-  const ink=k=>active?padManager.inkName(k):touch?FORM[k].n:keyName('ink-'+k);
-  const iron=ink('solid'),fire=ink('fire'),ice=ink('ice');
-  const walk=active?'Stick right':touch?'Run':key('right'),jump=active?key('jump'):touch?'Jump':keyName('jump',true);
-  const lines=[
-    [alt+' pull  →  '+iron+' Iron  →  '+hit+' to launch','Switch to Iron with '+iron+' and hit now'],
-    [sp+' Quicksand  →  '+ice+' Ice  →  '+sp+' Freeze',ice+' Ice  →  '+sp+' Freeze  →  '+iron+' Iron',iron+' Iron  →  '+alt+' charge through the ice'],
-    [walk+' + '+alt+' to skate  →  hold '+jump+' to climb','Keep skating and hold '+jump+' to build a ramp','Keep holding '+jump+' and switch to Fire with '+fire],
-    [hit+' to swing  →  immediately press '+fire+' for Fire','Press '+fire+' before the blade hits']
-  ];
-  const tapping=touch&&!active;
+  const active=padManager.using?.(),key=k=>active?padManager.name(k==='grab'?'special':k):keyName(k);
+  const hit=active?'press '+key('hit'):'click',tapping=touch&&!active,alt=key('alt'),sp=key('grab');
+  const ink=k=>active?padManager.inkName(k):keyName('ink-'+k),iron=ink('solid'),fire=ink('fire'),ice=ink('ice');
+  const run=active?'Push the stick right':'Hold '+key('right'),jump=key('jump'),isIron=P.form==='solid';
   const hint=tapping?[
-    ['Pull → Iron → Hit','Switch to Iron and tap Hit'],
-    ['Special → Ice → Special','Ice → Special to freeze','Iron → Charge through all three'],
-    ['Run + Skate, then hold Jump','Hold Skate and Jump to climb','Hold Jump and switch to Fire'],
-    ['Tap Hit, then Fire during the swing','Tap Fire before the blade hits']
-  ]:lines;
+    ['Tap Pull, then Iron, then Hit.',isIron?'Tap Hit now!':'Quick! Tap Iron, then Hit.'],
+    ['Tap Special, then Ice, then Special again.',P.form==='ice'?'Tap Special to freeze them.':'Tap Ice, then Special to freeze them.',isIron?'Tap Charge to run through all three.':'Tap Iron, then Charge.'],
+    ['Run and hold Skate. Push the stick up to climb.','Keep skating and push the stick up.','Keep holding Skate and tap Fire.'],
+    ['Tap Hit, then Fire before the blade hits.','Tap Fire now!']
+  ]:[
+    [`Press ${alt} to pull. Then press ${iron} for Iron and ${hit}.`,isIron?`Now ${hit}!`:`Quick! Press ${iron} for Iron and ${hit}.`],
+    [`Press ${sp} for Quicksand. Next: ${ice} for Ice, then ${sp} again.`,P.form==='ice'?`Press ${sp} to freeze them.`:`Press ${ice} for Ice, then ${sp} to freeze them.`,isIron?`Press ${alt} to charge through all three.`:`Press ${iron} for Iron, then ${alt} to charge.`],
+    [`${run} and hold ${alt} to skate. Then hold ${jump} to climb.`,`Keep skating and hold ${jump} to climb.`,`Keep skating and press ${fire} for Fire.`],
+    [`${hit[0].toUpperCase()+hit.slice(1)} to swing. Press ${fire} for Fire before the blade hits.`,`Press ${fire} now!`]
+  ];
   let step=hint[l.i][l.stage];
   const swap=$('rxStepInk'),k=[P.rxMove||l.stage?'solid':null,[null,'ice','solid'][l.stage],l.stage===2?'fire':null,l.stage?'fire':null][l.i];
   swap.hidden=!!(l.done||!tapping||!k||P.form===k||me.sel===k);
   if(!swap.hidden){swap.dataset.pick=k;put('rxStepInk',FORM[k].n)}
-  if(!l.done&&l.i===0&&l.stage&&!(P.rxTow||P.rxMove))step='Try again. Switch and punch before the arm returns.';
-  if(!l.done&&l.i===3&&!P.item&&!P.atk)step='Retry and switch a little sooner.';
+  if(!l.done&&l.i===0&&l.stage&&!(P.rxTow||P.rxMove))step='Too slow. Pull again, then change and hit sooner.';
+  if(!l.done&&l.i===3&&!P.item&&!P.atk)step='Missed. Press Retry. Swing first, then change to Fire.';
   put('rxDrillTitle',l.done?'Landed!':lessons[l.i][0]);
-  put('rxDrillStep',l.done?['Rubber into Iron','Quicksand into Flash Freeze into Iron','Off the ramp and into flight','The sword set them alight'][l.i]:step);
+  put('rxDrillStep',l.done?'That is how it works. Try the next one.':step);
   $('rxDrill').classList.toggle('ok',l.done);
 }
 function comboHint(){
   if(duo()&&players.some(a=>a.down>0)){
-    if(P.dead)return me.down>0?'You are down. Your friend can draw a heart to revive you.':'You return next wave.';
-    if(!canDraw())return 'Recover your pencil to draw a heart for your friend.';
-    if(P.form)return touch?'Return to normal, then draw a heart beside your friend.':'Press {morph} to return to normal, then draw a heart by your friend.';
+    if(P.dead)return me.down>0?'You are down. Your friend can draw a heart next to you.':'You are out. You come back next wave.';
+    if(!canDraw())return 'Get your pencil back to draw a heart for your friend.';
+    if(P.form)return touch?'Turn back to normal, then draw a heart next to your friend.':'Press {morph} to turn back to normal, then draw a heart next to your friend.';
     return fallen()?'Draw a heart next to your friend to help them up!':'Your friend is down! Get close and draw a heart.';
   }
   if(P.rxTow&&P.rxTow.until>now&&P.form==='solid')return 'Hit now to launch!';
-  if(P.form&&P.formT<8){
-    const controller=padManager.using?.(),q=controller?padManager.name('alt'):touch?actionLabel(P.form):'{alt}';
-    const v=controller?padManager.name('special'):touch?'Special':'{grab}';
-    if(P.form==='bounce')return q+' to pull. Switch to Iron and hit as the arm returns. Hold '+v+' for Slingshot.';
-    if(P.form==='solid')return q+' to charge. '+v+' for Magnet. Charge through frozen targets to shatter them.';
-    if(P.form==='ice')return 'Move + '+q+' to skate. Hold jump to climb. '+v+' for Flash Freeze.';
-    if(P.form==='fire')return 'Hold jump to fly, steer left or right. '+v+' for Meteor.';
-    if(P.form==='sand')return v+' for Quicksand. Switch to Ice for an immediate Flash Freeze.';
-  }
   return '';
 }
 const swatches=[...document.querySelectorAll('[data-ink]')];
@@ -4682,7 +4705,7 @@ function showCombos(){
     if(b.rxMorph!==!!P.form){
       b.rxMorph=!!P.form;
       const label=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
-      if(label){b.rxBase??=label.textContent;label.textContent=P.form?FORM[k].n:b.rxBase}
+      if(label){b.rxBase??=label.textContent;label.textContent=P.form&&k!=='powder'?FORM[k].n:b.rxBase}
     }
     const pct=clamp(Math.ceil(sec*20),0,100);
     if((b.rxPct||0)!==pct){b.rxPct=pct;b.classList.toggle('rxCold',pct>0);b.style.setProperty('--recover',pct+'%')}
