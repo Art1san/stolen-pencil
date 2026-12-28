@@ -695,7 +695,7 @@ let run={gain:0,fresh:[]};const newRun=()=>({id:Date.now().toString(36)+floor(ra
 const reward=w=>5+w+(w%5?0:25);
 function pay(w){const at=prestige*30+w;if(S.test||me.SV.paid[0]===run.id&&me.SV.paid[1]>=at)return;const n=reward(w);me.SV.pts+=n;if(me===you)run.gain+=n;me.SV.paid=[run.id,at];store();say(P.x,P.y-130,`+${n} points`,COL.hero)}
 function bump(k){if(S.test||S.mode!=='play'||owned(k))return;me.SV.n[k]++;store();if(owned(k)){if(me===you)run.fresh.push(k);snd('morph');say(P.x,P.y-140,CARDS[k].n+' unlocked!',COL.hero)}}
-function buy(k){const st=k in STATS,c=st?STEPS[me.SV[k]]:PRICES[k];if(!(c<=me.SV.pts)||!st&&owned(k))return false;me.SV.pts-=c;if(st)me.SV[k]++;else me.SV.buy.push(k);store();return true}
+function buy(k){const st=k in STATS,c=st?STEPS[me.SV[k]]:PRICES[k];if(!(c<=me.SV.pts)||!st&&owned(k))return false;me.SV.pts-=c;if(st)me.SV[k]++;else me.SV.buy.push(k);store();if(net.role==='guest')net.tell('sv',me.SV);return true}
 const RARITY=['Common','Rare','Epic'],RCOL=['#5d5a86','#1f4fff','#7a2fd0'],top3=k=>CARDS[k].many?99:3;
 /* a beat of near-stillness for big moments only, never two close together, so fights stay smooth */
 let holdAt=0;const hold=t=>{if(real>=holdAt){stop=max(stop,t);holdAt=real+.6}};
@@ -743,7 +743,7 @@ function offer(all){
   $('pt').textContent=all?'Upgrades':`Wave ${wave} cleared`;$('pp').textContent=all?'Tap a card to turn it on, and again for the next level.':`${duo()?'Pick one card each. They last':'Pick one card. It lasts'} for the rest of this run. +${reward(wave)} points${duo()?' each':''}.`;$('pick').classList.toggle('all',!!all);$('pdone').hidden=!all;
   openRows(()=>cardsHTML(all),all);
   /* a short wait, so a click meant for the last enemy does not pick a card */
-  S.mode='pick';pickAt=real+(all?0:.6);$('cards').classList.toggle('wait',!all);$('cards2').classList.toggle('wait',!all);$('pick').hidden=false;$('pick').focus();snd('morph');
+  S.mode='pick';pickAt=real+(all?0:.6);$('cards').classList.toggle('wait',!all);$('cards2').classList.toggle('wait',!all);$('pick').hidden=false;$('pick').focus();if(net.role!=='guest')snd('morph');
 }
 function rise(){
   prestige++;each(()=>{me.drafts=0;me.UP={};fitUps();P.hp=P.mh;me.ink=me.INKMAX});snd('morph');
@@ -761,8 +761,8 @@ function offerPower(){
 /* one write takes the choice away and adds the power, so it can't be taken twice */
 function takePower(k){
   if(me.SV.due?.opts.includes(k)&&!owned(k)){me.SV.pow.push(k);me.SV.due=null;store()}
-  if(!pickedOne()){snd('pop');return}
-  $('pick').hidden=true;S.mode='play';allUp();snd('pop');say(P.x,P.y-104,POWERS[k].n+'!',COL.hero);startWave(1);cv.focus?.();
+  if(!pickedOne()){snd('pop',!me.here);return}
+  $('pick').hidden=true;S.mode='play';allUp();snd('pop',!me.here);say(P.x,P.y-104,POWERS[k].n+'!',COL.hero);startWave(1);cv.focus?.();
 }
 function choose(k){
   if(S.mode!=='pick'||real<pickAt||me.picked&&!S.test||!me.offered.includes(k))return;
@@ -770,8 +770,8 @@ function choose(k){
   if(k in POWERS){takePower(k);return}
   if(S.test){if(lv(k)>=(CARDS[k].many?5:3))delete me.UP[k];else me.UP[k]=lv(k)+1;fitUps();P.hp=P.mh;me.samples=lv('free');const b=$('cards').querySelector(`[data-card=${k}]`);b.setAttribute('aria-pressed',!!lv(k));b.innerHTML=cardHTML(k,me.offered.indexOf(k),true);return}
   me.UP[k]=lv(k)+1;fitUps();if(k==='paper'&&!P.dead)P.hp=min(P.mh,P.hp+base('hp')*by(1e4,.5));me.ink=me.INKMAX;
-  if(!pickedOne()){snd('pop');return}
-  $('pick').hidden=true;S.mode='play';allUp();snd('pop');say(P.x,P.y-104,CARDS[k].n+'!',COL.hero);startWave(wave+1);cv.focus?.();
+  if(!pickedOne()){snd('pop',!me.here);return}
+  $('pick').hidden=true;S.mode='play';allUp();snd('pop',!me.here);say(P.x,P.y-104,CARDS[k].n+'!',COL.hero);startWave(wave+1);cv.focus?.();
 }
 function closeUps(){if(S.mode==='pick'&&S.test){$('pick').hidden=true;S.mode='play';allUp()}}
 /* a ring that knocks back everyone but you */
@@ -804,7 +804,7 @@ try{const o=JSON.parse(localStorage.getItem('stolen-pencil-settings'));if(o){if(
   /* keys saved before these two existed: use a free one if theirs is taken */
   ;if(o.binds)for(const id of ['alt',...Object.keys(NEEDS)])if(!o.binds[id]&&!binds[id].length){const c=['KeyM','KeyO','KeyI'].find(c=>!Object.values(binds).flat().includes(c));if(c)binds[id]=[c]}
 }}catch{}
-const saveOpts=()=>{try{localStorage.setItem('stolen-pencil-settings',JSON.stringify({...opts,binds}))}catch{}};
+const saveOpts=()=>{try{localStorage.setItem('stolen-pencil-settings',JSON.stringify({...opts,diff:net.diff??opts.diff,binds}))}catch{}};
 const LAB={ShiftLeft:'Left Shift',ShiftRight:'Right Shift',ArrowLeft:'Left arrow',ArrowRight:'Right arrow',ArrowUp:'Up arrow',ArrowDown:'Down arrow',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Backquote:'`',Backslash:'\\',IntlBackslash:'\\',Comma:',',Period:'.',Slash:'/',CapsLock:'Caps Lock',NumpadAdd:'Num +',NumpadSubtract:'Num -',NumpadMultiply:'Num *',NumpadDivide:'Num /',NumpadDecimal:'Num .',NumpadEnter:'Num Enter',PageUp:'Page Up',PageDown:'Page Down'};
 /* the letter printed on the key, where the browser can tell us */
 const label=c=>/^(Key|Digit)/.test(c)||LAB[c]?.length===1?(layout?.get(c)?.toUpperCase()||LAB[c]||c.replace(/^(Key|Digit)/,'')):LAB[c]||c.replace(/^Numpad/,'Num ');
@@ -884,8 +884,9 @@ function openShop(from){shopFrom=from;$(from).hidden=true;$('shop').hidden=false
 function closeShop(){if(!shopFrom)return;$('shop').hidden=true;$(shopFrom).hidden=false;if(shopFrom==='over')showGain();else drawHome();$(shopFrom==='start'?'shopA':'shopB').focus();shopFrom=null}
 /* ---------- sound ---------- */
 let ac,nb,out;const setVol=()=>{if(out)out.gain.value=(opts.vol/100)**1.5};
-function snd(kind){
-  if(net.role==='host')net.log('snd',kind);if(muted||!ac)return;
+/* theirs: the friend's own game has already played it */
+function snd(kind,theirs){
+  if(net.role==='host'&&!theirs)net.log('snd',kind);if(muted||!ac)return;
   const t=ac.currentTime,g=ac.createGain();g.connect(out);
   const tone=(f0,f1,d,v,type='sine')=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);o.start(t);o.stop(t+d)};
   const noise=(f,d,v)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),h=ac.createGain();s.buffer=nb;s.loop=true;b.type='bandpass';b.frequency.value=f;h.gain.setValueAtTime(v,t);h.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b).connect(h).connect(out);s.start(t,random());s.stop(t+d)};
@@ -1259,7 +1260,7 @@ function dam(){
   dams=n>9?dams+1:0;if(dams>1)find('r-wall');
 }
 function stepPowder(dt){
-  markBodies();if(!me.SV.seen['r-wall']&&(damT-=dt)<=0){damT=.25;dam()}
+  markBodies();if((!me.SV.seen['r-wall']||net.needs?.('r-wall'))&&(damT-=dt)<=0){damT=.25;dam()}
   if(spill){spill.t-=dt;for(let k=0;k<4;k++)put1(cellAt(spill.x+rnd(-26,26),TOP+rnd(6,26)),spill.m);if(spill.t<=0)spill=null}
   simT=min(simT+dt,.05);while(simT>.01){simT-=.01;simStep()}
   stepGrains(dt);if(fires>25&&now>sizz){sizz=now+.13;snd('fire')}
@@ -2335,7 +2336,7 @@ const gratis=m=>me.samples>0&&!POUR[m];
 function penMove(){
   if(!me.sketch?.on)return;const s=me.sketch.st[me.sketch.st.length-1],p=inside(),q=s[s.length-1],d=hypot(p.x-q.x,p.y-q.y);if(d<4)return;
   const c=d*COST[me.sketch.mat]*(POUR[me.sketch.mat]?[1,.5,.33,.2][lv('bulk')]:1);if(gratis(me.sketch.mat)?me.sketch.used+c>me.INKMAX:me.ink<c&&!fallen())return;const c1=gratis(me.sketch.mat)?c:min(c,me.ink);if(c1<c)me.sketch.over=1;if(!gratis(me.sketch.mat))me.ink-=c1;me.sketch.used+=c1;s.push(p);if(POUR[me.sketch.mat]){if(!me.sketch.over)pour(q.x,q.y,p.x,p.y,POUR[me.sketch.mat])}else {const c=classify(me.sketch.st);me.sketch.kind=c?.kind;me.sketch.wt=c?heft(c.len,c.area):0;me.sketch.ramp=canRamp(me.sketch.kind)&&isRamp(me.sketch.st);me.sketch.mach=lv('tool')?machineOf(me.sketch.st)?.k:null}
-  if(real-(me.sketch.sn||0)>.05){me.sketch.sn=real;snd('scrib')}
+  if(real-(me.sketch.sn||0)>.05){me.sketch.sn=real;snd('scrib',!me.here)}
 }
 function penUp(){if(me.sketch)me.sketch.on=false}
 function footing(st){let p=null;for(const s of st)for(const q of s)if(!p||q.y>p.y)p=q;if(!p)return null;if(p.y>FLOOR-20)return FLOOR-p.y;for(const q of PLAT)if(!q.off&&p.x>q.x&&p.x<q.x+q.w&&abs(p.y-q.y)<14)return q.y-p.y;return null}
@@ -2349,7 +2350,7 @@ function inked(b,cost,free,st){
   const n=lv('carbon');if(n&&random()<[0,1/4,1/3,1/2][n]){const c=makeBody(st,b.mat);c.kind=b.kind;c.own=me;thick(c);c.x=clamp(b.x+P.f*(b.rad*2+20),XL+b.rad,XR-b.rad);c.y=b.y-10;B.push(c);say(c.x,c.y-c.rad-14,'Twice!',COL.hero)}
 }
 function endSketch(){
-  if(net.role){if(net.role==='guest'){if(me.sketch)net.tell('end');me.sketch=null;return}if(me.sketch&&!me.here&&!me.sketch.asked)net.log('cut')}
+  if(net.role){if(net.role==='guest'){if(me.sketch)net.tell('end');me.sketch=null;return}if(me.sketch&&!me.here&&!me.sketch.asked)net.log('cut',me.penNo)}
   const k=me.sketch;me.sketch=null;if(!k)return;
   /* a heart next to a friend who is down helps them up and costs nothing */
   if(duo()&&k.st.flat().length>5&&isHeart(k.st)){const a=k.st.flat(),f=fallen((min(...a.map(p=>p.x))+max(...a.map(p=>p.x)))/2,(min(...a.map(p=>p.y))+max(...a.map(p=>p.y)))/2,NEAR);if(f){if(!gratis(k.mat))me.ink=min(me.INKMAX,me.ink+k.used);const m=POUR[k.mat];if(m)around(f.P.x,f.P.y-40,130,i=>{if(M[i]===m)M[i]=0});helpUp(f);return}}
@@ -2390,7 +2391,7 @@ const HINTS=[['draw','Hold the right mouse button and drag to draw a weapon. Whe
   ['grab','Stand next to your drawing and press {grab} to pick it up.','Stand next to your drawing and tap Grab.'],
   ['throw','Left click to swing it. Press {grab} to throw it, or {drop} to put it down.','Tap Hit to swing it, Throw to throw it, or Drop to put it down.'],
   ['morph','Now pick an ink with {inks} and press {morph} to become it.','Now pick an ink from the row and tap Morph to become it.']];
-function step(n){if(me===you&&HINTS[step1]?.[0]===n){step1++;helper=0;if(step1===1&&P.item)step1=2}}
+function step(n){if(me!==you)net.log('step',n);if(me===you&&HINTS[step1]?.[0]===n){step1++;helper=0;if(step1===1&&P.item)step1=2}}
 function hintText(){
   if(S.mode!=='play')return'';
   if(me.sketch&&POUR[me.sketch.mat])return{sand:'Sand: piles up, slows and buries',water:'Water: floats things, puts out fire',fire:'Fire: burns enemies, lights oil and gunpowder',oil:'Oil: flows, then burns for ages',powder:'Gunpowder: harmless until something lights it',lava:'Lava: burns and melts. Water turns it to stone.',acid:'Acid: eats enemies, sand and drawings',ice:'Ice: freezes water and enemies, and is slippery'}[me.sketch.mat];
@@ -2691,7 +2692,7 @@ function draw(){
   }
   const bs=S.mode==='play'?E.filter(e=>e.boss):[];if(bs.length){const w=min(440,W-(!touch?184:W>H*1.4&&W>600?380:50)),x=(W-w)/2,y=16+tb,n=bs.length,bw=(w-(n-1)*14)/n;rr(x-10,y-8,w+20,50,8,COL.ink);const more=n+queue.filter(k=>KIND[k].boss).length;if(more>2)txt(more+' bosses left',W/2,y+11,16,'#fff','center');bs.forEach((b,i)=>{const u=x+i*(bw+14);if(more<3)txt(b.boss,u+bw/2,y+11,bw<170?13:16,'#fff','center');rr(u,y+20,bw,12,6,'#46436a');rr(u,y+20,max(10,bw*b.hp/b.mh),12,6,COL.boom)})}
   if(shared()&&S.mode!=='menu')drawSecond();
-  if(banner&&S.mode==='play'){const a=min(1,banner.t*2.5),y=max(110,H*.27),z=clamp(W*.09,44,84);cx.globalAlpha=a;cx.textAlign='center';cx.font=`900 ${z}px "Londrina Solid",Impact,sans-serif`;cx.lineWidth=12;cx.strokeStyle='#fff';cx.strokeText(banner.s,W/2,y);cx.fillStyle=COL.hero;cx.fillText(banner.s,W/2,y);if(banner.sub){cx.font='700 19px "Atkinson Hyperlegible",sans-serif';cx.lineWidth=6;const ls=[''];for(const w of banner.sub.split(' ')){const t=ls[ls.length-1],u=t?t+' '+w:w;if(t&&cx.measureText(u).width>W-36)ls.push(w);else ls[ls.length-1]=u}ls.forEach((t,i)=>cx.strokeText(t,W/2,y+30+i*24));cx.fillStyle=COL.ink;ls.forEach((t,i)=>cx.fillText(t,W/2,y+30+i*24))}cx.globalAlpha=1}
+  if(banner&&(S.mode==='play'||net.role==='guest'&&S.mode==='over')){const a=min(1,banner.t*2.5),y=max(110,H*.27),z=clamp(W*.09,44,84);cx.globalAlpha=a;cx.textAlign='center';cx.font=`900 ${z}px "Londrina Solid",Impact,sans-serif`;cx.lineWidth=12;cx.strokeStyle='#fff';cx.strokeText(banner.s,W/2,y);cx.fillStyle=COL.hero;cx.fillText(banner.s,W/2,y);if(banner.sub){cx.font='700 19px "Atkinson Hyperlegible",sans-serif';cx.lineWidth=6;const ls=[''];for(const w of banner.sub.split(' ')){const t=ls[ls.length-1],u=t?t+' '+w:w;if(t&&cx.measureText(u).width>W-36)ls.push(w);else ls[ls.length-1]=u}ls.forEach((t,i)=>cx.strokeText(t,W/2,y+30+i*24));cx.fillStyle=COL.ink;ls.forEach((t,i)=>cx.fillText(t,W/2,y+30+i*24))}cx.globalAlpha=1}
 }
 const shown={};const put=(id,v)=>{if(shown[id]!==v){shown[id]=v;$(id).textContent=v}};
 function hud(){
@@ -3452,7 +3453,7 @@ const RATE=1/30,KEYS=['left','right','jump','down','dash','focus','guard','alt',
 const fine=v=>typeof v==='number'&&isFinite(v)?v:0,spot=(x,y)=>{me.mouse.wx=clamp(fine(x),XL,XR);me.mouse.wy=clamp(fine(y),TOP,FLOOR)};
 const mark=()=>{const t=[...document.scripts].reduce((a,q)=>q.textContent.length>a.length?q.textContent:a,'');let h=t.length;for(let i=0;i<t.length;i+=3)h=h*31+t.charCodeAt(i)|0;return h};
 let link=null,far=null,sent=new WeakSet(),known=new Set(),grid=null,map=null,mode='',due1=0,tick=0,count=0,ev=[],snds=[],was=null,wasT=0;
-let old={},drawn=[0,0],lastMove=0,evs=[],pics=[],cur=null,offs=[],off=0,late=.06,diff0=null,things=new Map(),gone=0,sv0='';
+let old={},drawn=[0,0],lastMove=0,evs=[],pics=[],cur=null,pre=null,offs=[],off=0,late=.06,diff0=null,things=new Map(),gone=0,sv0='',penNo=0;
 const clock=()=>performance.now()/1000,note1=(...a)=>ev.push(a),told=()=>net.changed?.();
 const put1st=(s,why='')=>{net.state=s;net.why=why;told()};
 
@@ -3479,7 +3480,7 @@ function sendFight(){
   for(const r of R)if(!sent.has(r)){sent.add(r);const q={};for(const k in r.pts){const p=r.pts[k];q[k]=[p.x,p.y,p.ox,p.oy].map(R2)}note1('rag',{s:r.s,t:r.t,col:r.col,no:r.own?.no,q,len:r.len.map(R2)})}
   const bits=[];for(const p of FX)if(!sent.has(p)){sent.add(p);if(p.r)bits.push([p.x,p.y,p.vx,p.vy,p.r,p.c,p.t,p.drop?1:0].map(v=>typeof v==='number'?R2(v):v));else note1('fx',pack(p,0))}
   if(bits.length)note1('bits',bits);if(snds.length){note1('snd',[...new Set(snds)]);snds=[]}
-  if(S.mode!==mode){mode=S.mode;const g=far;note1('mode',mode,{wave,score,prestige,up:g.UP,offered:g.offered,due:g.SV.due,pow:mode==='pick'&&players.some(p=>p.offered[0]in POWERS)?1:0,left:mode==='pick'?R2(pickEnd-real):0,diff:opts.diff});told()}
+  if(S.mode!==mode){mode=S.mode;const g=far;note1('mode',mode,{wave,score,prestige,up:g.UP,offered:g.offered,due:g.SV.due,pow:mode==='pick'&&players.some(p=>p.offered[0]in POWERS)?1:0,left:mode==='pick'?R2(pickEnd-real):0,diff:opts.diff,run:run.id});told()}
   if(clock()-wasT>.4||mode!=='play')earned();
   /* loose ink: only the stretch that changed, as differences */
   let a=-1,b=-1,bytes;if((tick&1)===0||ev.some(e=>e[0]==='map')){for(let i=0;i<GN;i++)if(M[i]!==grid[i]){if(a<0)a=i;b=i}if(a>=0){bytes=new Uint8Array(b-a+1);for(let i=a;i<=b;i++){bytes[i-a]=M[i]^grid[i];grid[i]=M[i]}}}
@@ -3489,7 +3490,7 @@ function sendFight(){
     gr:grains.map(g=>[g.x|0,g.y|0,g.m]),pl:PLAT.map(q=>[R2(q.x),R2(q.y),R2(q.off||0),R2(q.cd||0),R2(q.shake||0)]),
     E:E.map(e=>packTop(e)),pals:pals.map(e=>packTop(e)),b:[...all].map(b=>{const o=packTop(b,STILL);if(b.held)o.h=1;if(B.includes(b))o.in=1;return o}),
     s:shots.map(q=>({k:q._k,x:R2(q.x),y:R2(q.y),vx:R2(q.vx),vy:R2(q.vy),team:q.team,arrow:q.arrow,own:q.own?.no})),
-    p:players.map(p=>({no:p.no,ink:R2(p.ink),INKMAX:p.INKMAX,stam:R2(p.stam),STMAX:p.STMAX,foc:p.foc,UP:p.UP,drafts:p.drafts,samples:p.samples,rubbed:p.rubbed,tcd:R2(p.tcd),combo:p.combo,down:R2(p.down),tired:R2(max(0,p.tired-real)),
+    p:players.map(p=>({no:p.no,dn:p.dn||0,du:p.sketch?R2(p.sketch.used):-1,ink:R2(p.ink),INKMAX:p.INKMAX,stam:R2(p.stam),STMAX:p.STMAX,foc:p.foc,UP:p.UP,drafts:p.drafts,samples:p.samples,rubbed:p.rubbed,tcd:R2(p.tcd),combo:p.combo,down:R2(p.down),tired:R2(max(0,p.tired-real)),
       g:p.keys.guard?1:0,sel:p.sel,mx:R2(p.mouse.wx),my:R2(p.mouse.wy),pow:p.SV.pow,pencil:pack(p.pencil,1),tricks:p.tricks.map(q=>pack(q,1)),sk:p.sketch&&p!==far?{st:p.sketch.st.map(s=>s.map(q=>[R2(q.x),R2(q.y)])),mat:p.sketch.mat,t:R2(p.sketch.t)}:0,P:packTop(p.P)}))})}
 /* what the friend earned since last time goes into their own save */
 function earned(){wasT=clock();const s=far.SV,x=JSON.stringify([s.n,s.top,s.pow,s.due]);if(s.pts===was?.pts&&x===was.x)return;note1('earn',{pts:s.pts-was.pts,n:s.n,top:s.top,pow:s.pow,due:s.due,paid:s.paid});was={pts:s.pts,x}}
@@ -3502,51 +3503,54 @@ const jobs={
   press:play1(k=>{if(HELD.has(k))press(k)}),hit:play1(()=>{me.keys.hitq=.2}),grab:play1(()=>grab()),go:play1(()=>letGo()),drop:play1(()=>drop()),swap:play1(()=>swapHands()),rub:play1(()=>rubFoe()),
   morph:play1(k=>{if(INKS.includes(k)){me.sel=k;become(k)}}),sel(k){if(INKS.includes(k))setInk(k)},
   keys(o){for(const k of KEYS)me.keys[k]=!!o?.[k];me.keys.ax=clamp(fine(o?.ax),0,1)},
-  begin(k){if(INKS.includes(k))me.sel=k;me.pen=true;if(S.mode!=='play'||net.hold||!beginSketch())note1('cut')},
+  begin(k,n){me.dn=(me.dn||0)+1;if(INKS.includes(k))me.sel=k;me.pen=true;me.penNo=n;if(S.mode!=='play'||net.hold||!beginSketch())note1('cut',n)},
   /* pen points: line number, then x and y in turn. The rules for ink run here, the same as for a local pen */
-  ink(i,a){if(!me.sketch||!Array.isArray(a)||a.length>4000)return;for(let k=0;k+1<a.length;k+=2){spot(a[k],a[k+1]);if(!me.sketch.on||me.sketch.st.length<=i){if(me.sketch.st.length>40)return;penUp();penDown()}else penMove()}},
+  ink(i,a){if(!me.sketch||!Array.isArray(a)||a.length>4000)return;for(let k=0;k+1<a.length;k+=2){spot(a[k],a[k+1]);if(!me.sketch.on||me.sketch.st.length<=i){if(me.sketch.st.length>40)return;penUp();penDown()}else if(!(me.sketch.run>2e4)){const s=me.sketch.st.at(-1),n=s.length,q=s[n-1];penMove();if(s.length>n)me.sketch.run=(me.sketch.run||0)+hypot(s[n].x-q.x,s[n].y-q.y)}}},
   up(){penUp()},end(){if(me.sketch){me.sketch.asked=1;endSketch()}},
-  slot:play1(q=>{if(!q||!COST[q.mat]||POUR[q.mat]||!Array.isArray(q.st)||q.st.length>40||q.st.flat().length>3000)return;const st=q.st.map(s=>(Array.isArray(s)?s:[]).map(p=>({x:clamp(fine(p?.x),-2000,2000),y:clamp(fine(p?.y),-2000,2000)})));if(!classify(st))return;me.slots[0]={mat:q.mat,st};useSlot(0)}),
+  slot:play1(q=>{if(!q||!COST[q.mat]||POUR[q.mat]||!Array.isArray(q.st)||q.st.length>40||q.st.flat().length>3000)return;const st=q.st.map(s=>(Array.isArray(s)?s:[]).map(p=>({x:clamp(fine(p?.x),-2000,2000),y:clamp(fine(p?.y),-2000,2000)})));if(st.reduce((l,s)=>l+strokeLen(s),0)>2e4||!classify(st))return;me.slots[0]={mat:q.mat,st};useSlot(0)}),
   choose(k){if(S.mode==='pick'){pickAt=min(pickAt,real);choose(k)}},pause(on){as(you,()=>pause(!!on))},sv(d){if(S.mode==='menu'||S.mode==='over')theirs(d)}};
 function fromFriend(m){
   if(m.hello){
     if(m.hello.ver!==mark()){link.sure({bad:1});setTimeout(()=>cutOff('failed','version'),300);return}
     if(!far){far=bundle(1);far.here=false;far.pen=true}
     if(!players.includes(far)){players.push(far);as(far,()=>{me.SV=readSave({})})}
-    far.touch=!!m.hello.touch;far.SV.due=null;theirs(m.hello.SV);if(!far.P)demo();for(const k in far.keys)far.keys[k]=0;
-    link.sure({hi:1,diff:opts.diff,pow:you.SV.pow});if(S.mode!=='menu')whole();net.hold=false;put1st('linked');return}
+    far.dn=0;far.touch=!!m.hello.touch;far.SV.due=null;theirs(m.hello.SV);if(!far.P)demo();if(!far.SV.seen['r-slick'])seekOil=seekOil||400;for(const k in far.keys)far.keys[k]=0;
+    link.sure({hi:1,diff:opts.diff,pow:you.SV.pow});if(S.mode==='pick'&&pickEnd)pickEnd=max(pickEnd,real+PICK);if(S.mode!=='menu')whole();net.hold=false;put1st('linked');return}
   if(!far||!players.includes(far))return;
   if(Array.isArray(m.a))for(const q of m.a){if(!Array.isArray(q)||!Object.hasOwn(jobs,q[0]))continue;as(far,()=>{if(q[1]!==null&&!me.sketch)spot(q[1],q[2]);jobs[q[0]](...q.slice(3))})}}
-function friendMoves(m){if(!far||!(m.n>lastMove))return;lastMove=m.n;as(far,()=>{if(!me.sketch)spot(m.x,m.y);me.stick.x=clamp(fine(m.sx),-1,1);me.stick.y=clamp(fine(m.sy),-1,1);me.mouse.pid=m.p?1:null;me.mouse.tap=m.p?real:-9})}
+function friendMoves(m){if(!far||!(m.n>lastMove))return;lastMove=m.n;as(far,()=>{if(!me.sketch)spot(m.x,m.y);me.stick.x=clamp(fine(m.sx),-1,1);me.stick.y=clamp(fine(m.sy),-1,1);me.mouse.pid=m.p?1:null;me.mouse.tap=m.p?real:-9;me.touch=!!m.t})}
 
 /* ----- the friend ----- */
 /* keep a request with where the pointer was. False when this game runs the fight itself */
-net.tell=(name,...a)=>{if(net.role!=='guest')return false;if(me===you&&net.state==='linked'){penSend();old.q??=[];old.q.push([name,R2(me.mouse.wx),R2(me.mouse.wy),...a])}return true};
+net.tell=(name,...a)=>{if(net.role!=='guest')return false;if(me===you&&net.state==='linked'){if(name==='press')old.keys='';if(name==='begin')a.push(++penNo);penSend();old.q??=[];old.q.push([name,R2(me.mouse.wx),R2(me.mouse.wy),...a])}return true};
 /* the pen: every new point since last time */
 function penSend(){const k=you.sketch;if(!k)return;old.q??=[];for(;drawn[0]<k.st.length;){const s=k.st[drawn[0]],a=[];for(let i=drawn[1];i<s.length;i++)a.push(R2(s[i].x),R2(s[i].y));if(a.length)old.q.push(['ink',null,null,drawn[0],a]);drawn[1]=s.length;if(drawn[0]===k.st.length-1)break;old.q.push(['up',null,null]);drawn=[drawn[0]+1,0]}
   if(!k.on&&old.on)old.q.push(['up',null,null]);old.on=k.on}
-net.begun=()=>{drawn=[0,0];old.on=false};
+net.begun=()=>{drawn=[0,0];old.on=false;old.n=(old.n||0)+1;old.sk=gratis(me.sketch.mat)?null:me.sketch};
+/* ink the friend's pen has used that the host's picture does not know about yet. n counts drawings, u is what the host has taken for the last one */
+const owed=o=>{const k=old.sk;return!k||o.dn>old.n?0:o.dn<old.n?k.used:o.du<0?0:max(0,k.used-o.du)};
 function sendKeys(){
   const k=you.keys;if(k.hitq>0){k.hitq=0;net.tell('hit')}if(you.sel!==old.sel){old.sel=you.sel;net.tell('sel',you.sel)}
-  if(!(you.stam>0))k.focus=false;const o={ax:R2(k.ax||0)};for(const n of KEYS)if(k[n])o[n]=1;const x=JSON.stringify(o);if(x!==old.keys){old.keys=x;net.tell('keys',o)}
+  if(you.foc)usedFocus=true;if(!(you.stam>0))k.focus=false;const o={ax:R2(k.ax||0)};for(const n of KEYS)if(k[n])o[n]=1;const x=JSON.stringify(o);if(x!==old.keys){old.keys=x;net.tell('keys',o)}
   penSend();if(S.mode!=='play'&&clock()-(old.svT||0)>.5){old.svT=clock();const v=JSON.stringify(you.SV);if(v!==old.sv){old.sv=v;if(S.mode!=='pick')net.tell('sv',you.SV)}}
   if(old.q?.length){link.sure({a:old.q});old.q=[]}
-  link.fast({n:++count,x:R2(you.mouse.wx),y:R2(you.mouse.wy),sx:R2(you.stick.x),sy:R2(you.stick.y),p:you.mouse.pid!=null||you.mouse.tap>real-.25?1:0})}
+  link.fast({n:++count,x:R2(you.mouse.wx),y:R2(you.mouse.wy),sx:R2(you.stick.x),sy:R2(you.stick.y),p:you.mouse.pid!=null||you.mouse.tap>real-.25?1:0,t:you.touch?1:0})}
+const cardsOf=u=>{const o={};for(const k in CARDS){const n=floor(fine(u?.[k]));if(n>0)o[k]=min(n,999)}return o};
 const veils=()=>{for(const q of document.querySelectorAll('.veil:not(#drop)'))q.hidden=true;sub=setFrom=shopFrom=hear=null};
 /* things that happen once */
 const happen={
-  reset(){E=[];B=[];R=[];FX=[];pals=[];shots=[];grains=[];things.clear();M.fill(0);cur=null;camSnap=true;step1=9;dc.clearRect(0,0,decal.width,decal.height);for(const p of players){p.sketch=null;p.tricks=[];p.P.item=p.P.back=null}},
+  reset(){E=[];B=[];R=[];FX=[];pals=[];shots=[];grains=[];things.clear();M.fill(0);cur=pre=null;camSnap=true;step1=9;dc.clearRect(0,0,decal.width,decal.height);for(const p of players){p.sketch=null;p.tricks=[];p.P.item=p.P.back=null}},
   map(v){setMap(!!v);M.fill(0);camSnap=true},paper(){fadePaper()},
   body(q){if(!Array.isArray(q.st))return;const st=q.st.map(s=>s.map(([x,y])=>({x,y})));things.set('b'+q.id,{id:q.id,mat:q.mat,st,pts:st.flat(),hit:new Map(),held:null})},
   rag(q){const pts={};for(const k in q.q){const [x,y,ox,oy]=q.q[k];pts[k]={x,y,ox,oy}}R.push({pts,s:q.s,t:q.t,col:q.col,own:players.find(p=>p.no===q.no),len:q.len})},
   fx(q){FX.push(unpack(q))},bits(a){for(const [x,y,vx,vy,r,c,t,drop] of a)FX.push({x,y,vx,vy,r,c,t,drop})},snd(a){for(const k of a)snd(k)},
-  stain(x,y,n,c){stain(x,y,n,c)},end(){gameOver()},find(k){if(HUNT[k]&&!you.SV.seen[k]){you.SV.seen[k]=1;store();news.push(k)}},cut(){you.sketch=null;you.keys.hold=false},
-  earn(d){const s=you.SV,had=Object.keys(GOALS).filter(owned);s.pts=max(0,s.pts+fine(d.pts));if(d.pts>0)run.gain+=d.pts;const x=readSave({...d,pts:0});for(const k in GOALS)s.n[k]=max(s.n[k],x.n[k]);s.top=max(s.top,x.top);s.pow=Object.keys(POWERS).filter(k=>s.pow.includes(k)||x.pow.includes(k));s.due=x.due;s.paid=x.paid;store();
+  stain(x,y,n,c){stain(x,y,min(fine(n),99),c)},end(){gameOver()},find(k){if(HUNT[k]&&!you.SV.seen[k]){you.SV.seen[k]=1;store();news.push(k)}},cut(n){if(n===penNo){you.sketch=null;you.keys.hold=false}},step(n){step(n)},
+  earn(d){const s=you.SV,had=Object.keys(GOALS).filter(owned);const got=clamp(floor(fine(d.pts)),0,5000);s.pts+=got;run.gain+=got;const x=readSave({...d,pts:0});for(const k in GOALS)s.n[k]=max(s.n[k],x.n[k]);s.top=max(s.top,x.top);s.pow=Object.keys(POWERS).filter(k=>s.pow.includes(k)||x.pow.includes(k));s.due=x.due;s.paid=x.paid;store();
     for(const k in GOALS)if(owned(k)&&!had.includes(k))run.fresh.push(k)},
   mode(v,o){
-    const from=S.mode;opts.diff=clamp(fine(o.diff)|0,0,4);({wave,score,prestige}=o);you.UP=o.up||{};allUp();you.sketch=null;
-    if(v==='play'){veils();if(from==='menu'||from==='over'){run=newRun();audio()}goHome(false);S.mode='play';cv.focus?.()}
-    else if(v==='pick'){S.mode='play';veils();you.offered=o.offered||[];you.SV.due=o.due;for(const p of players)if(p!==you)p.offered=[];if(o.pow)offerPower();else offer();pickAt=real+.3;if(o.left>0)pickEnd=real+o.left}
+    const from=S.mode;opts.diff=clamp(fine(o.diff)|0,0,4);({wave,score,prestige}=o);you.UP=cardsOf(o.up);allUp();you.sketch=null;
+    goHome(false);if(v!=='over'&&run.host!==o.run){run=newRun();run.host=o.run}if(v==='play'){veils();if(from==='menu'||from==='over'){step1=wave>1?9:0;helper=0;audio()}S.mode='play';cv.focus?.()}
+    else if(v==='pick'){S.mode='play';veils();you.offered=Array.isArray(o.offered)?o.offered.filter(k=>typeof k==='string'&&(Object.hasOwn(CARDS,k)||Object.hasOwn(POWERS,k))).slice(0,3):[];you.SV.due=readSave({due:o.due}).due;for(const p of players)if(p!==you)p.offered=[];if(o.pow)offerPower();else offer();pickAt=real+.3;if(o.left>0)pickEnd=real+o.left}
     else if(v==='pause'){if(S.mode==='menu'){veils();goHome(false)}S.mode='play';net.here=1;pause(true);net.here=0}
     else if(v==='over'){S.mode='over'}
     else if(v==='menu'){net.leave()}
@@ -3560,9 +3564,9 @@ function setPic(q){
   q.E.forEach((o,i)=>fill(e1[i],o));q.pals.forEach((o,i)=>fill(e2[i],o));B=[];
   for(const o of q.b){const b=things.get('b'+o.id);if(!b)continue;fill(b,o,STILL_KEEP);b.held=o.h?{}:null;if(o.in)B.push(b)}
   for(const o of q.p){const p=players.find(p=>p.no===o.no);if(!p)continue;as(p,()=>{
-    for(const k of ['ink','INKMAX','stam','STMAX','foc','UP','drafts','samples','rubbed','tcd','combo','down'])me[k]=o[k];me.tired=o.tired?real+o.tired:0;if(me!==you)me.SV.pow=o.pow;
+    for(const k of ['ink','INKMAX','stam','STMAX','foc','UP','drafts','samples','rubbed','tcd','combo','down'])me[k]=o[k];me.UP=cardsOf(o.UP);if(me===you)me.ink=max(0,me.ink-owed(o));me.tired=o.tired?real+o.tired:0;if(me!==you)me.SV.pow=o.pow;
     const dead=P.dead;fill(P,o.P);if(dead&&!P.dead){R=R.filter(r=>r.own!==me);for(const c of P.scarf)Object.assign(c,{x:P.x,y:P.y-68,ox:P.x,oy:P.y-68})}
-    me.pencil=unpack(o.pencil);me.tricks=o.tricks.map(unpack);
+    me.pencil=unpack(o.pencil);me.tricks=o.tricks.map(unpack);for(const t of me.tricks)if(t.arms)t.arms=t.arms.filter(b=>b);
     if(me!==you){me.sel=o.sel;me.keys.guard=!!o.g;me.mouse.wx=o.mx;me.mouse.wy=o.my;me.sketch=o.sk?{mat:o.sk.mat,t:o.sk.t,st:o.sk.st.map(s=>s.map(([x,y])=>({x,y}))),on:true}:null}})}
   for(const e of [...heroes(),...E,...pals]){if(e.item)e.item.held=e;if(e.back)e.back.held=e}
   const tr=new Map(shots.map(q=>[q._k,q.tr]));shots=q.s.map(o=>({...o,_k:o.k,t:1,own:players.find(p=>p.no===o.own),tr:tr.get(o.k)||[]}));for(const q of shots){q.tr.push([q.x,q.y]);if(q.tr.length>4)q.tr.shift()}
@@ -3571,15 +3575,17 @@ function setPic(q){
 const STILL_KEEP=new Set(['st','pts','mat','id','hit','held']);
 /* between two pictures everything slides from one place to the next. A jump of more than 200 is not a slide */
 function between(a,b,u){
-  const go=(list,next,get)=>{const m=new Map(next.map(o=>[o.id??o.k,o]));for(const o of list){const n=m.get(o.id??o.k),e=n&&get(o);if(!e)continue;const x=o.x||0,y=o.y||0,X=n.x||0,Y=n.y||0;if(hypot(X-x,Y-y)>200)continue;e.x=lerp(x,X,u);e.y=lerp(y,Y,u);if(e.st){let d=(n.a||0)-(o.a||0);d-=Math.round(d/TAU)*TAU;e.a=(o.a||0)+d*u}else if(e.mh){if(abs((n.run||0)-(o.run||0))<3)e.run=lerp(o.run||0,n.run||0,u);if(e.atk&&n.atk&&n.atk.type===e.atk.type&&n.atk.t>=(o.atk?.t||0))e.atk.t=lerp(o.atk?.t||0,n.atk.t,u)}}};
+  const go=(list,next,get)=>{const m=new Map(next.map(o=>[o.id??o.k,o]));for(const o of list){const n=m.get(o.id??o.k),e=n&&get(o);if(!e)continue;const x=o.x||0,y=o.y||0,X=n.x||0,Y=n.y||0;if(hypot(X-x,Y-y)>200)continue;e.x=lerp(x,X,u);e.y=lerp(y,Y,u);if(e.mh)e.y=min(e.y,FLOOR);if(e.st){let d=(n.a||0)-(o.a||0);d-=Math.round(d/TAU)*TAU;e.a=(o.a||0)+d*u}else if(e.mh){if(abs((n.run||0)-(o.run||0))<3)e.run=lerp(o.run||0,n.run||0,u);if(e.atk&&n.atk&&n.atk.type===e.atk.type&&n.atk.t>=(o.atk?.t||0))e.atk.t=lerp(o.atk?.t||0,n.atk.t,u)}}};
   go(a.E,b.E,o=>things.get('e'+o.id));go(a.pals,b.pals,o=>things.get('e'+o.id));go(a.p.map(o=>o.P),b.p.map(o=>o.P),o=>things.get('e'+o.id));go(a.b,b.b,o=>things.get('b'+o.id));
   const by=new Map(shots.map(q=>[q._k,q]));go(a.s,b.s,o=>by.get(o.k));now=lerp(a.now,b.now,u);a.pl.forEach((q,i)=>{const p=PLAT[i],n=b.pl[i];if(p&&n){p.x=lerp(q[0],n[0],u);p.y=lerp(q[1],n[1],u)}})}
 /* one frame on the friend's screen */
 net.show=dt=>{
   if(net.state!=='linked')return;const t=clock()-off-late;
   while(evs.length&&evs[0].m.t<=t){const {m,bytes}=evs.shift();for(const [k,...a] of m.ev)if(Object.hasOwn(happen,k))happen[k](...a);if(bytes&&m.i>=0)for(let i=0;i<bytes.length&&m.i+i<GN;i++)M[m.i+i]^=bytes[i];if(net.role!=='guest')return}
-  while(pics.length>1&&pics[1].t<=t)pics.shift();
-  if(pics.length&&pics[0].t<=t&&S.mode!=='menu'){const a=pics[0],b=pics[1];if(cur!==a)setPic(a);if(b)between(a,b,clamp((t-a.t)/(b.t-a.t),0,1))}
+  while(pics.length>1&&pics[1].t<=t)pre=pics.shift();
+  if(pics.length&&pics[0].t<=t&&S.mode!=='menu'){const a=pics[0],b=pics[1];if(cur!==a)setPic(a);if(b)between(a,b,clamp((t-a.t)/(b.t-a.t),0,1));
+    /* the next picture is late or lost: everything goes on the way it went, for a moment */
+    else if(pre&&a.t-pre.t<.15)between(pre,a,1+min(t-a.t,.05)/(a.t-pre.t))}
   for(const p of players)if(p.P.dead&&p.down>0){const r=R.find(r=>r.own===p);if(r)r.t=max(r.t,1)}
   const k=you.sketch;if(k){k.t-=dt;if(!k.on&&k.st.length){k.idle+=dt;if(you.touch&&k.idle>.65)endSketch()}if(you.sketch&&k.t<=0)endSketch()}
   if(S.mode==='pick')stepPick();if(S.mode!=='pause')effects(dt)};
@@ -3615,16 +3621,16 @@ Object.assign(net,{
   /* the friend dropped out: a new code to come back with, or on without them */
   async wait(){const l=makeOne();net.code=await l.host();told();return net.code},
   alone(){
-    if(net.role!=='host'||!far)return;const l=link,f=far;link=null;try{l?.close()}catch{}beatOff();if(f.sketch)as(f,()=>{me.sketch=null});for(const e of E){if(e.mark===f)e.mark=null;e.bub=0}for(const q of [...B,...shots,...grains,...FX])if(q.own===f)q.own=you;pals=pals.filter(e=>e.own!==f);R=R.filter(r=>r.own!==f);
+    if(net.role!=='host'||!far)return;const l=link,f=far;link=null;try{l?.close()}catch{}beatOff();if(f.sketch)as(f,()=>{me.sketch=null});as(f,clearTricks);for(const b of B)if(b.owner===f.P)b.owner=null;for(const e of E){if(e.mark===f)e.mark=null;e.bub=0}for(const q of [...B,...shots,...grains,...FX])if(q.own===f)q.own=you;pals=pals.filter(e=>e.own!==f);R=R.filter(r=>r.own!==f);
     if(f.P.item){const b=f.P.item;b.held=null;wake(b);b.thrown=0}players.length=1;far=null;net.role=net.code='';net.hold=false;put1st('');if(P.dead&&S.mode!=='over'){getUp();me.down=0}you.down=0;$('pick').classList.remove('duo');
     if(S.mode==='pick'&&you.picked)nextWave();else if(S.mode==='pick')pickEnd=0;put('pickt','')},
   leave(){
     if(!net.role)return;const l=link,was1=net.role;link=null;if(l){l.sure({bye:1});setTimeout(()=>{try{l.close()}catch{}},200)}beatOff();players.length=1;far=null;you.no=0;you.col=COL.hero;you.down=0;you.sketch=null;if(diff0!==null){opts.diff=diff0;diff0=null}
-    net.role=net.code='';net.hold=false;net.ms=0;evs=[];pics=[];put('pickt','');$('pick').hidden=$('undoAsk').hidden=true;$('pick').classList.remove('duo');put1st('');if(S.mode!=='menu')toMenu();else demo()},
-  log(k,...a){if(net.role==='host'&&net.state==='linked')k==='snd'?snds.push(a[0]):note1(k,...a)},fresh(){if(net.role==='host'&&far)whole()},far:()=>far,found(k){if(far&&HUNT[k]&&!S.test&&S.mode==='play'&&!far.SV.seen[k]){far.SV.seen[k]=1;note1('find',k)}}});
+    net.role=net.code='';net.hold=false;net.ms=0;evs=[];pics=[];put('pickt','');$('pick').hidden=$('undoAsk').hidden=true;$('pick').classList.remove('duo');put1st('');bang.t=spray.t=sizz=shake=0;if(S.mode!=='menu'){veils();toMenu()}else demo()},
+  log(k,...a){if(net.role==='host'&&net.state==='linked')k==='snd'?snds.push(a[0]):note1(k,...a)},fresh(){if(net.role==='host'&&far)whole()},needs:k=>!!far&&!far.SV.seen[k],far:()=>far,found(k){if(far&&HUNT[k]&&!S.test&&S.mode==='play'&&!far.SV.seen[k]){far.SV.seen[k]=1;note1('find',k)}}});
 /* closing the window tells the other side at once */
 addEventListener('pagehide',()=>link?.close());
-Object.defineProperty(net,'ms',{configurable:true,get:()=>link?.ms||0,set(){}});Object.defineProperty(net,'link',{get:()=>link});
+Object.defineProperty(net,'ms',{configurable:true,get:()=>link?.ms||0,set(){}});Object.defineProperty(net,'link',{get:()=>link});Object.defineProperty(net,'diff',{get:()=>diff0});
 }
 
 /* ---------- a second player at this screen, behind a hidden switch ---------- */
@@ -3734,6 +3740,7 @@ const lobby=(()=>{
   /* the core calls this whenever something about the link or the game mode changes */
   function look(){
     if(typeof net==='undefined')return;const m=S.mode,run=m!=='menu';$('coopA').hidden=!net.can;$('playR').classList.toggle('on',!!net.can);if(!net.can)return;
+    for(const q of document.querySelectorAll('.guide-open'))q.hidden=run&&!!role();
     if(net.state==='linked'||!run)alone=false;
     if(run&&sub?.id==='coop'){sub=null;$('coop').hidden=$('start').hidden=true;cv.focus?.()}
     /* the other one started or went on while you were in the shop or the settings */
