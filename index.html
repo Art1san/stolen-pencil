@@ -329,7 +329,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
         <dt>Shapes</dt><dd>A long line makes a blade, a curve a boomerang, a loop a shield. Try a D for a bow, a zigzag for a spring, a star for a spiked ball, a T for a hammer. A curve drawn on the ground is a ramp that turns bullets. Big drawings hit harder but slow you down. Tiny ones are weak.</dd>
         <dt data-t="{grab}"></dt><dd data-t="Grab, then throw at the cursor. To put it down: {drop}."></dd>
         <dt data-t="{morph}"></dt><dd data-t="Become the ink you picked. Press again to turn back. In a form your punches carry the ink, {alt} is a second attack and {grab} is a special move."></dd>
-        <dt data-t="{inks}"></dt><dd>Pick an ink. The first three make objects. The rest pour: sand, water, fire, oil, gunpowder, lava, acid and ice.</dd>
+        <dt data-t="{inks}, or scroll"></dt><dd>Pick an ink. The first three make objects. The rest pour: sand, water, fire, oil, gunpowder, lava, acid and ice.</dd>
         <dt data-t="{slot0}, {slot1}, {slot2}"></dt><dd>Save the drawing you're holding, then press again to draw it instantly. Hold to replace it.</dd>
         <dt>Points</dt><dd>You earn them for every wave you clear, and keep them when you lose. Spend them on Upgrades. Goals unlock more cards.</dd>
         <dt>Yellow edge</dt><dd>Jump and click below you to stomp that panel: Undo, Zoom or Colours</dd>
@@ -3084,6 +3084,15 @@ $('sdone').addEventListener('click',closeSet);$('setA').addEventListener('click'
 navigator.keyboard?.getLayoutMap?.().then(m=>{layout=m;applyKeys();if(setFrom)drawKeys()}).catch(()=>{});
 const at=e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.wx=(mouse.x-OX)/Z;mouse.wy=(mouse.y-OY)/Z};
 cv.addEventListener('contextmenu',e=>e.preventDefault());
+/* the wheel steps through the inks: one notch, one ink. Small touchpad moves add up to a notch, and Shift turns the wheel sideways */
+let roll=0,rollT=0;
+addEventListener('wheel',e=>{
+  if(S.mode!=='play'||e.ctrlKey||e.metaKey||fieldBook.open)return;e.preventDefault();
+  const d=-(e.wheelDeltaY||e.wheelDeltaX||0)||(e.deltaY||e.deltaX)*(e.deltaMode?40:1.2);
+  if(real-rollT>.3||d*roll<0)roll=0;rollT=real;roll+=d;if(abs(roll)<100)return;
+  const n=Math.round(roll/120)||sign(roll);roll=0;
+  const c=INKS.length;setInk(INKS[((INKS.indexOf(S.ink)+n)%c+c)%c]);
+},{passive:false});
 /* upright, the inks and saved drawings move down into the case with the controls */
 const wide=matchMedia('(orientation:landscape)'),inksEl=document.querySelector('.inks');
 function place(){const c=document.body.classList,up=touch&&!wide.matches;c.toggle('touch',touch);c.toggle('port',up);c.toggle('land',touch&&!up);c.toggle('lefty',touch&&opts.lefty);
