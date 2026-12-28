@@ -12,7 +12,7 @@ import {makeRooms,BIG} from './rooms.mjs';
 /* the only files it gives away */
 const FILES={'/':['../index.html','text/html'],'/link':['link.html','text/html'],'/link.js':['link.js','text/javascript']};
 /* tells the game that this server can find friends. dress: a test may change the page on its way out */
-const FRIENDS='<script>window.FRIENDS=""</script>\n<script>';
+export const withFriends=t=>t.replace('<script>','<script>window.FRIENDS=""</script>\n<script>');
 export function serve({port=8787,lan=false,dress=t=>t,...rules}={}){
   const rooms=makeRooms(rules),broom=setInterval(rooms.sweep,15000);broom.unref();
   const server=createServer(async(q,r)=>{
@@ -23,7 +23,7 @@ export function serve({port=8787,lan=false,dress=t=>t,...rules}={}){
         const a=await rooms.handle(new Request('http://server'+path,{method:q.method,...(size?{body:Buffer.concat(parts)}:{})}),q.socket.remoteAddress);
         r.writeHead(a.status,Object.fromEntries(a.headers));r.end(await a.text());return}
       const f=Object.hasOwn(FILES,path)&&FILES[path];if(!f||q.method!=='GET'){r.writeHead(404,{'content-type':'text/plain'}).end('Not here');return}
-      let text=await readFile(fileURLToPath(new URL(f[0],import.meta.url)),'utf8');if(path==='/')text=dress(text.replace('<script>',FRIENDS));r.writeHead(200,{'content-type':f[1]+'; charset=utf-8','cache-control':'no-store'}).end(text)
+      let text=await readFile(fileURLToPath(new URL(f[0],import.meta.url)),'utf8');if(path==='/')text=dress(withFriends(text));r.writeHead(200,{'content-type':f[1]+'; charset=utf-8','cache-control':'no-store'}).end(text)
     }catch(e){if(!r.headersSent)r.writeHead(500);r.end();if(e.code!=='ECONNRESET')console.error(e.message)}});
   return new Promise((y,n)=>{server.once('error',n);server.listen(port,lan?'0.0.0.0':'127.0.0.1',()=>y({server,rooms,port:server.address().port,close:()=>{clearInterval(broom);server.closeAllConnections();return new Promise(d=>server.close(d))}}))})}
 
