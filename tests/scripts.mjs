@@ -10,6 +10,7 @@ export const FIGHTS={
   'wave-3':{seed:3,frames:4200,store:diff(1),start:{wave:3,up:{...strong,knuck:3,finish:2}},after:'start',do:{draw:.01}},
   'wave-5-boss':{seed:4,frames:4800,store:save(),start:{wave:5,up:strong},after:'start'},
   'wave-7-hard':{seed:5,frames:4200,store:{...save({pow:['undo','spare']}),...diff(3)},start:{wave:7,up:{}},after:'start'},
+  'wave-7-very-hard':{seed:37,frames:4200,store:{...save({pow:['undo','spare']}),...diff(4)},start:{wave:7,up:{paper:3}},after:'start'},
   'wave-8-cards':{seed:6,frames:4800,store:save(),start:{wave:8,up:all(1)},after:'start'},
   'wave-9-cards':{seed:7,frames:4200,store:{...save(),...diff(0)},start:{wave:9,up:all(3)},after:'start',do:{guard:.25}},
   'wave-10-boss':{seed:8,frames:4800,store:save(),start:{wave:10,up:{...strong,heavy:3}},after:'start',do:{pours:['water','ice'],pour:.08}},
