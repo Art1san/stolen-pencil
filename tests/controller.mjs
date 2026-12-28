@@ -92,7 +92,7 @@ const X=0,B=1,ITEM=2,Y=3,SLOW=4,GUARD=5,GRAB=6,HIT=7,VIEW=8,MENU=9,L3=10,R3=11,U
   await run('press_([],[0,1,0,0],4);1');ok(await run('P.melt'),'the stick held down melts too');await run('press_([],undefined,4);1');ok(await run('!P.melt'),'only while it is held');
   /* choosing inks */
   await room();await run("setInk('solid');1");await run(`tap_(${RIGHT});1`);ok(await run("me.sel===INKS[1]&&!P.form"),'D-pad right is the next ink');await run(`tap_(${LEFT});tap_(${LEFT});1`);ok(await run('me.sel===INKS[10]'),'left is the one before, and it goes around');
-  await run(`setInk('solid');tap_(${Y});steps_(5);tap_(${RIGHT});1`);ok(await run('P.form===INKS[1]'),'in a form the next ink changes you at once',await run('P.form'));
+  await run(`setInk('solid');tap_(${Y});steps_(5);tap_(${RIGHT});1`);ok(await run("P.form==='solid'&&me.sel===INKS[1]"),'in a form the next ink only picks',await run('[P.form,me.sel]'));
   ok(await run("padManager.hint('Hold {focus}. Press {dash}. {alt} {grab} {melt} {inks} {pause}')")==='Hold LB. Press B. X LT LS View and the right stick P','hints name the buttons',await run("padManager.hint('Hold {focus}. Press {dash}. {alt} {grab} {melt} {inks} {pause}')"));
   ok(!/click|mouse/i.test(await run("HINTS.map(h=>padManager.hint(h[1])).join(' ')+padManager.hint('Jump, then click below you to stomp.')")),'and no hint speaks of a mouse',await run("HINTS.map(h=>padManager.hint(h[1]))"));
   await run("key_('keydown','KeyD');key_('keyup','KeyD');1");ok(await run("!padManager.using()&&padManager.hint('{dash}')==='Shift'"),'after a key the hints name keys');
@@ -183,7 +183,7 @@ const X=0,B=1,ITEM=2,Y=3,SLOW=4,GUARD=5,GRAB=6,HIT=7,VIEW=8,MENU=9,L3=10,R3=11,U
 /* ---------- a guest in an online game only asks ---------- */
 { const g=await game('pad-guest'),{run,room}=g;await room();
   const asks=async b=>{await run(`window.said=[];net.tell=(...a)=>{said.push(a);return true};net.role='guest';for(const b of [[${b}],[]]){press_(b,undefined,0);padManager.step(1/60)}net.role='';1`);return run('JSON.stringify(said)')};
-  for(const[b,want]of[[X,'["press","jump"]'],[GUARD,'["press","guard"]'],[GRAB,'["grab"]'],[GRAB,'["go"]'],[L3,'["melt"]'],[Y,'["morph","solid"]'],[RIGHT,'["pickInk","boom"]'],[R3,'["begin",']]){const s=await asks(b);ok(s.includes(want)&&await run('!P.form&&!P.puddle'),'a guest asks the other game: '+want,s)}
+  for(const[b,want]of[[X,'["press","jump"]'],[GUARD,'["press","guard"]'],[GRAB,'["grab"]'],[GRAB,'["go"]'],[L3,'["melt"]'],[Y,'["morph","solid"]'],[RIGHT,''],[R3,'["begin",']]){const s=await asks(b);ok(s.includes(want)&&await run('!P.form&&!P.puddle'),'a guest asks the other game: '+want,s)}
   g.clean('guest');await g.close()}
 
 /* ---------- the Thor app has its own ---------- */

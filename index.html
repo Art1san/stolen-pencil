@@ -3789,7 +3789,7 @@ if(/[?&]two\b/.test(location.search)){
   const scrawl=(st,x=P.x,y=P.y-40)=>{if(!beginSketch())return false;const go=(p,q=p,t=1)=>{me.mouse.wx=x+lerp(p.x,q.x,t)*P.f;me.mouse.wy=y+lerp(p.y,q.y,t)};
     for(const s of st){go(s[0]);penDown();for(let i=1;i<s.length;i++)for(let t=1;t<=8;t++){go(s[i-1],s[i],t/8);penMove()}penUp()}endSketch();return true};
   const HEART=[[[0,0],[-9,-16],[-24,-22],[-38,-14],[-40,2],[-32,18],[-16,32],[0,48],[16,32],[32,18],[40,2],[38,-14],[24,-22],[9,-16],[0,0]].map(([x,y])=>({x,y}))];
-  const ink=d=>chooseInk(INKS[(INKS.indexOf(me.sel)+d+INKS.length)%INKS.length]);
+  const ink=d=>setInk(INKS[(INKS.indexOf(me.sel)+d+INKS.length)%INKS.length]);
   /* on the card screen: left and right point, hit, jump or grab picks */
   const point=a=>{if(me.picked||S.test)return;const n=me.offered.length;if(a==='left'||a==='right'){me.at=(me.at+(a==='left'?n-1:1))%n;showRows();snd('pop')}else if(a==='hit'||a==='jump'||a==='grab')choose(me.offered[me.at])};
   const act=(a,on=true)=>as(two,()=>{const k=me.keys;
@@ -4329,7 +4329,7 @@ const padManager=(()=>{
   const labelAt=i=>i==null?'Not set':i===17&&layout()==='PlayStation'?'Touchpad':(layout()==='Xbox'?xbox:sony)[i]||names[i]||'Button '+(i+1);
   const name=k=>labelAt(cfg.map[k]??cfg.map[sharedKeys[k]]);
   const aimStick=()=>(cfg.swap?'left':'right')+' stick';
-  const inkName=k=>INKS[(INKS.indexOf(you.sel)+1)%11]===k&&cfg.map.next!==null?name('next'):INKS[(INKS.indexOf(you.sel)+10)%11]===k&&cfg.map.prev!==null?name('prev'):labelAt(8)+' + stick';
+  const inkName=()=>labelAt(8)+' + stick';
   /* the hints are written for keys and a mouse */
   function hint(s){
     if(!active)return kt(s);
@@ -4367,7 +4367,7 @@ const padManager=(()=>{
       html+='<p class="rxMuted">If you move or aim without touching a stick, make its dead zone bigger. Use the D-pad on this page.</p>';
     }else{
       html+='<label class="rxRow">Button names <select id="rxLayout">'+layouts.map(x=>'<option '+(cfg.layout===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
-      for(const [k,t] of Object.entries({invert:'Flip aiming up and down',swap:'Swap the two sticks',repeat:'Hold Hit to keep hitting',direct:'In a form, picking an ink changes you at once'})){
+      for(const [k,t] of Object.entries({invert:'Flip aiming up and down',swap:'Swap the two sticks',repeat:'Hold Hit to keep hitting',direct:'In a form, the ink wheel changes you at once'})){
         html+='<label class="rxRow"><input type="checkbox" data-option="'+k+'" '+(cfg[k]?'checked':'')+'>'+t+'</label>';
       }
       html+='<div class="rxInfo"><h3>Draw with a controller</h3><p>Press '+name('draw')+' to start. Hold '+name('hit')+' and move the '+aimStick()+' to draw a line. '+(cfg.map.focus===null?'':'Hold '+name('focus')+' for a slower pencil. ')+'Press '+name('draw')+' or '+labelAt(0)+' when you are done'+(net.role==='guest'?'':', or '+labelAt(1)+' to cancel')+'.</p></div>';
@@ -4571,8 +4571,8 @@ const padManager=(()=>{
     }else if(me.rxPadAim&&abs(mx)>.25)s.theta=mx<0?Math.PI:0;
     if(me.rxPadAim){me.mouse.wx=P.x+cos(s.theta??0)*310;me.mouse.wy=P.y-49+sin(s.theta??0)*310}
     for(const [a,d] of [['prev',-1],['next',1]])if(edge(a)){
-      const f=INKS[(INKS.indexOf(me.sel)+d+11)%11];
-      if(cfg.direct)chooseInk(f,true);else setInk(f)
+      /* one step at a time only picks, like the mouse wheel: changing form at every step would eat the ink */
+      setInk(INKS[(INKS.indexOf(me.sel)+d+11)%11]);
     }
     if(edge('morph'))become(me.sel);
     if(edge('melt'))puddle();
