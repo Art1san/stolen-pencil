@@ -43,11 +43,14 @@ const go=(p,n)=>p.run(`__fight.step(${n}).errors`);
   await r('window.g=stolenPencil;window.h=(i,d)=>__in(`P.inv=0;players[${i}].P.inv=0;hurt(players[${i}].P,${d},0,-100,true)`);h(1,9999);0');await go(p,120);
   ok('the run goes on when one is beaten',await r('g.S.mode==="play"&&g.players[1].P.dead&&!g.players[0].P.dead'));
   await r('h(0,9999);0');await go(p,140);ok('the run ends when both are',await r('g.S.mode==="over"&&!document.getElementById("over").hidden'));
-  await r('__fight.start();0');await go(p,20);ok('a new run brings both back',await r('g.players.every(p=>!p.P.dead&&p.P.hp===p.P.mh)'));ok('no page errors in a run',!p.errors.length,p.errors);await p.close()}
+  await r('__fight.start();0');await go(p,20);ok('a new run brings both back',await r('g.players.every(p=>!p.P.dead&&p.P.hp===p.P.mh)'));await r('__in("offer()");0');await go(p,60);await r('for(const t of ["keydown","keyup"])dispatchEvent(new KeyboardEvent(t,{code:"Numpad1",bubbles:true,cancelable:true}));0');ok('the number pad picks a card for the second only',await r('g.players[1].picked&&!g.players[0].picked'));ok('no page errors in a run',!p.errors.length,p.errors);await p.close()}
 /* everything at once, for a long time */
 const sane=`(()=>{const g=stolenPencil,bad=[];for(const p of g.players)for(const v of [p.P.x,p.P.y,p.P.hp,p.ink,p.stam,p.pencil.x])if(!Number.isFinite(v))bad.push(v);for(const o of [...g.E,...g.B])if(!Number.isFinite(o.x+o.y))bad.push(o.kind);if(g.B.some(b=>b.held&&b.held.pl&&b.held.item!==b&&b.held.back!==b&&!g.players.some(p=>p.tricks.some(t=>t.arms?.includes(b)))))bad.push('held by nobody');return bad})()`;
-for(const name of ['fresh-start','wave-5-boss','wave-13','wave-20-boss','wave-26','wave-30-boss','drawings','loose-inks','form-fire-lava','tricks-ice-gunmen','late-panels','test-mode','phone-upright','phone-sideways']){
+const jobs=['fresh-start','wave-5-boss','wave-13','wave-20-boss','wave-26','wave-30-boss','drawings','loose-inks','form-fire-lava','tricks-ice-gunmen','late-panels','test-mode','phone-upright','phone-sideways'];
+/* a few at a time, each in its own window */
+const lane=async()=>{for(let name;name=jobs.shift();){
   const f=FIGHTS[name],p=await chrome.page(name,html,{cfg:{...f,two:1},query:'?two',...(f.phone?{phone:true,...f.phone}:{})});await p.go();await p.run('__fight.begin()');let at,wrong=[],down=0,items=0;
   for(let n=0;n<3000&&!p.errors.length&&!wrong.length;n+=60){at=await p.run('__fight.step(60)');wrong=await p.run(sane);const s=await p.run('[stolenPencil.players.filter(p=>p.P.dead).length,+!!stolenPencil.players[1].P.item]');down+=s[0];items+=s[1]}
-  ok('long fight '+name+' '+JSON.stringify({...at.at,out:undefined,down,items}),!p.errors.length&&!at.errors.length&&!wrong.length,[p.errors[0],at.errors[0],wrong]);if(pics&&/wave-13|upright/.test(name))await p.shot(pics+'/'+name+'.png');await p.close()}
+  ok('long fight '+name+' '+JSON.stringify({...at.at,out:undefined,down,items}),!p.errors.length&&!at.errors.length&&!wrong.length,[p.errors[0],at.errors[0],wrong]);if(pics&&/wave-13|upright/.test(name))await p.shot(pics+'/'+name+'.png');await p.close()}};
+await Promise.all(Array.from({length:+process.env.LANES||4},lane));
 await chrome.close();console.log(bad?bad+' of '+done+' failed':'All '+done+' fine');process.exitCode=bad?1:0;

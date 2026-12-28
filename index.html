@@ -45,19 +45,19 @@ dt{font-weight:700}dd{margin:0}
 .go:hover{background:#ffd95a}
 #tbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:none;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:calc(100% - 24px)}
 .test #tbar{display:flex}#hint{top:calc(14px + var(--tb,0px))}body.pen canvas#c{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27%3E%3Cg transform=%27translate%282 30%29 rotate%28-45%29%27 stroke=%27%23fff%27 stroke-width=%275%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M0 0L9-4.5H36V4.5H9Z%27/%3E%3C/g%3E%3Cg transform=%27translate%282 30%29 rotate%28-45%29%27 stroke=%27%231a1830%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M0 0L9-4.5V4.5Z%27 fill=%27%23ffe6bd%27/%3E%3Cpath d=%27M9-4.5H29V4.5H9Z%27 fill=%27%23ffc917%27/%3E%3Cpath d=%27M29-4.5H36V4.5H29Z%27 fill=%27%23ff8fa8%27/%3E%3Cpath d=%27M0 0L3-1.5V1.5Z%27 fill=%27%231a1830%27/%3E%3C/g%3E%3C/svg%3E") 2 30,crosshair}.bossy #hint{top:calc(72px + var(--tb,0px))}.port #hint{max-width:calc(100% - 16px);width:max-content}.land #hint{max-width:calc(100% - 370px)}@media(max-width:1000px){body:not(.land) #slots{top:calc(12px + var(--tb,0px))}}
-#tbar select{height:44px;padding:0 8px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font:700 15px "Atkinson Hyperlegible",sans-serif}#tbar button[aria-pressed=true],#cards button[aria-pressed=true]{background:var(--desk)}#pdone{margin-top:14px}#pick.all .num{visibility:hidden}
+#tbar select{height:44px;padding:0 8px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font:700 15px "Atkinson Hyperlegible",sans-serif}#tbar button[aria-pressed=true],:is(#cards,#cards2) button[aria-pressed=true]{background:var(--desk)}#pdone{margin-top:14px}#pick.all .num{visibility:hidden}
 #tbar button{height:44px;padding:0 14px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);font-weight:700;font-size:15px;white-space:nowrap}#tbar button:hover{background:#cfdaff}.touch .key{display:none}
 .pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}.top{margin-bottom:16px}.go.alt{background:var(--paper)}.go.alt:hover{background:#cfdaff}
 #slots{position:absolute;right:12px;top:12px;display:grid;gap:8px}
 #slots button{position:relative;width:54px;height:54px;padding:0;border:3px solid var(--ink);border-radius:10px;background:#ffffffe6;touch-action:none}#slots button:hover{background:#cfdaff}#slots button.dim canvas{opacity:.3}
 #slots canvas{position:static;width:44px;height:44px;margin:2px;cursor:inherit}#slots span{position:absolute;left:4px;top:1px;font-size:13px;font-weight:700;line-height:1.2;pointer-events:none}
 .diff{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px;margin-bottom:18px}.diff p{margin:0;line-height:1.3;grid-column:1/-1}.diff>div{display:flex}.diff button{min-height:44px;padding:0 16px;border:3px solid var(--ink);background:var(--paper);font-weight:700;white-space:nowrap}.diff button:first-child{border-radius:10px 0 0 10px}.diff button:last-child{border-radius:0 10px 10px 0}.diff button+button{margin-left:-3px}.diff button:hover{background:#cfdaff}.diff button[aria-pressed=true]{background:var(--hero);color:#fff}@media(max-width:600px){.diff{grid-template-columns:minmax(0,1fr)}.diff button{flex:1 1 auto;padding:0 8px}}#pick .card{width:min(860px,100%)}
-#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;transition:opacity .25s}#cards.wait{opacity:.45}
-#cards button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:8px 10px;padding:14px 16px 18px;text-align:left;border:3px solid var(--ink);border-radius:10px;background:var(--paper)}
-#cards button:hover{background:#cfdaff}#cards svg{width:64px;height:64px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}#cards .a{stroke:var(--k)}#cards .f{fill:var(--k)}
-#cards .rar{font-weight:700;font-size:15px;line-height:1.2;color:var(--r)}#cards button[aria-pressed=true] .rar{color:var(--ink)}#cards button{border-color:var(--r)}#cards .r2{background:#f4edff;box-shadow:0 0 0 3px var(--r)}#cards .num{font-weight:700;font-size:15px;color:#5d5a86}#cards b{font:900 28px/1 "Londrina Solid",Impact,sans-serif}#cards b,#cards .d,#cards .rar{grid-column:1/-1}
-#ups{margin:0 0 14px}#ups:empty{display:none}.touch #cards .num{display:none}
-@media(max-width:700px){#cards{grid-template-columns:minmax(0,1fr)}#cards button{grid-template-columns:48px minmax(0,1fr);gap:2px 14px;padding:12px 14px}#cards svg{width:48px;height:48px;grid-row:1/4}#cards .num{display:none}#cards b,#cards .d,#cards .rar{grid-column:2}#cards b{font-size:24px}}@media(max-height:480px){#pick .card>div{padding:8px 16px}#pick .card h2{font-size:24px;margin:0}#pick #pp{margin:0;font-size:15px}#pick section{padding:10px 14px}#cards{gap:8px}#cards button{grid-template-columns:30px minmax(0,1fr);gap:2px 8px;padding:8px 10px;align-items:center}#cards svg{width:30px;height:30px;grid-row:auto}#cards .num{display:none}#cards .rar{grid-column:2}#cards b,#cards .d{grid-column:1/-1}#cards b{font-size:21px}#cards .d{font-size:15px;line-height:1.3}}
+:is(#cards,#cards2){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;transition:opacity .25s}:is(#cards,#cards2).wait{opacity:.45}
+:is(#cards,#cards2) button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:8px 10px;padding:14px 16px 18px;text-align:left;border:3px solid var(--ink);border-radius:10px;background:var(--paper)}
+:is(#cards,#cards2) button:hover{background:#cfdaff}:is(#cards,#cards2) svg{width:64px;height:64px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}:is(#cards,#cards2) .a{stroke:var(--k)}:is(#cards,#cards2) .f{fill:var(--k)}
+:is(#cards,#cards2) .rar{font-weight:700;font-size:15px;line-height:1.2;color:var(--r)}:is(#cards,#cards2) button[aria-pressed=true] .rar{color:var(--ink)}:is(#cards,#cards2) button{border-color:var(--r)}:is(#cards,#cards2) .r2{background:#f4edff;box-shadow:0 0 0 3px var(--r)}:is(#cards,#cards2) .num{font-weight:700;font-size:15px;color:#5d5a86}:is(#cards,#cards2) b{font:900 28px/1 "Londrina Solid",Impact,sans-serif}:is(#cards,#cards2) b,:is(#cards,#cards2) .d,:is(#cards,#cards2) .rar{grid-column:1/-1}
+#ups{margin:0 0 14px}#ups:empty{display:none}.touch :is(#cards,#cards2) .num{display:none}
+@media(max-width:700px){:is(#cards,#cards2){grid-template-columns:minmax(0,1fr)}:is(#cards,#cards2) button{grid-template-columns:48px minmax(0,1fr);gap:2px 14px;padding:12px 14px}:is(#cards,#cards2) svg{width:48px;height:48px;grid-row:1/4}:is(#cards,#cards2) .num{display:none}:is(#cards,#cards2) b,:is(#cards,#cards2) .d,:is(#cards,#cards2) .rar{grid-column:2}:is(#cards,#cards2) b{font-size:24px}}@media(max-height:480px){#pick .card>div{padding:8px 16px}#pick .card h2{font-size:24px;margin:0}#pick #pp{margin:0;font-size:15px}#pick section{padding:10px 14px}:is(#cards,#cards2){gap:8px}:is(#cards,#cards2) button{grid-template-columns:30px minmax(0,1fr);gap:2px 8px;padding:8px 10px;align-items:center}:is(#cards,#cards2) svg{width:30px;height:30px;grid-row:auto}:is(#cards,#cards2) .num{display:none}:is(#cards,#cards2) .rar{grid-column:2}:is(#cards,#cards2) b,:is(#cards,#cards2) .d{grid-column:1/-1}:is(#cards,#cards2) b{font-size:21px}:is(#cards,#cards2) .d{font-size:15px;line-height:1.3}}
 #over .pair{grid-template-columns:repeat(2,minmax(0,1fr))}#over .go:first-child{grid-column:1/-1}#over .pair{margin-bottom:0}
 #gain{margin:0 0 14px;font-weight:700}#gain:empty{display:none}
 .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-height:64px;padding:8px 0;border-top:2px solid #dcdaf0}.item svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.item .a{stroke:var(--k)}.item .f{fill:var(--k)}.item b{font-size:17px}.item small{display:block;font-size:14px;line-height:1.3;color:#504c71}.item.stat{grid-template-columns:minmax(0,1fr) auto}
@@ -138,7 +138,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
 .open-wide:hover,.guide-open:hover{background:#dce4ff}
 .open-wide kbd,.guide-open kbd{margin-left:auto;border:1.75px solid currentColor;border-bottom-width:3px;padding:0 7px;border-radius:5px;font:700 14px/1.6 system-ui}
 #over .open-wide{margin-top:12px;margin-bottom:0}
-#pick .open-wide{margin:14px 0 0}#pdone:not([hidden]){margin-top:14px}
+#cards2[hidden]{display:none}.who{margin:0 0 6px;font:700 17px/1.2 "Atkinson Hyperlegible",sans-serif}#pickt:empty,#pick:not(.duo) .who{display:none}#who2{margin-top:14px}#pick.duo .card button svg{width:38px;height:38px}#pick.duo :is(#cards,#cards2) b{font-size:23px}#pick.duo :is(#cards,#cards2) button{padding:9px 13px 11px;gap:4px 10px}#pick.duo #guideDraft{display:none}:is(#cards,#cards2).done{opacity:.4}#cards2 button.at{outline:5px solid #9333d6;outline-offset:2px;background:#ffe27a}#cards2 .num{visibility:hidden}@media(min-width:701px) and (max-height:760px){#pick.duo .card>div{padding:8px 24px}#pick.duo h2{font-size:34px;margin:0}#pick.duo #pp{margin:0}#pick.duo section{padding:8px 24px 14px}#pick.duo .who{margin-bottom:4px}#pick.duo #who2{margin-top:8px}#pick.duo :is(#cards,#cards2) button{grid-template-columns:30px minmax(0,1fr) auto;gap:2px 8px;align-items:center}#pick.duo .card button svg{width:30px;height:30px}#pick.duo :is(#cards,#cards2) .rar{grid-column:2;grid-row:1}#pick.duo :is(#cards,#cards2) .num{grid-column:3;grid-row:1}#pick.duo :is(#cards,#cards2) .d{font-size:15px;line-height:1.3}}#pick .open-wide{margin:14px 0 0}#pdone:not([hidden]){margin-top:14px}
 .touch .guide-open kbd{display:none}
 #guide{
   --faint:#e1e0ed;--soft:#f5f5fc;--muted:#595775;--blue:#173fe0;
@@ -375,7 +375,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
     <section><div class="pair"><button class="go" id="uyes"></button><button class="go alt" id="uno">End the run</button></div></section></div></div>
   <div class="veil" id="pick" role="dialog" aria-labelledby="pt" tabindex="-1" hidden><div class="card">
     <div><h2 id="pt"></h2><p id="pp"></p></div>
-    <section><div id="cards"></div><button id="guideDraft" class="guide-open open-wide"><svg viewBox="0 0 48 48" fill="none" stroke="#1a1830" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#fff" d="M3 8q12-3 21 3 9-6 21-3v32q-11-3-21 2-10-5-21-2z"/><path d="M24 11v31M9 16l9 1m-9 6 9 1m-9 6 7 1m14-3 9-1m-9 6 8-1"/><path fill="#ffc917" d="M30 8l9-1v14l-5-3-4 4z"/></svg><span><b>Encyclopedia</b><small>Compare levels and see what each upgrade does</small></span><kbd data-t="{book}"></kbd></button><button class="go" id="pdone" hidden>Done</button></section></div></div>
+    <section><p id="pickt" class="who"></p><h3 id="who1" class="who" hidden></h3><div id="cards"></div><h3 id="who2" class="who" hidden></h3><div id="cards2" class="cards" hidden></div><button id="guideDraft" class="guide-open open-wide"><svg viewBox="0 0 48 48" fill="none" stroke="#1a1830" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#fff" d="M3 8q12-3 21 3 9-6 21-3v32q-11-3-21 2-10-5-21-2z"/><path d="M24 11v31M9 16l9 1m-9 6 9 1m-9 6 7 1m14-3 9-1m-9 6 8-1"/><path fill="#ffc917" d="M30 8l9-1v14l-5-3-4 4z"/></svg><span><b>Encyclopedia</b><small>Compare levels and see what each upgrade does</small></span><kbd data-t="{book}"></kbd></button><button class="go" id="pdone" hidden>Done</button></section></div></div>
 </main>
 <div id="pad">
   <div id="stick" role="group" aria-label="Move"><i></i></div>
@@ -456,21 +456,70 @@ let E=[],B=[],R=[],FX=[],wave=0,score=0,best=0,queue=[],waveT=0,
    Outside of those, me is you, the player at this screen. A fighter that is a player has pl, its bundle. A drawing, shot, grain or
    helper has own, the player it belongs to */
 const bundle=no=>({no,col:no?'#9333d6':COL.hero,P:null,ink:1400,INKMAX:1400,stam:100,STMAX:100,keys:{},mouse:{x:0,y:0,wx:600,wy:400},stick:{x:0,y:0,pid:null},touch:false,sel:'solid',sketch:null,foc:false,
-  UP:{},drafts:0,samples:0,SV:null,slots:[null,null,null],holdSlot:null,pencil:null,rubbed:false,swapBy:0,tricks:[],tcd:0,combo:0,comboT:0,tired:0,trail:[],trailT:0});
+  UP:{},drafts:0,samples:0,SV:null,slots:[null,null,null],holdSlot:null,pencil:null,rubbed:false,swapBy:0,tricks:[],tcd:0,combo:0,comboT:0,tired:0,trail:[],trailT:0,
+  offered:[],picked:false,at:0,had:{},used:0,down:0,pen:false,here:!no});
 const players=[bundle(0)],you=players[0];let me=you,P=null;
 const as=(p,fn)=>{if(p===me)return fn();const was=me;me=p;P=p.P;try{return fn()}finally{me=was;P=was.P}};
 const each=fn=>{for(const p of players)as(p,fn)},heroes=()=>players.map(p=>p.P),standing=()=>players.filter(p=>!p.P.dead);
 const allUp=()=>each(()=>{for(const k in me.keys)me.keys[k]=0});
 /* whose pencil this fighter is carrying */
 const holds=e=>players.find(p=>p.pencil.by===e);
+/* ---------- co-op ---------- */
+/* Every rule here only counts with two players. RING is how far slow motion reaches, HELP how long a friend has to draw a heart, NEAR how close
+   to you it has to be, PICK how long the cards wait. here says a player is at this screen */
+const RING=330,HELP=10,NEAR=240,PICK=30,duo=()=>players.length>1,shared=()=>duo()&&players.every(p=>p.here);
+/* how fast time runs for me. beat is how fast it already runs for everyone, in the short moments after a big hit, so the two never multiply. My own bullet time and drawing slow me too, a friend's never do */
+let beat=1;const pace=()=>!duo()?1:min(1,(me.sketch?.07:me.foc?.3:1)/beat);
+/* and for an enemy or its shots at a spot: slow inside the circle of whoever started it */
+const slowAt=(x,y)=>{if(!duo())return 1;let k=1;for(const p of players)if((p.sketch||p.foc)&&hypot(x-p.P.x,y-p.P.y+46)<RING)k=min(k,(p.sketch?.07:.3)/beat);return k};
+/* the friend I could help up from where I stand */
+const fallen=(x=P.x,y=P.y-40,r=NEAR+120)=>duo()&&!P.dead?players.find(p=>p!==me&&p.P.dead&&p.down>0&&hypot(p.P.x-x,p.P.y-30-y)<r):null;
+/* a heart, in one to three lines: two bumps with a dip between them, one point at the bottom, and nothing drawn inside. Kind to wobbly, leaning and not quite closed ones */
+function isHeart(strokes){
+  const ss=strokes.filter(q=>q.length>1);if(!ss.length||ss.length>3)return false;
+  const N=24,least=(q,k)=>min(...q.map(p=>p[k])),wide=(q,k)=>q.length?max(...q.map(p=>p[k]))-least(q,k):0,W=wide(ss.flat(),'x'),H=wide(ss.flat(),'y'),big=max(W,H);
+  if(!(min(W,H)>=24&&big>=34&&big<4000))return false;const rs=ss.map(q=>resample(q,min(W,H)/36)),pts=rs.flat();
+  /* every loose end has to come back near the line somewhere else */
+  if(rs.some((q,i)=>[q,[...q].reverse()].some(s=>[...rs.filter((_,j)=>j!==i).flat(),...s.slice(floor(s.length/3))].every(p=>hypot(p.x-s[0].x,p.y-s[0].y)>big*.33))))return false;
+  /* look at it upright, then turned a little either way: the highest and lowest line in each of 24 columns */
+  return[0,.17,-.17,.34,-.34].some(t=>{
+    const c=cos(t),s=sin(t),r=pts.map(p=>({x:p.x*c-p.y*s,y:p.x*s+p.y*c})),x0=least(r,'x'),y0=least(r,'y'),w=wide(r,'x'),h=wide(r,'y'),top=Array(N).fill(1),low=Array(N).fill(0);if(w/h<.45||w/h>2.2)return false;
+    for(const p of r){p.x=(p.x-x0)/w;p.y=(p.y-y0)/h;const i=p.i=min(N-1,floor(p.x*N));top[i]=min(top[i],p.y);low[i]=max(low[i],p.y)}
+    /* columns with a gap in the line do not count */
+    const full=low.map((v,i)=>v-top[i]>.2);let dip=0,at=0;
+    for(let i=6;i<18;i++){const b=max(min(...top.slice(0,i)),min(...top.slice(i+1)));if(full[i]&&b<.3&&top[i]<.7&&top[i]-b>dip){dip=top[i]-b;at=i}}
+    /* no second dip and no second point: the line only goes down from each bump, and from the sides to the tip */
+    const down=(v,i,j)=>{let m=0;for(const d=i<j?1:-1;i!==j+d;i+=d)if(full[i]){if(v[i]<m-.1)return false;m=max(m,v[i])}return true},
+      l=top.indexOf(min(...top.slice(0,at))),q=top.lastIndexOf(min(...top.slice(at+1))),k=low.indexOf(1),mid=(at+.5)/N,foot=r.filter(p=>p.y>.87),tip=wide(foot,'x');
+    return dip>max(.055,tip*.3-.05)&&tip<.56&&abs(least(foot,'x')+tip/2-mid)<.2&&l>1&&q<N-2&&abs(l+q-2*at)<6&&full.filter(v=>v).length>N*.55
+      &&down(low,0,k)&&down(low,N-1,k)&&down(top,l,0)&&down(top,l,at)&&down(top,q,at)&&down(top,q,N-1)&&wide(r.filter(p=>p.y>.28&&p.y<.52),'x')>.7
+      &&r.filter(p=>p.y>top[p.i]+.14&&p.y<low[p.i]-.14&&(p.y>.7||abs(p.x-mid)>.13)).length<r.length*.09})}
+/* back on your feet with a third of your health */
+function getUp(x=P.x,y=P.y){
+  P.dead=false;me.down=0;P.x=clamp(x,XL+24,XR-24);P.y=min(FLOOR,y);P.vx=P.vy=P.burn=P.stun=0;P.ground=P.melt=P.wrun=false;P.atk=null;P.wx=P.shot=0;me.trail=[];P.hp=P.mh/3;P.inv=2.2;P.grip=26;P.jumps=0;
+  if(!me.pencil.by){me.pencil.by=P;me.pencil.cd=0}R=R.filter(r=>r.own!==me);for(const c of P.scarf||[])Object.assign(c,{x:P.x,y:P.y-68,ox:P.x,oy:P.y-68});for(const e of E)e.markT=0}
+/* a friend finished a heart next to you */
+function helpUp(p){as(p,()=>{getUp();snd('morph');say(P.x,P.y-112,'Back up!',me.col);FX.push({x:P.x,y:P.y-46,vx:0,vy:0,t:.4,T:.4,ring:120,rc:me.col})})}
+/* lying down, where your body lies, until help comes or time runs out */
+function stepDown(dt){
+  if(!P.dead||!(me.down>0))return;const r=R.find(r=>r.own===me);if(r){r.t=max(r.t,1);P.x=clamp(r.pts.hip.x,XL+24,XR-24);P.y=min(FLOOR,r.pts.hip.y+4)}
+  if((me.down-=dt)<=0){me.down=0;say(P.x,P.y-70,'Back next wave',me.col)}}
+/* the heart to draw, with the time left in it */
+function drawDown(){
+  if(!P.dead||!(me.down>0))return;const x=P.x,y=max(TOP+60,P.y-78),k=1+(calm?0:sin(real*6)*.06),u=me.down/HELP;cx.save();cx.translate(x,y);cx.scale(k,k);
+  cx.beginPath();cx.moveTo(0,-12);cx.bezierCurveTo(-10,-38,-46,-30,-38,0);cx.bezierCurveTo(-32,20,-10,28,0,42);cx.bezierCurveTo(10,28,32,20,38,0);cx.bezierCurveTo(46,-30,10,-38,0,-12);cx.closePath();
+  cx.fillStyle='#ffffffd9';cx.fill();cx.save();cx.clip();cx.globalAlpha=.3;cx.fillStyle=me.col;cx.fillRect(-60,44-86*u,120,100);cx.restore();cx.setLineDash([9,8]);cx.lineWidth=5;cx.strokeStyle=me.col;cx.stroke();cx.setLineDash([]);txt(Math.ceil(me.down),0,11,26,COL.ink,'center');cx.restore()}
+/* the circle of slow time around whoever started it */
+function drawSlow(){
+  if(!me.sketch&&!me.foc||P.dead)return;const x=P.x,y=P.y-46;cx.beginPath();cx.arc(x,y,RING,0,TAU);cx.fillStyle=me.col+(me.sketch?'24':'16');cx.fill();cx.setLineDash([14,12]);cx.lineDashOffset=calm?0:-real*20;cx.lineWidth=3;cx.strokeStyle=me.col+'a0';cx.stroke();cx.setLineDash([])}
 /* the player closest to a spot */
 const nearTo=q=>players.reduce((a,b)=>hypot(b.P.x-q.x,b.P.y-q.y)<hypot(a.P.x-q.x,a.P.y-q.y)?b:a);
-/* the player an enemy is after. With one it is always you. With two, each enemy stays on one: the one with fewer after them when it is picked.
-   Whoever carries a player's pencil deals with that player. How co-op should share them out is still to come */
+/* the player an enemy is after. With one it is always you. With two they are shared out: every few seconds an enemy goes for whoever has
+   fewer after them, or for the closer one if that is even. Whoever carries a player's pencil deals with that player */
 function targetOf(e){
   if(players.length<2)return you;const c=holds(e);if(c&&!c.P.dead)return c;
-  if(e.mark&&!e.mark.P.dead)return e.mark;const up=standing(),n=p=>E.filter(o=>o.mark===p).length;
-  return up.length?e.mark=up.reduce((a,b)=>n(b)<n(a)?b:a):e.mark||you}
+  if(e.mark&&!e.mark.P.dead&&now<e.markT)return e.mark;const up=standing(),score=p=>E.filter(o=>o!==e&&o.mark===p).length*260+hypot(p.P.x-e.x,p.P.y-e.y);
+  if(up.length){e.markT=now+4+e.id%5*.4;e.mark=up.reduce((a,b)=>score(b)<score(a)?b:a)}return e.mark||you}
 try{best=+localStorage.getItem('stolen-pencil-best')||0}catch{}
 
 /* ---------- panels you can stomp ---------- */
@@ -609,8 +658,8 @@ const firstCards=()=>bookmark()?{[bookmark()]:1}:{};
 /* what this run has earned. The id stops a wave from paying twice when a run comes back after a page update */
 let run={gain:0,fresh:[]};const newRun=()=>({id:Date.now().toString(36)+floor(random()*1e6),gain:0,fresh:[]});
 const reward=w=>5+w+(w%5?0:25);
-function pay(w){const at=prestige*30+w;if(S.test||me.SV.paid[0]===run.id&&me.SV.paid[1]>=at)return;const n=reward(w);me.SV.pts+=n;run.gain+=n;me.SV.paid=[run.id,at];store();say(P.x,P.y-130,`+${n} points`,COL.hero)}
-function bump(k){if(me!==you||S.test||S.mode!=='play'||owned(k))return;me.SV.n[k]++;store();if(owned(k)){run.fresh.push(k);snd('morph');say(P.x,P.y-140,CARDS[k].n+' unlocked!',COL.hero)}}
+function pay(w){const at=prestige*30+w;if(S.test||me.SV.paid[0]===run.id&&me.SV.paid[1]>=at)return;const n=reward(w);me.SV.pts+=n;if(me===you)run.gain+=n;me.SV.paid=[run.id,at];store();say(P.x,P.y-130,`+${n} points`,COL.hero)}
+function bump(k){if(S.test||S.mode!=='play'||owned(k))return;me.SV.n[k]++;store();if(owned(k)){if(me===you)run.fresh.push(k);snd('morph');say(P.x,P.y-140,CARDS[k].n+' unlocked!',COL.hero)}}
 function buy(k){const st=k in STATS,c=st?STEPS[me.SV[k]]:PRICES[k];if(!(c<=me.SV.pts)||!st&&owned(k))return false;me.SV.pts-=c;if(st)me.SV[k]++;else me.SV.buy.push(k);store();return true}
 const RARITY=['Common','Rare','Epic'],RCOL=['#5d5a86','#1f4fff','#7a2fd0'],top3=k=>CARDS[k].many?99:3;
 /* a beat of near-stillness for big moments only, never two close together, so fights stay smooth */
@@ -618,7 +667,7 @@ let holdAt=0;const hold=t=>{if(real>=holdAt){stop=max(stop,t);holdAt=real+.6}};
 /* prestige: beating wave 30 starts again at wave 1 without your cards, twice the bosses each time, each with 25% less health. far() counts a prestige as five more waves of growth.
    You keep upgrades, unlocked cards and prestige powers */
 let prestige=0;const far=()=>wave+5*prestige,BOSSES=4;
-let offered=[],pickAt=0,pals=[];
+let pickAt=0,pickEnd=0,pals=[];
 const lv=k=>me.UP[k]||0;
 /* ink a second on its own; every bottle speeds it up, so a full refill always takes the same time */
 const REFILL=12;
@@ -636,37 +685,54 @@ function dealt(w){
 const cardHTML=(k,i,all)=>{const c=CARDS[k],l=lv(k),at=all?l:l+1,of=c.many?all?l?`you have ${l}`:'off':l?`you have ${l}`:'':at?`level ${at} of 3`:'off';
   return`<svg viewBox="0 0 64 64" aria-hidden="true">${c.i}</svg><span class="num" aria-hidden="true">${i+1}</span><span class="rar">${RARITY[c.r]}${of?', '+of:''}</span><b>${c.n}</b><span class="d">${by(c.v||c.d,c.d)[clamp(at-1,0,c.d.length-1)]}</span>`};
 const settle=()=>each(()=>{if(me.sketch)endSketch();clearGuard();for(const k in me.keys)me.keys[k]=0});
+/* with two players everyone has their own row, and the wave starts once both have picked */
+const rowOf=()=>me===you?$('cards'):$('cards2'),cardsHTML=all=>me.offered.map((k,i)=>`<button ${all?`aria-pressed="${!!lv(k)}"`:''} class="r${CARDS[k].r}" style="--k:${CARDS[k].k};--r:${RCOL[CARDS[k].r]}" data-card="${k}">${cardHTML(k,i,all)}</button>`).join(''),
+  powersHTML=()=>me.offered.map((k,i)=>{const c=POWERS[k];return`<button class="r2" style="--k:${c.k};--r:${RCOL[2]}" data-card="${k}"><svg viewBox="0 0 64 64" aria-hidden="true">${c.i}</svg><span class="num" aria-hidden="true">${i+1}</span><span class="rar">Power</span><b>${c.n}</b><span class="d">${c.d}${c.u?' '+kt(c.u[touch?1:0]):''}</span></button>`}).join('');
+function openRows(html,all){
+  each(()=>{me.picked=!me.offered.length;me.at=0;if(me===you||me.here&&!all)rowOf().innerHTML=html()});
+  const two=shared()&&!all;$('pick').classList.toggle('duo',two);$('cards2').hidden=$('who1').hidden=$('who2').hidden=!two;pickEnd=duo()&&!all?real+PICK:0;showRows()}
+/* which rows are done, and where the second player is pointing */
+function showRows(){if(!duo())return;each(()=>{if(me!==you&&!me.here)return;const w=$(me===you?'who1':'who2'),r=rowOf();r.classList.toggle('done',me.picked);w.textContent=`Player ${me.no+1}${me.picked?': ready':''}`;w.style.color=me.col;r.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('at',me!==you&&!me.picked&&i===me.at))})}
+/* one player is done. True once everyone is */
+function pickedOne(){me.picked=true;showRows();return players.every(p=>p.picked)}
+function stepPick(){
+  if(real>=pickAt)$('cards').classList.remove('wait');
+  if(real>=pickAt)$('cards2').classList.remove('wait');
+  if(!pickEnd)return;put('pickt',Math.max(0,Math.ceil(pickEnd-real))+' seconds left');if(real<pickEnd)return;
+  for(const p of players)if(S.mode==='pick'&&!p.picked)as(p,()=>choose(me.offered[floor(random()*me.offered.length)]))}
 function offer(all){
   settle();
-  offered=all?Object.keys(CARDS):dealt(wave);
-  $('pt').textContent=all?'Upgrades':`Wave ${wave} cleared`;$('pp').textContent=all?'Tap a card to turn it on, and again for the next level.':`Pick one card. It lasts for the rest of this run. +${reward(wave)} points.`;$('pick').classList.toggle('all',!!all);$('pdone').hidden=!all;
-  $('cards').innerHTML=offered.map((k,i)=>`<button ${all?`aria-pressed="${!!lv(k)}"`:''} class="r${CARDS[k].r}" style="--k:${CARDS[k].k};--r:${RCOL[CARDS[k].r]}" data-card="${k}">${cardHTML(k,i,all)}</button>`).join('');
+  if(all)me.offered=Object.keys(CARDS);else each(()=>{me.had={...me.UP};me.offered=dealt(wave)});
+  $('pt').textContent=all?'Upgrades':`Wave ${wave} cleared`;$('pp').textContent=all?'Tap a card to turn it on, and again for the next level.':`${duo()?'Pick one card each. They last':'Pick one card. It lasts'} for the rest of this run. +${reward(wave)} points${duo()?' each':''}.`;$('pick').classList.toggle('all',!!all);$('pdone').hidden=!all;
+  openRows(()=>cardsHTML(all),all);
   /* a short wait, so a click meant for the last enemy does not pick a card */
-  S.mode='pick';pickAt=real+(all?0:.6);$('cards').classList.toggle('wait',!all);$('pick').hidden=false;$('pick').focus();snd('morph');
+  S.mode='pick';pickAt=real+(all?0:.6);$('cards').classList.toggle('wait',!all);$('cards2').classList.toggle('wait',!all);$('pick').hidden=false;$('pick').focus();snd('morph');
 }
 function rise(){
   prestige++;each(()=>{me.drafts=0;me.UP={};fitUps();P.hp=P.mh;me.ink=me.INKMAX});snd('morph');
-  /* the choice is saved before it is shown, so a reload brings back the same three */
-  const left=Object.keys(POWERS).filter(k=>!owned(k));for(let i=left.length-1;i>0;i--){const j=floor(random()*(i+1));[left[i],left[j]]=[left[j],left[i]]}
-  me.SV.top=max(me.SV.top,prestige);me.SV.due=left.length?{pr:prestige,opts:left.slice(0,3)}:null;store();
-  if(me.SV.due)offerPower();else startWave(1);
+  /* the choice is saved before it is shown, so a reload brings back the same three. A friend moves up one prestige at most */
+  each(()=>{const left=Object.keys(POWERS).filter(k=>!owned(k));for(let i=left.length-1;i>0;i--){const j=floor(random()*(i+1));[left[i],left[j]]=[left[j],left[i]]}
+    me.SV.top=max(me.SV.top,me===you?prestige:min(prestige,me.SV.top+1));me.SV.due=left.length?{pr:prestige,opts:left.slice(0,3)}:null;store()});
+  if(players.some(p=>p.SV.due))offerPower();else startWave(1);
 }
 function offerPower(){
-  settle();wave=1;offered=[...me.SV.due.opts];for(const id in NEEDS)if(offered.includes(NEEDS[id]))giveKey(id);
-  $('pt').textContent='Prestige '+me.SV.due.pr;$('pp').textContent=offered.length>1?'Pick one power. You keep it forever, even after you lose.':'This is the last power. You keep it forever, even after you lose.';$('pick').classList.remove('all');$('pdone').hidden=true;
-  $('cards').innerHTML=offered.map((k,i)=>{const c=POWERS[k];return`<button class="r2" style="--k:${c.k};--r:${RCOL[2]}" data-card="${k}"><svg viewBox="0 0 64 64" aria-hidden="true">${c.i}</svg><span class="num" aria-hidden="true">${i+1}</span><span class="rar">Power</span><b>${c.n}</b><span class="d">${c.d}${c.u?' '+kt(c.u[touch?1:0]):''}</span></button>`}).join('');
-  S.mode='pick';pickAt=real+.6;$('cards').classList.add('wait');$('pick').hidden=false;$('pick').focus();
+  settle();wave=1;each(()=>{me.offered=[...me.SV.due?.opts||[]]});for(const id in NEEDS)if(me.offered.includes(NEEDS[id]))giveKey(id);
+  $('pt').textContent='Prestige '+(me.SV.due?.pr??prestige);$('pp').textContent=duo()?'Pick one power each. You keep it forever, even after you lose.':me.offered.length>1?'Pick one power. You keep it forever, even after you lose.':'This is the last power. You keep it forever, even after you lose.';$('pick').classList.remove('all');$('pdone').hidden=true;
+  openRows(powersHTML);
+  S.mode='pick';pickAt=real+.6;$('cards').classList.add('wait');$('cards2').classList.add('wait');$('pick').hidden=false;$('pick').focus();
 }
 /* one write takes the choice away and adds the power, so it can't be taken twice */
 function takePower(k){
   if(me.SV.due?.opts.includes(k)&&!owned(k)){me.SV.pow.push(k);me.SV.due=null;store()}
+  if(!pickedOne()){snd('pop');return}
   $('pick').hidden=true;S.mode='play';allUp();snd('pop');say(P.x,P.y-104,POWERS[k].n+'!',COL.hero);startWave(1);cv.focus?.();
 }
 function choose(k){
-  if(S.mode!=='pick'||real<pickAt||!offered.includes(k))return;
+  if(S.mode!=='pick'||real<pickAt||me.picked&&!S.test||!me.offered.includes(k))return;
   if(k in POWERS){takePower(k);return}
-  if(S.test){if(lv(k)>=(CARDS[k].many?5:3))delete me.UP[k];else me.UP[k]=lv(k)+1;fitUps();P.hp=P.mh;me.samples=lv('free');const b=$('cards').querySelector(`[data-card=${k}]`);b.setAttribute('aria-pressed',!!lv(k));b.innerHTML=cardHTML(k,offered.indexOf(k),true);return}
-  me.UP[k]=lv(k)+1;fitUps();if(k==='paper')P.hp=min(P.mh,P.hp+base('hp')*by(1e4,.5));me.ink=me.INKMAX;
+  if(S.test){if(lv(k)>=(CARDS[k].many?5:3))delete me.UP[k];else me.UP[k]=lv(k)+1;fitUps();P.hp=P.mh;me.samples=lv('free');const b=$('cards').querySelector(`[data-card=${k}]`);b.setAttribute('aria-pressed',!!lv(k));b.innerHTML=cardHTML(k,me.offered.indexOf(k),true);return}
+  me.UP[k]=lv(k)+1;fitUps();if(k==='paper'&&!P.dead)P.hp=min(P.mh,P.hp+base('hp')*by(1e4,.5));me.ink=me.INKMAX;
+  if(!pickedOne()){snd('pop');return}
   $('pick').hidden=true;S.mode='play';allUp();snd('pop');say(P.x,P.y-104,CARDS[k].n+'!',COL.hero);startWave(wave+1);cv.focus?.();
 }
 function closeUps(){if(S.mode==='pick'&&S.test){$('pick').hidden=true;S.mode='play';allUp()}}
@@ -1098,8 +1164,8 @@ function bang(x,y,n,hot=true){
   for(const e of [...E,...heroes()]){if(e.dead||e.spawn>0||e.bcd>now)continue;const dx=e.x-x,dy=e.y-38-y,d=hypot(dx,dy);if(d>r+20)continue;e.bcd=now+.16;const f=1-d/(r+60),hero=!!e.pl;hurt(e,(6+z*3.2)*f*(hero?.45:1),dx/max(d,1)*(300+z*30)*f,-240-(z*26)*f,z>6)}
   for(const b of [...B])if(!b.held&&B.includes(b)&&hypot(b.x-x,b.y-y)<r+20){if(b.mat==='boom'){find('r-chain');b.fuse=b.fuse||.1}else{wake(b);b.vx+=sign(b.x-x)*(200+z*20)/sqrt(b.m);b.vy-=(220+z*25)/sqrt(b.m);b.w+=rnd(-5,5)}}
 }
-function stepGrains(dt){
-  for(const g of grains){g.t-=dt;g.vy+=GR*.6*dt;const ox=g.x,oy=g.y;g.x+=g.vx*dt;g.y+=g.vy*dt;
+function stepGrains(dt0){
+  for(const g of grains){const dt=g.foe?dt0*slowAt(g.x,g.y):dt0;g.t-=dt;g.vy+=GR*.6*dt;const ox=g.x,oy=g.y;g.x+=g.vx*dt;g.y+=g.vy*dt;
     if(g.x<XL+1||g.x>XR-1){g.x=clamp(g.x,XL+1,XR-1);g.vx*=-.3}if(g.y<TOP+1){g.y=TOP+1;g.vy=0}
     const i=g.y>=FLOOR?-1:cellAt(g.x,g.y);
     if(i<0||O[i]||M[i]||g.t<0){let j=cellAt(ox,min(oy,FLOOR-1));for(let n=0;n<14&&j>=0;n++,j-=GW)if(put1(j,g.m,g.m===FIRE?70:0))break;g.t=-1;continue}
@@ -1300,7 +1366,7 @@ function ride(e,dt){
   if(g!==null){e.y=g;down=1}
   if(t.k==='meteor'){
     if(random()<dt*90)FX.push({x:e.x+rnd(-10,10),y:e.y-rnd(10,70),vx:-e.vx*.1,vy:-e.vy*.1,r:rnd(3,7),c:formCol('fire')[random()*4|0],t:.4});
-    if(t.ph==='down'&&(down||bump1||t.t<=0)){e.trip=null;e.bcd=now+.3;bang(e.x,e.y-12,95,2);shake=16;for(let i=0;i<46;i++)spill1(FIRE,e.x+rnd(-12,12),e.y-16,rnd(-460,460),-rnd(40,420));e.vx*=.1;e.vy=-430;e.jumps=1}
+    if(t.ph==='down'&&(down||bump1||t.t<=0)){e.trip=null;for(const h of heroes())h.bcd=now+.3;bang(e.x,e.y-12,95,2);shake=16;for(let i=0;i<46;i++)spill1(FIRE,e.x+rnd(-12,12),e.y-16,rnd(-460,460),-rnd(40,420));e.vx*=.1;e.vy=-430;e.jumps=1}
     return true}
   if(down){e.vy=-max(420,abs(e.vy)*.96);bump1=1}
   if(bump1){t.n++;e.f=sign(e.vx)||1;e.sq=1;snd('boing');ringFX(e.x,e.y-42,46,'bounce')}
@@ -1315,7 +1381,7 @@ function inkHit(o,type,hv){
   else if(k==='ice')chill(o,hv?.6:.34);else if(k==='acid')o.acid=3;else if(k==='sand')o.slow=2;
   else if(k==='water'){o.wetT=now+1.5;o.burn=0}
   else if(k==='oil'){o.oily=6;if(hv&&soft(o)){o.fell=.9;o.fd=sign(o.x-P.x)||1;o.stun=max(o.stun,.9)}}
-  else if(k==='powder'&&(type==='wheel'||type==='fly')){P.bcd=now+.2;bang(o.x,o.y-40,24,false)}
+  else if(k==='powder'&&(type==='wheel'||type==='fly')){for(const h of heroes())h.bcd=now+.2;bang(o.x,o.y-40,24,false)}
 }
 /* what the ink you left on an enemy keeps doing to it */
 function stepInked(o,dt){
@@ -1348,7 +1414,7 @@ function stepTricks(dt){
         for(const o of targets())if(soft(o)&&t.hit.has(o)&&abs(o.x-t.x)<130&&abs(o.y-t.y)<130){say(o.x,o.y-100*o.s,'Slam!',COL.hero);hurt(o,17,-t.d*260,-320,true)}}}
     else if(t.k==='fuse'){const p=t.pts,l=p[p.length-1];
       if(!t.lit){if(hypot(e.x-l[0],e.y-l[1])>14&&p.length<260)p.push([e.x,e.y]);if(t.t<=0||e.form!=='powder')t.lit=1;t.t=max(t.t,.1);if(t.lit)snd('fire')}
-      if(t.lit){t.t=1;t.i+=dt*75;for(;t.b<=t.i&&t.b<p.length;t.b+=5){const q=p[t.b];e.bcd=now+.25;bang(q[0],q[1]-24,60,false)}if(t.i>=p.length)t.t=0;else{const q=p[t.i|0];FX.push({x:q[0],y:q[1]-6,vx:rnd(-90,90),vy:rnd(-160,0),r:3,c:'#ffc917',t:.25})}}}
+      if(t.lit){t.t=1;t.i+=dt*75;for(;t.b<=t.i&&t.b<p.length;t.b+=5){const q=p[t.b];for(const h of heroes())h.bcd=now+.25;bang(q[0],q[1]-24,60,false)}if(t.i>=p.length)t.t=0;else{const q=p[t.i|0];FX.push({x:q[0],y:q[1]-6,vx:rnd(-90,90),vy:rnd(-160,0),r:3,c:'#ffc917',t:.25})}}}
     else if(t.k==='erupt'){if(t.t<=0){const x=t.x+t.d*(56+64*t.i);t.i++;if(t.i>7||x<XL+14||x>XR-14)continue;t.t=.075;const y=floorAt(x,t.y-50);snd('fire');shake=max(shake,7);
         for(let i=0;i<9;i++)spill1(LAVA,x+rnd(-8,8),y-8,rnd(-70,70),-rnd(240,820));bits('lava',x,y-20,10,420);
         FX.push({x,y:y-60,vx:0,vy:-60,t:.22,T:.22,ring:44,rc:formCol('lava')[0]});
@@ -1437,7 +1503,7 @@ function guardFree(){
 function guarding(){return (me.keys.guard||P.parryUntil>now)&&guardFree()}
 function raiseGuard(){
   if(!me.keys.guard&&guardFree()&&!(P.guardReady>now)){
-    P.parryUntil=now+PARRY_TIME;P.guardReady=now+.38;
+    P.parryUntil=now+PARRY_TIME/pace();P.guardReady=now+.38/pace();
   }
 }
 function clearGuard(){
@@ -1465,7 +1531,7 @@ function defend(kind,source,side,heavy=false,missile=null){
   if(!parry){/* it grows with how hard enemies hit, but not with difficulty */const c=GUARD[kind==='shot'?0:heavy?2:1]*later(1.04);if(me.stam<c&&!(S.test&&S.free)){me.stam=0;P.puff=now+.35;P.gasp=0;gasp();snd('steal');return false}me.stam=max(0,me.stam-c);P.puff=now+.35}
   guardFx(parry);
   if(parry){
-    P.parryUntil=0;P.counterUntil=now+COUNTER_TIME;mend();
+    P.parryUntil=0;P.counterUntil=now+COUNTER_TIME/pace();mend();
     me.keys.auto=me.keys.hold=false;me.mouse.pid=null;
     P.counterTarget=source;me.keys.hitq=0;
     if(kind==='melee'){
@@ -1639,7 +1705,7 @@ function stepAttack(e,dt){
       else if(!e.pal){wake(q);q.vx+=e.f*120;wear(q)}}}
 }
 /* an enemy knocked away by a spring gets hurt again when it reaches a wall */
-const coiled=e=>{if(lv('coil')&&!e.dead){e.coil=now+1.5;e.own=me}},slam=e=>{if(e.coil>now){e.coil=0;e.wham=15*as(e.own||me,()=>lv('coil'))}};
+const coiled=e=>{if(lv('coil')&&!e.dead){e.coil=now+1.5/slowAt(e.x,e.y-40);e.own=me}},slam=e=>{if(e.coil>now){e.coil=0;e.wham=15*as(e.own||me,()=>lv('coil'))}};
 /* any damage spoils a clean fight: Masterpiece starts counting again, and the bosses here no longer count as beaten unhurt */
 const spoil=()=>{P.clean=0;for(const o of E)if(o.boss)o.sore=1};
 function hurt(e,d,kx,ky,heavy){
@@ -1676,12 +1742,12 @@ function tally(e){
 function die(e,kx,ky){if(e.pl&&e.pl!==me)return as(e.pl,()=>die(e,kx,ky));
   if(e.pl&&me.drafts<lv('again')){me.drafts++;P.hp=P.mh*.5;P.inv=2.2;P.burn=P.stun=0;P.grip=26;me.pencil.by=P;me.ink=max(me.ink,me.INKMAX*.6);shots=shots.filter(q=>q.team!=='foe');cine=.6;shock(P.x,P.y-38,300,22);snd('morph');say(P.x,P.y-112,'Second draft!',COL.hero);return}
   if(e.pl&&S.test){refill();P.inv=2;P.burn=P.stun=0;P.grip=26;me.combo=0;snd('morph');say(P.x,P.y-112,'Knocked out! Refilled',COL.boom);return}
-  if(e.pl){for(const t of me.tricks)if(t.arms)letGoArms(t);e.trip=null}if(e.pl&&e.form){puff(e.form,40);e.form=null}e.dead=true;if(e.item){const b=e.item;e.item=null;b.held=null;wake(b);b.vy=-260}
+  if(e.pl){for(const t of me.tricks){if(t.arms)letGoArms(t);if(duo()&&t.o)t.o.bub=0}if(duo())me.tricks=[];e.trip=null}if(e.pl&&e.form){puff(e.form,40);e.form=null}e.dead=true;if(e.item){const b=e.item;e.item=null;b.held=null;wake(b);b.vy=-260}
   const h=holds(e);if(h)as(h,()=>dropPencil(0));
   if(e.back){const b=e.back;e.back=null;b.x=e.x;b.y=e.y-40;B.push(b);wake(b);b.vy=-200}
   if(e.rig||e.kind==='anim'){snd('clang');for(let i=0;i<(e.boss?50:16);i++)FX.push({x:e.x+rnd(-26,26),y:e.y-rnd(4,80)*e.s,vx:rnd(-320,320),vy:rnd(-460,40),r:rnd(2,6),c:COL.ink,t:rnd(.4,.9),drop:1})}else ragdoll(e,kx,ky);splat(e.x,e.y-40,16,e.pl?me.col:isEr(e)?COL.rub:COL.ink,420);
-  /* the run is over once nobody is left standing. How a player gets back up is a co-op rule, still to come */
-  if(e.pl){if(standing().length){if(me.sketch)endSketch();return}S.mode='over';stop=.25;setTimeout(gameOver,1300)}
+  /* the run is over once nobody is left standing. Until then a friend can help you up */
+  if(e.pl){if(duo()){if(me.sketch)endSketch();me.foc=false}if(standing().length){me.down=HELP;return}for(const p of players)p.down=0;S.mode='over';stop=.25;setTimeout(gameOver,1300)}
   else{me.ink=min(me.INKMAX,me.ink+by(15,8)*gain());if(!P.dead)P.hp=min(P.mh,P.hp+base('hp')*by(.04,.02)*lv('blot'));tally(e);E.splice(E.indexOf(e),1);score+=e.pts;
     if(e.kind==='rocket'){const b=makeBody([ring(6,10)],'boom','foe');b.x=e.x;b.y=e.y-20;B.push(b);explode(b)}
     if(e.kind==='ball')snapBall(e);
@@ -1712,18 +1778,18 @@ function swapHands(){
   if(P.form&&POUR[P.form]){say(P.x,P.y-104,'No hands in this form',COL.boom);return}
   const a=P.item,b=P.back;if(!a&&!b){say(P.x,P.y-104,'Pick up a drawing first');return}
   /* a swing finishes first, so swapping never skips the slow part of an attack */
-  if(P.atk&&/^(swing|thrust|bash|spring|shoot)$/.test(P.atk.type)){me.swapBy=now+1.2;return}
+  if(P.atk&&/^(swing|thrust|bash|spring|shoot)$/.test(P.atk.type)){me.swapBy=now+1.2/pace();return}
   me.swapBy=0;if(a){P.item=null;a.held=null;a.fly=a.thrown=0;a.hit.clear();const i=B.indexOf(a);if(i>=0)B.splice(i,1)}
   P.back=a;if(b){B.push(b);take(P,b)}else snd('pop');
 }
 function drawBack(e,J){const b=e.back,k=min(.75,34/b.rad);cx.save();cx.translate((J.sh.x+J.hip.x)/2-e.f*7,(J.sh.y+J.hip.y)/2-4);cx.scale(k,k);b.a=-b.base-Math.PI/2-e.f*.35;cx.translate(-b.x,-b.y);drawBody(b);cx.restore()}
 /* Undo: asked once a run, when you are beaten */
-const canUndo=()=>owned('undo')&&!run.undone&&!S.test;
+const canUndo=()=>players.some(p=>p.SV.pow.includes('undo'))&&!run.undone&&!S.test;
 function askUndo(){$('unp').textContent=`You were beaten on ${prestige?`prestige ${prestige}, `:''}wave ${wave}. You can play it again with full health and the same cards, once a run.`;$('uyes').textContent='Play wave '+wave+' again';pickAt=real+.6;$('undoAsk').hidden=false;$('undoAsk').focus()}
 function answerUndo(yes){
   if(S.mode!=='over'||real<pickAt||$('undoAsk').hidden)return;run.undone=true;$('undoAsk').hidden=true;
   if(!yes){gameOver();return}
-  const d=back.drafts;play(wave,back.score,me.UP,prestige,run);me.drafts=back.drafts=d;snd('morph');
+  const d=players.map(p=>p.used),u=players.map(p=>p.UP);play(wave,back.score,me.UP,prestige,run);if(duo())ownCards(u);each(()=>{me.drafts=me.used=d[me.no]});back.drafts=you.drafts;snd('morph');
 }
 /* ---------- the pencil ---------- */
 function dropPencil(k){const e=me.pencil.by;if(!e)return;me.pencil.by=null;me.pencil.x=e.x;me.pencil.y=e.y-60;me.pencil.vx=clamp(-k*.6,-420,420)||rnd(-200,200);me.pencil.vy=-560;me.pencil.cd=.45;me.pencil.w=14;if(e.pl){snd('steal');say(e.x,e.y-100,'Pencil dropped!',COL.boom);if(me.sketch&&!canDraw())endSketch()}}
@@ -1829,7 +1895,7 @@ function redirect(q,b){
   q.vx=cos(a)*v;q.vy=sin(a)*v;q.rt=.05;q.t=max(q.t,1.2);q.tr=[];if(q.team==='foe'){find('r-bank');q.team='hero';q.d=0;score+=20;say(q.x,q.y-20,'Redirected',COL.hero)}snd('clang');b.hp-=.25;if(b.hp<=0)shatter(b);return true}
 /* where an arrow or a bullet ends */
 function land(q,nx,ny){if(q.arrow)find('r-arrows');if(q.arrow==='bounce'&&q.n-->0){if(nx)q.vx=nx*abs(q.vx);if(ny)q.vy=ny*abs(q.vy);q.x+=nx*5;q.y+=ny*5;q.tr=[];snd('boing');return}q.t=0;if(q.arrow==='boom')burst(q.x,q.y,q.star);else splat(q.x,q.y,3)}
-function stepShots(dt){for(const q of shots)as(q.own||you,()=>stepShot(q,dt));shots=shots.filter(q=>q.t>0)}
+function stepShots(dt){for(const q of shots)as(q.own||you,()=>stepShot(q,q.team==='foe'?dt*slowAt(q.x,q.y):dt));shots=shots.filter(q=>q.t>0)}
 function stepShot(q,dt){q.t-=dt;q.tick=(q.tick||0)+dt;if(q.tick>.012){q.tick=0;q.tr.push([q.x,q.y]);if(q.tr.length>9)q.tr.shift()}
     if(q.arrow)q.vy+=120*dt;if(q.rt>0)q.rt-=dt;
     q.x+=q.vx*dt;q.y+=q.vy*dt;
@@ -2059,7 +2125,7 @@ function stepAnimator(e,dt){
         else if(e.at<=0){e.act=null;e.sk=.6}}}
     else if(e.act==='rest'){tx=e.rx;ty=FLOOR;e.at-=dt;if(e.at<=0){e.act=null;e.sk=.5;e.side*=-1}}
     else if(e.act==='aim'){tx=P.x+28;ty=max(TOP+120,P.y-250);k=30;e.at-=dt;e.tell=.1;if(e.at<=0){e.act='stab';e.vx=0;e.vy=1350;e.at=.7;snd('swing')}}
-    else if(e.act==='stab'){e.x+=e.vx*dt;e.y=min(FLOOR,e.y+e.vy*dt);e.at-=dt;each(()=>{if(!e.poke&&capsule(P,{x:e.x-28,y:e.y})<30){e.poke=1;if(P.evade>0)perfect();else if(!defend('melee',e,sign(e.x-28-P.x)||-e.f,true))hurt(P,e.dmg,(sign(P.x-e.x+28)||1)*420,-360,true)}});
+    else if(e.act==='stab'){e.x+=e.vx*dt;e.y=min(FLOOR,e.y+e.vy*dt);e.at-=dt;each(()=>{if(!(duo()&&P.dead)&&!e.poke&&capsule(P,{x:e.x-28,y:e.y})<30){e.poke=1;if(P.evade>0)perfect();else if(!defend('melee',e,sign(e.x-28-P.x)||-e.f,true))hurt(P,e.dmg,(sign(P.x-e.x+28)||1)*420,-360,true)}});
       if(e.y>=FLOOR&&e.vy){e.vy=0;shake=max(shake,8);snd('heavy');blast(e.x-28,FLOOR,50,360)}if(e.at<=0){e.act=null;e.poke=0;e.sk=rnd(.8,1.4)}return}
     else if(e.sk<=0){
       if(e.n>=(angry?4:3)){e.n=0;e.act='rest';e.at=angry?2.6:3.4;e.rx=clamp(e.x,XL+80,XR-80);say(e.x,e.y-130,'Sharpening...',COL.hero)}
@@ -2108,14 +2174,14 @@ function stepRig(e,dt){
     e.L+=clamp(min(FLOOR,P.y)-52-TOP-e.L,-150*dt,320*dt);if(e.vx||e.vy){e.w+=e.vx*.55/e.L;e.vx=e.vy=0}
     e.w-=GR*.75/e.L*sin(e.th)*dt;if(!e.dummy){/* keeps swinging about as wide each time, whatever knocks it */const g=GR*.75/e.L,en=.5*e.w*e.w-g*cos(e.th),to=-g*sqrt(1-min(.9,430/e.L)**2);e.w+=sign(e.w||1)*clamp((to-en)*1.1,-2,2)*dt}e.w=clamp(e.w,-1350/e.L,1350/e.L);e.th=clamp(e.th+e.w*dt,-1.35,1.35);if(abs(e.th)>=1.35)e.w*=-.5;
     const x=e.ax+sin(e.th)*e.L,y=TOP+cos(e.th)*e.L;e.bvx=(x-(e.px??x))/dt;e.bvy=(y-(e.py??y))/dt;e.px=x;e.py=y;e.x=clamp(x,XL+34,XR-34);e.y=y+43;const v=hypot(e.bvx,e.bvy),c={x:e.x,y};
-    if(v>160&&!e.dummy){each(()=>{if(capsule(P,c)<46&&!(P.inv>0)){if(P.evade>0)perfect();else{hurt(P,e.dmg,sign(e.bvx)*640,-400,true);e.w*=.6}}});
+    if(v>160&&!e.dummy){each(()=>{if(!(duo()&&P.dead)&&capsule(P,c)<46&&!(P.inv>0)){if(P.evade>0)perfect();else{hurt(P,e.dmg,sign(e.bvx)*640,-400,true);e.w*=.6}}});
       for(const o of [...E])if(!o.rig&&!o.boss&&!o.dead&&o.spawn<=0&&!(o.wb>now)&&capsule(o,c)<46){o.wb=now+.8;hurt(o,18,sign(e.bvx)*560,-380,true)}}
     if(v>120)for(const b of B)if(!b.held&&hypot(b.x-e.x,b.y-y)<b.rad*.6+36){wake(b);b.vx=lerp(b.vx,e.bvx*1.1,.5);b.vy-=60}
     return}
   if(e.kind==='rocket'){
     if(on)e.ga=turnTo(e.ga,atan2(P.y-46-(e.y-22),P.x-e.x),2.1*dt);const v=min(430,180+e.age*200);e.x+=cos(e.ga)*v*dt;e.y+=sin(e.ga)*v*dt;e.vx=e.vy=0;const y=e.y-22;
     if(random()<dt*50)FX.push({x:e.x-cos(e.ga)*26,y:y-sin(e.ga)*26,vx:-cos(e.ga)*90+rnd(-30,30),vy:-sin(e.ga)*90+rnd(-30,30),r:rnd(3,6),c:random()<.5?COL.fire:'#a9a5cc',t:.4});
-    const i=cellAt(e.x+cos(e.ga)*24,y+sin(e.ga)*24);let hit=i<0||O[i]>0||DEN[M[i]]>7||heroes().some(h=>capsule(h,{x:e.x,y})<24&&!(h.evade>0));
+    const i=cellAt(e.x+cos(e.ga)*24,y+sin(e.ga)*24);let hit=i<0||O[i]>0||DEN[M[i]]>7||heroes().some(h=>!(duo()&&h.dead)&&capsule(h,{x:e.x,y})<24&&!(h.evade>0));
     if(!hit&&e.age>.8)hit=E.some(o=>o!==e&&!o.dead&&o.spawn<=0&&capsule(o,{x:e.x,y})<26);each(()=>{if(P.evade>0&&capsule(P,{x:e.x,y})<34)perfect()});
     if(hit)die(e,0,0);return}
   e.vx*=e.ground?.002**dt:.6**dt;move(e,dt);
@@ -2203,7 +2269,7 @@ function pose(e){
 }
 const BONES=[['head','neck'],['neck','sh'],['sh','hip'],['hip','lk'],['lk','lf'],['hip','rk'],['rk','rf'],['sh','le'],['le','lh'],['sh','re'],['re','rh'],['head','hip'],['neck','hip']];
 function ragdoll(e,kx,ky){const J=pose(e),pts={};for(const n in J){const p=J[n],t=(e.y-p.y)/80;pts[n]={x:p.x,y:p.y,ox:p.x-(kx*(.6+t)+rnd(-90,90))/120,oy:p.y-(ky+rnd(-90,90))/120}}
-  R.push({pts,s:e.s,t:2.6,col:e.pl?e.pl.col:isEr(e)?'#c2476a':COL.ink,len:BONES.map(([a,b])=>hypot(J[a].x-J[b].x,J[a].y-J[b].y))})}
+  R.push({pts,s:e.s,t:2.6,own:e.pl,col:e.pl?e.pl.col:isEr(e)?'#c2476a':COL.ink,len:BONES.map(([a,b])=>hypot(J[a].x-J[b].x,J[a].y-J[b].y))})}
 function stepRag(r,dt){
   r.t-=dt;r.acc=(r.acc||0)+dt;while(r.acc>1/120){r.acc-=1/120;
     for(const n in r.pts){const p=r.pts[n],vx=(p.x-p.ox)*.996,vy=(p.y-p.oy)*.996;p.ox=p.x;p.oy=p.y;p.x+=vx;p.y+=vy+GR/14400;
@@ -2217,8 +2283,8 @@ function stepRag(r,dt){
 function beginSketch(){
   if(S.mode!=='play'||P.dead||me.sketch)return false;
   if(!canDraw()){say(P.x,P.y-104,'No pencil!',COL.boom);me.pencil.pulse=1;return false}
-  if(me.ink<40&&!(me.samples>0&&!POUR[me.sel])){say(P.x,P.y-104,'Out of ink. Go hit something!',COL.boom);return false}
-  P.parryUntil=0;me.sketch={st:[],t:6,used:0,mat:me.sel,on:false,idle:0};return true;
+  if(me.ink<40&&!(me.samples>0&&!POUR[me.sel])&&!fallen()){say(P.x,P.y-104,'Out of ink. Go hit something!',COL.boom);return false}
+  P.parryUntil=0;me.sketch={st:[],t:6,used:0,mat:me.ink<40&&POUR[me.sel]&&fallen()?'solid':me.sel,on:false,idle:0};return true;
 }
 const COST={solid:1,boom:1.7,bounce:1.1,sand:.8,water:.7,fire:.9,oil:.9,powder:1.3,lava:1.6,acid:1.4,ice:1.1};
 function penDown(){if(!me.sketch)return;me.sketch.on=true;me.sketch.idle=0;me.sketch.st.push([inside()]);const m=POUR[me.sketch.mat],p=inside();if(m)pour(p.x,p.y,p.x,p.y,m)}
@@ -2227,7 +2293,7 @@ const inside=()=>({x:clamp(me.mouse.wx,XL+5,XR-5),y:clamp(me.mouse.wy,TOP+5,FLOO
 const gratis=m=>me.samples>0&&!POUR[m];
 function penMove(){
   if(!me.sketch?.on)return;const s=me.sketch.st[me.sketch.st.length-1],p=inside(),q=s[s.length-1],d=hypot(p.x-q.x,p.y-q.y);if(d<4)return;
-  const c=d*COST[me.sketch.mat]*(POUR[me.sketch.mat]?[1,.5,.33,.2][lv('bulk')]:1);if(gratis(me.sketch.mat)?me.sketch.used+c>me.INKMAX:me.ink<c)return;if(!gratis(me.sketch.mat))me.ink-=c;me.sketch.used+=c;s.push(p);if(POUR[me.sketch.mat])pour(q.x,q.y,p.x,p.y,POUR[me.sketch.mat]);else {const c=classify(me.sketch.st);me.sketch.kind=c?.kind;me.sketch.wt=c?heft(c.len,c.area):0;me.sketch.ramp=canRamp(me.sketch.kind)&&isRamp(me.sketch.st);me.sketch.mach=lv('tool')?machineOf(me.sketch.st)?.k:null}
+  const c=d*COST[me.sketch.mat]*(POUR[me.sketch.mat]?[1,.5,.33,.2][lv('bulk')]:1);if(gratis(me.sketch.mat)?me.sketch.used+c>me.INKMAX:me.ink<c&&!fallen())return;const c1=gratis(me.sketch.mat)?c:min(c,me.ink);if(c1<c)me.sketch.over=1;if(!gratis(me.sketch.mat))me.ink-=c1;me.sketch.used+=c1;s.push(p);if(POUR[me.sketch.mat]){if(!me.sketch.over)pour(q.x,q.y,p.x,p.y,POUR[me.sketch.mat])}else {const c=classify(me.sketch.st);me.sketch.kind=c?.kind;me.sketch.wt=c?heft(c.len,c.area):0;me.sketch.ramp=canRamp(me.sketch.kind)&&isRamp(me.sketch.st);me.sketch.mach=lv('tool')?machineOf(me.sketch.st)?.k:null}
   if(real-(me.sketch.sn||0)>.05){me.sketch.sn=real;snd('scrib')}
 }
 function penUp(){if(me.sketch)me.sketch.on=false}
@@ -2242,7 +2308,10 @@ function inked(b,cost,free,st){
   const n=lv('carbon');if(n&&random()<[0,1/4,1/3,1/2][n]){const c=makeBody(st,b.mat);c.kind=b.kind;c.own=me;thick(c);c.x=clamp(b.x+P.f*(b.rad*2+20),XL+b.rad,XR-b.rad);c.y=b.y-10;B.push(c);say(c.x,c.y-c.rad-14,'Twice!',COL.hero)}
 }
 function endSketch(){
-  const k=me.sketch;me.sketch=null;if(!k||POUR[k.mat])return;
+  const k=me.sketch;me.sketch=null;if(!k)return;
+  /* a heart next to a friend who is down helps them up and costs nothing */
+  if(duo()&&k.st.flat().length>5&&isHeart(k.st)){const a=k.st.flat(),f=fallen((min(...a.map(p=>p.x))+max(...a.map(p=>p.x)))/2,(min(...a.map(p=>p.y))+max(...a.map(p=>p.y)))/2,NEAR);if(f){if(!gratis(k.mat))me.ink=min(me.INKMAX,me.ink+k.used);const m=POUR[k.mat];if(m)around(f.P.x,f.P.y-40,130,i=>{if(M[i]===m)M[i]=0});helpUp(f);return}}
+  if(POUR[k.mat])return;if(k.over){me.ink=min(me.INKMAX,me.ink+k.used);say(P.x,P.y-104,'Out of ink. Only a heart is free',COL.boom);return}
   const free=gratis(k.mat),mc=lv('tool')&&machineOf(k.st);if(mc){if(free)me.samples--;const y=k.st.flat().reduce((m,p)=>max(m,p.y),-1e9)+footing(k.st);addPal(mc.k,mc.x,y,by(22,18),{f:mc.f,ga:mc.f>0?0:Math.PI,spawn:0});snd('pop');step('draw');say(mc.x,y-112,mc.k==='fan'?'Your fan':'Your machine gun',COL.hero);return}
   const b=makeBody(k.st,k.mat);
   if(!b){if(!free)me.ink=min(me.INKMAX,me.ink+k.used);return}
@@ -2250,7 +2319,7 @@ function endSketch(){
   inked(b,k.used,free,k.st);snd('pop');step('draw');
   if(foot!==null){b.y+=foot-4;b.sleep=true;b.rest=1;b.ramp=b.kind==='boomerang'}
   const nm=(k.mat==='boom'?'exploding ':k.mat==='bounce'?'bouncy ':'')+(b.m<TINY?'tiny ':b.m>HEAVY_W?'heavy ':'')+(b.ramp?'ramp':NAME[b.kind].toLowerCase());say(b.x,b.y-b.rad-14,nm[0].toUpperCase()+nm.slice(1),COL[k.mat]);
-  if(foot===null&&!P.item&&!(P.form&&POUR[P.form])&&b.pts.some(p=>capsule(P,{x:p.x+b.x,y:p.y+b.y})<30)){take(P,b);step('grab')}
+  if(foot===null&&!(duo()&&P.dead)&&!P.item&&!(P.form&&POUR[P.form])&&b.pts.some(p=>capsule(P,{x:p.x+b.x,y:p.y+b.y})<30)){take(P,b);step('grab')}
   const lk=lv('living');if(lk&&pals.filter(p=>p.own===me&&!p.rig).length<lk&&random()<by([0,1/3,.5,1],[0,.25,1/3,.5])[lk]){const e=addPal('pal',clamp(b.x,XL+30,XR-30),min(FLOOR,b.y),by(15,10));e.dmg=by(9,7);e.f=P.f;e.cd=.2;snd('morph');say(e.x,e.y-104,'Alive!',COL.hero)}
   const loose=B.filter(o=>!o.held);if(loose.length>14)shatter(loose[0]);
 }
@@ -2289,6 +2358,7 @@ function hintText(){
   if(P.melt&&P.y<FLOOR-1)return touch?'Melted. Tap Jump to seep through the platform.':'Melted. Press jump to seep through the platform.';
   if(P.form&&P.formT<4.5)return`${FORM[P.form].n} form: ${touch?FORM[P.form].d.replace('{alt}','tap Blow up'):FORM[P.form].d}`;
   if(P.form&&P.formT<10){const q=TRICK[P.form],k=second(P.form)&&P.form!=='boom';return touch?`${k?'Hold Spray to spray. ':''}Tap Special to ${q.d}.`:`${k?'Hold {alt} to spray. ':''}Press {grab} to ${q.d}.`}
+  if(duo()){if(P.dead)return me.down>0?'You are down. Your friend can draw a heart next to you.':'You are out. You come back next wave.';if(fallen())return'Draw a heart next to your friend to help them up!';if(players.some(p=>p.down>0))return'Your friend is down! Get close and draw a heart.'}
   if(me.pencil.by!==P)return me.pencil.by?'They have your pencil! Hit the one carrying it.':'Your pencil is loose. Grab it first!';
   const pn=P.ground&&(S.test||wave>1)&&under(P);
   if(pn&&USE[pn.n]&&!(pn.cd>0)){const how=touch?'Jump, push the stick down and tap Hit to stomp.':'Jump, then click below you to stomp.';
@@ -2321,7 +2391,8 @@ function lateQueue(n,small){
   /* a new enemy walks in first */
   const first=n===11?'cut':n===13?'spray':null;if(first){q.splice(q.indexOf(first),1);q.unshift(first)}return q}
 function startWave(n){
-  each(()=>{me.rubbed=false;me.samples=lv('free')});back={score,drafts:me.drafts};setMap(n>=20);
+  if(duo()){const f=standing()[0];each(()=>{if(P.dead&&f){getUp(f.P.x+(f.P.x>(XL+XR)/2?-70:70),f.P.y);say(P.x,P.y-112,'Back in!',me.col)}})}
+  each(()=>{me.rubbed=false;me.samples=lv('free')});back={score,drafts:you.drafts};each(()=>{me.used=me.drafts});setMap(n>=20);
   wave=n;queue=[];const c=2+n;for(let i=0;i<c;i++)queue.push('grunt');
   if(n>=2)for(let i=0;i<min(3,n/2);i++)queue[1+i*2]='thief';
   if(n>=2)for(let i=0;i<min(4,Math.ceil(n/2));i++)queue[2+i*2]='suit';
@@ -2330,6 +2401,8 @@ function startWave(n){
   const boss=n%5?null:n%10?'rubber':'copy';if(boss)queue=[boss,...Array(min(5,1+floor(n/5))).fill('grunt')];
   const tw=twistFor(n);setTwist(tw);if(n>10)queue=lateQueue(n,tw.includes('small'));
   const m=2**prestige,many=k=>`${m} ${{rubber:'giant erasers',copy:'copycats',anim:'animators'}[k]}`,bl=queue.filter(k=>KIND[k].boss);if(m>1&&bl.length)queue=[...Array(m).fill(bl).flat(),...queue.filter(k=>!KIND[k].boss)];
+  /* two players meet about a third more of the same enemies. Bosses stay as many as they were */
+  if(duo()){const q=queue.filter(k=>!KIND[k].boss);for(let i=0,c=Math.ceil(q.length*.3);i<c;i++)queue.splice(min(queue.length,3+i*4),0,q[(i*3+1)%q.length])}
   waveT=n===1&&!prestige?9:1.2;banner={t:boss?2.6:1.8,s:boss?KIND[boss].boss:'Wave '+n,sub:boss==='rubber'?'It rubs out whatever you stand on. Jump when it lands.':boss?'It fights like you, draws like you and changes form like you.':n===1?'Draw something first':n===2?'Thieves want your pencil. Suits bring guns.':n===3?'A big one is coming':n===4?'Erasers rub out your drawings':''};
   if(n>10){const both=n%10===0&&n%30;banner.t=2.8;if(n%30===0){banner.t=3.4;banner.s='The animator';banner.sub='It draws machines and fighters. Hit it while it draws.'}else if(both){banner.s='Both at once';banner.sub=n===20?'And the canvas just got bigger. Some panels move now.':'The giant eraser and the copycat, together.'}else if(boss)banner.sub='This time it brought help.';else if(tw.length)banner.sub=tw.length>1?tw.map(k=>TWIST[k][0]).join(' + '):`${TWIST[tw[0]][0]}. ${TWIST[tw[0]][1]}`;else banner.sub=n===11?'Cut-outs split in two when you beat them.':'Spray cans keep their distance. Get in close.'}
   if(prestige){if(bl.length){banner.s=bl.length>1?`${2*m} bosses`:many(bl[0]);banner.sub=bl.length>1?bl.map(many).join(' and ')+'.':m>BOSSES?`They come ${BOSSES} at a time.`:'All of them want you rubbed out.'}else if(n===1)banner={t:3.4,s:'Prestige '+prestige,sub:score?`Back to wave 1. Your cards are gone, and bosses come in ${m}s.`:`Bosses come in ${m}s.`};else if(n<11)banner.sub=''}snd('wave');
@@ -2347,12 +2420,12 @@ const late=()=>S.test?0:max(0,min(far(),45)-15);
 const turn=()=>{const up=standing();return up[uid%up.length]};
 function stepWave(dt){
   if(wave===1&&step1>0&&waveT>1.5)waveT=1.5;
-  waveT-=dt;const cap=min(7,2+wave)+min(3,Math.ceil(late()/4))+by(0,0,0,1,2);
+  waveT-=dt;const cap=min(7,2+wave)+min(3,Math.ceil(late()/4))+by(0,0,0,1,2)+(duo()?2:0);
   const full=E.filter(e=>e.boss).length>=BOSSES,at=queue.findIndex(k=>KIND[k].boss?!full:E.length<cap);
   if(waveT<=0&&at>=0&&(E.length<cap||prestige))as(turn(),()=>{waveT=rnd(.7,1.5)*max(.45,1-.045*late());const k=queue.splice(at,1)[0];let x;do x=rnd(max(XL+60,P.x-800),min(XR-60,P.x+800));while(standing().some(p=>abs(x-p.P.x)<260));const big=KIND[k].boss,q=!big&&random()<.45?PLAT[floor(random()*PLAT.length)]:null,qd=q&&abs(q.x+q.w/2-P.x);if(q&&!q.off&&qd>260&&qd<950)E.push(fighter(k,q.x+q.w/2,q.y));else E.push(fighter(k,x,FLOOR));if(twist.has('small'))shrinkFoe(E[E.length-1]);if(big){const e=E[E.length-1];e.hp=e.mh=e.hp*(1+.35*floor((wave-1)/10))*(wave>10&&wave%10===0&&wave%30?.6:1);snd('heavy');shake=12}toughen(E[E.length-1])});
-  if(!queue.length&&!E.length){if(!stepWave.w)stepWave.w=1.6;stepWave.w-=dt;if(stepWave.w<=0){stepWave.w=0;each(()=>{if(!P.dead)P.hp=min(P.mh,P.hp+P.mh*by(.6,.5,.35,.2,.1));me.ink=me.INKMAX});score+=wave*250;pay(wave);if(wave>=30)rise();else offer()}}else stepWave.w=0;
+  if(!queue.length&&!E.length){if(!stepWave.w)stepWave.w=1.6;stepWave.w-=dt;if(stepWave.w<=0){stepWave.w=0;each(()=>{if(!P.dead)P.hp=min(P.mh,P.hp+P.mh*by(.6,.5,.35,.2,.1));me.ink=me.INKMAX});score+=wave*250;each(()=>pay(wave));if(wave>=30)rise();else offer()}}else stepWave.w=0;
 }
-function reset(n=1,sc=0,up={},pr=0){$('undoAsk').hidden=true;each(()=>{clearTricks();me.drafts=0;me.pencil??={by:1}});
+function reset(n=1,sc=0,up={},pr=0){$('undoAsk').hidden=true;each(()=>{clearTricks();me.drafts=me.down=0;me.pencil??={by:1}});
   prestige=pr;E=[];B=[];shots=[];pals=[];setMap(n>=20);
   each(()=>{const x=680+me.no*90;P=me.P=fighter('hero',x,FLOOR);P.pl=me;me.UP={...up};fitUps();P.hp=P.mh;P.f=1;P.scarf=Array.from({length:7},()=>({x,y:FLOOR-68,ox:x,oy:FLOOR-68}));me.pencil={by:P,x:0,y:0,vx:0,vy:0,a:0,w:0,cd:0,draw:3};
     clearGuard();me.combo=0;me.ink=me.INKMAX;me.stam=me.STMAX;me.sketch=null;me.trail=[]});camSnap=true;E=[];B=[];R=[];FX=[];
@@ -2370,6 +2443,8 @@ function setFree(v){S.free=v;$('tfree').setAttribute('aria-pressed',v);if(P&&!P.
 function refill(){P.hp=P.mh;me.stam=me.STMAX;me.ink=me.INKMAX}
 function toMenu(){setTest(false);demo();wave=0;S.mode='menu';goHome(true);$('over').hidden=true;$('start').hidden=false;$('play').focus()}
 function playTest(){play(9);setTest(true);each(()=>{fitUps();refill()});setTwist([]);wave=0;queue=[];spill=null;banner=null;E=[];usedFocus=true}
+/* give each player their own cards back */
+const ownCards=u=>each(()=>{if(u?.[me.no]){me.UP={...u[me.no]};fitUps();P.hp=P.mh;me.ink=me.INKMAX;me.stam=me.STMAX;me.samples=lv('free')}});
 function play(n=1,sc=0,up=n===1?firstCards():{},pr=n===1?startPrestige():0,rn){audio();setTest(false);run=rn?.id?{id:rn.id,gain:+rn.gain||0,fresh:(rn.fresh||[]).filter(k=>GOALS[k]),undone:!!rn.undone}:newRun();reset(n,sc,up,pr);S.mode='play';goHome(false);$('start').hidden=$('over').hidden=$('pick').hidden=true;allUp();if(me.SV.due&&n===1)offerPower();else{startWave(n);cv.focus?.()}}
 const showGain=()=>{$('gain').innerHTML=S.mode==='over'?`<b>${run.gain?`+${run.gain} points`:'No points this time'}</b> You have ${me.SV.pts.toLocaleString()} to spend on upgrades.`:'';$('fresh').innerHTML=S.mode==='over'?run.fresh.map(k=>`<div>${cardPic(k)}<span><b>${CARDS[k].n}</b> unlocked</span></div>`).join(''):'';$('over').classList.toggle('end',S.mode==='over');$('shopB').hidden=S.mode!=='over';$('setB').hidden=$('guidePause').hidden=S.mode==='over'};
 function gameOver(){
@@ -2389,14 +2464,14 @@ function demo(){
 
 /* ---------- main step ---------- */
 function update(dt){
-  now+=dt;each(()=>{if(me.foc){stepHero(dt*1.15);if(!P.dead)stepHero(dt*1.15)}else stepHero(dt)});
+  now+=dt;each(()=>{const d=dt*pace();if(me.foc){stepHero(d*1.15);if(!P.dead)stepHero(d*1.15)}else stepHero(d);if(duo())stepDown(dt)});
   /* an enemy's turn runs in the name of the player it is after, so P in its code is its target */
-  for(const e of [...E])if(!e.dead)as(targetOf(e),()=>{stepFoe(e,dt);if(!e.dead)stepInked(e,dt);if(e.wham&&!e.dead){const d=e.wham;e.wham=0;shake=max(shake,8);say(e.x,e.y-100*e.s,'Slam!',COL.hero);as(e.own||me,()=>hurt(e,d,-e.wall*240,-240,true))}});
+  for(const e of [...E])if(!e.dead)as(targetOf(e),()=>{const d=dt*slowAt(e.x,e.y-40);stepFoe(e,d);if(!e.dead)stepInked(e,d);if(e.wham&&!e.dead){const d=e.wham;e.wham=0;shake=max(shake,8);say(e.x,e.y-100*e.s,'Slam!',COL.hero);as(e.own||me,()=>hurt(e,d,-e.wall*240,-240,true))}});
   for(const e of [...pals])as(e.own,()=>{tick(e,dt);if(e.rig)stepRig(e,dt);else stepPal(e,dt)});
-  for(const b of [...B])if(B.includes(b))as(b.own||you,()=>{stepBody(b,dt);if(b.gone&&!b.held)kill(b)});
-  each(()=>stepTricks(dt));stepPowder(dt);stepShots(dt);
+  for(const b of [...B])if(B.includes(b))as(b.own||you,()=>{stepBody(b,b.team==='foe'&&!b.held?dt*slowAt(b.x,b.y):dt);if(b.gone&&!b.held)kill(b)});
+  each(()=>stepTricks(dt*pace()));stepPowder(dt);stepShots(dt);
   each(()=>stepPencil(dt));stepPlats(dt);stepWindow(dt);
-  each(()=>{
+  const full=dt;each(()=>{const dt=full*pace();
   if(me.comboT>0){me.comboT-=dt;if(me.comboT<=0)me.combo=0}
   if(canDraw()&&!P.form)me.ink=min(me.INKMAX,me.ink+dt*REFILL*(owned('spare')?2:1)*me.INKMAX/1400);
   if(me.swapBy&&!P.atk){if(me.swapBy>now)swapHands();me.swapBy=0}
@@ -2414,13 +2489,15 @@ function effects(dt){
 }
 
 /* ---------- drawing the scene ---------- */
-let W=0,H=0,D=1,Z=1,OX=0,OY=0,camx=0,camy=0;
+let W=0,H=0,D=1,Z=1,OX=0,OY=0,camx=0,camy=0,camZ=0;
 function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;D=min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;camSnap=true;fitBar()}
 function camera(){
   const T0=TOP-64,fit=min(W/WW,H/(WH-T0));Z=max(fit,touch&&min(W,H)<560?min(H/560,W/560,.68):min(H/760,max(W/1250,W<560?.6:.78)));
+  /* two players at one screen: look at the middle, and far enough out to see both */
+  let ex=P.x+clamp(P.vx*.2,-110,110),ey=P.y;if(shared()){const u=standing();if(u.length){const x=u.map(p=>p.P.x),y=u.map(p=>p.P.y),zs=max(fit,min(Z,W/(max(...x)-min(...x)+520),H/(max(...y)-min(...y)+430)));ex=(max(...x)+min(...x))/2;ey=(max(...y)+min(...y))/2;if(!me.sketch||!camZ)camZ=camSnap||!camZ?zs:lerp(camZ,zs,.06);Z=max(fit,camZ)}}
   const vw=W/Z,vh=H/Z,k=camSnap?1:me.sketch?0:.1;camSnap=false; /* hold still while you draw */
-  camx=lerp(camx,clamp(P.x+clamp(P.vx*.2,-110,110)-vw/2,0,max(0,WW-vw)),k);
-  camy=lerp(camy,clamp(P.y-40-vh*.56,T0,max(T0,WH-vh)),k);
+  camx=lerp(camx,clamp(ex-vw/2,0,max(0,WW-vw)),k);
+  camy=lerp(camy,clamp(ey-40-vh*.56,T0,max(T0,WH-vh)),k);
   OX=vw>=WW?(W-WW*Z)/2:-clamp(camx,0,WW-vw)*Z;
   OY=vh>=WH-T0?(touch&&W<700?6:(H-(WH-T0)*Z)/2)-T0*Z:-clamp(camy,T0,WH-vh)*Z;
   me.mouse.wx=(me.mouse.x-OX)/Z;me.mouse.wy=(me.mouse.y-OY)/Z;
@@ -2450,7 +2527,7 @@ function drawWindow(){
   TOOLS.forEach((f,i)=>{const y=100+T0+i*50;rr(53,y-20,40,40,7,i===0?COL.desk:'#fff',COL.ink,2);f(73,y)});
   rr(XR+5,TOP+30+(P.y-TOP)*.7,12,150,6,'#a9a5cc');
   cx.fillStyle=COL.ink;cx.fillRect(XL,FLOOR,XR-XL,3);cx.fillRect(XL-3,TOP,3,FLOOR-TOP+3);cx.fillRect(XR,TOP,3,FLOOR-TOP+3);
-  txt(S.test?'Test mode':`${E.filter(e=>!e.rig).length+queue.length} left on the canvas${twist.size?'. '+[...twist].map(k=>TWIST[k][0]).join(', '):''}${!touch&&owned('eraser')&&!me.rubbed?'. Eraser ready':''}`,120,FLOOR+25,16,COL.ink);txt(me.combo>1?`${me.combo} hit combo`:`${XR-XL} x ${FLOOR-TOP}`,XR-16,FLOOR+25,16,COL.ink,'right');
+  txt(S.test?'Test mode':`${E.filter(e=>!e.rig).length+queue.length} left on the canvas${twist.size?'. '+[...twist].map(k=>TWIST[k][0]).join(', '):''}${!touch&&owned('eraser')&&!me.rubbed?'. Eraser ready':''}`,shared()?max(120,(min(330,W*.5)+34-OX)/Z):120,FLOOR+25,16,COL.ink);txt(me.combo>1?`${me.combo} hit combo`:`${XR-XL} x ${FLOOR-TOP}`,XR-16,FLOOR+25,16,COL.ink,'right');
 }
 function drawPlats(){
   /* the track a moving panel follows */
@@ -2527,21 +2604,35 @@ function drawFighter(e){
   if(hero&&e.pl!==you&&!e.dead){rr(e.x-22,e.y-112*s,44,7,3,'#cfcde4');rr(e.x-22,e.y-112*s,max(3,44*e.hp/e.mh),7,3,e.pl.col)}
   if(!hero&&!e.boss&&e.hp<e.mh&&prog===1){const w=38*s,y=e.y-(e.kind==='eraser'?104:100)*s;rr(e.x-w/2,y,w,6,3,'#cfcde4');rr(e.x-w/2,y,max(3,w*e.hp/e.mh),6,3,COL.boom)}
 }
+const dark=document.createElement('canvas');
+function drawDark(){
+  const k=.25,g=dark.getContext('2d');dark.width=(XR-XL)*k;dark.height=(FLOOR-TOP+3)*k;g.fillStyle='#1a1830f0';g.fillRect(0,0,dark.width,dark.height);g.globalCompositeOperation='destination-out';const up=standing();
+  for(const p of up){const x=(p.P.x-XL)*k,y=(p.P.y-46-TOP)*k,q=g.createRadialGradient(x,y,150*k,x,y,400*k);q.addColorStop(0,'#000f');q.addColorStop(.6,'#0005');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,dark.width,dark.height)}
+  cx.drawImage(dark,XL,TOP,XR-XL,FLOOR-TOP+3);const lit=(x,y)=>up.some(p=>hypot(p.P.x-x,p.P.y-46-y)<=210);
+  for(const e of E)if(e.spawn<=0&&!e.rig&&!lit(e.x,e.y-46))for(const d of [0,7]){cx.beginPath();cx.arc(e.x+e.f*d*e.s,e.y-(isEr(e)?72:86)*e.s,3,0,TAU);cx.fillStyle=e.wind>0||e.aim>0||e.jt>0||e.tell>0?'#ff6a52':'#fff';cx.fill()}
+  for(const q of shots)if(q.team==='foe'){cx.beginPath();cx.arc(q.x,q.y,5,0,TAU);cx.fillStyle='#ffc917';cx.fill()}
+  each(()=>{if(me.pencil.by!==P){const p=me.pencil.by?{x:me.pencil.by.x,y:me.pencil.by.y-50}:me.pencil;drawPencil(p.x,p.y,-.6,1,1,me.col)}if(P.dead)drawDown()})}
+/* the second player's bars, when both sit at one screen */
+function drawSecond(){
+  const p=players[1],w=min(330,W*.5),x=14,y=H-46,bw=(w-16)/3;rr(x-6,y-4,w+12,44,9,'#1a1830e8');txt('Player 2',x+3,y+13,15,'#d9b3ff');rr(x+w-19,y+1,16,12,4,COL[p.sel]||COL.ink,'#fff',2);txt(actName('ink-'+p.sel),x+w-25,y+13,14,'#fff','right');
+  [[p.P.dead?0:p.P.hp/p.P.mh,'#ff5d7a'],[p.ink/p.INKMAX,p.pencil.by===p.P?COL.desk:'#77718f'],[p.stam/p.STMAX,'#7ea2ff']].forEach(([v,c],i)=>{const u=x+i*(bw+8);rr(u,y+22,bw,11,5,'#46436a');if(v>0)rr(u,y+22,max(8,bw*min(1,v)),11,5,c)})}
 function draw(){
   cx.setTransform(D,0,0,D,0,0);cx.lineCap=cx.lineJoin='round';drawDesk();
   const q=calm||!opts.shake?0:shake;cx.setTransform(D*Z,0,0,D*Z,D*(OX+rnd(-q,q)*Z),D*(OY+rnd(-q,q)*Z));
   drawWindow();cx.save();cx.beginPath();cx.rect(XL,TOP,XR-XL,FLOOR-TOP+3);cx.clip();
-  if(players.some(p=>p.sketch)){cx.fillStyle='#1f4fff24';cx.fillRect(XL,TOP,XR-XL,FLOOR-TOP);cx.fillStyle='#1f4fff30';for(let x=XL;x<XR;x+=32)cx.fillRect(x,TOP,1.5,FLOOR-TOP);for(let y=TOP;y<FLOOR;y+=32)cx.fillRect(XL,y,XR-XL,1.5)}
-  if(players.some(p=>p.foc)||cine>0){cx.fillStyle='#1f4fff12';cx.fillRect(XL,TOP,XR-XL,FLOOR-TOP)}
+  if(duo())each(drawSlow);
+  if(!duo()&&me.sketch){cx.fillStyle='#1f4fff24';cx.fillRect(XL,TOP,XR-XL,FLOOR-TOP);cx.fillStyle='#1f4fff30';for(let x=XL;x<XR;x+=32)cx.fillRect(x,TOP,1.5,FLOOR-TOP);for(let y=TOP;y<FLOOR;y+=32)cx.fillRect(XL,y,XR-XL,1.5)}
+  if(!duo()&&me.foc||cine>0){cx.fillStyle='#1f4fff12';cx.fillRect(XL,TOP,XR-XL,FLOOR-TOP)}
   drawPlats();drawPowder();
   for(const b of B)if(!b.held)drawBody(b);
   for(const r of R){cx.globalAlpha=min(1,r.t);limbs(r.pts,r.col,6.5*r.s);cx.beginPath();cx.arc(r.pts.head.x,r.pts.head.y,12*r.s,0,TAU);cx.fillStyle=r.col;cx.fill();cx.globalAlpha=1}
   for(const p of FX)if(p.ghost){cx.globalAlpha=p.t/p.T*.4;limbs(p.ghost,p.own.col,6);cx.globalAlpha=1}
-  for(const e of pals)drawFighter(e);for(const e of E)drawFighter(e);for(const h of heroes().reverse())if(!h.dead)drawFighter(h);drawTricks();drawShots();if(S.mode!=='menu')each(drawDefence);
+  for(const e of pals)drawFighter(e);for(const e of E)drawFighter(e);for(const h of heroes().reverse())if(!h.dead)drawFighter(h);drawTricks();drawShots();if(S.mode!=='menu')each(drawDefence);if(duo())each(drawDown);
   each(()=>{if(!me.pencil.by)drawPencil(me.pencil.x,me.pencil.y,me.pencil.a,1.15,1,players.length>1?me.col:undefined)});
   for(const p of FX){if(p.r){cx.beginPath();cx.arc(p.x,p.y,p.r*min(1,p.t*3),0,TAU);cx.fillStyle=p.c;cx.fill()}
     else if(p.ring){const t=1-p.t/p.T;cx.beginPath();cx.arc(p.x,p.y,p.ring*(.3+.7*t),0,TAU);cx.globalAlpha=1-t;if(!p.rc){cx.fillStyle='#ffd23f';cx.fill()}cx.lineWidth=14*(1-t)+1;cx.strokeStyle=p.rc||COL.boom;cx.stroke();cx.globalAlpha=1}}
-  if(twist.has('dark')&&!P.dead){const x=P.x,y=P.y-46,g=cx.createRadialGradient(x,y,150,x,y,400);g.addColorStop(0,'#1a183000');g.addColorStop(.6,'#1a1830b0');g.addColorStop(1,'#1a1830f0');cx.fillStyle=g;cx.fillRect(XL,TOP,XR-XL,FLOOR-TOP+3);
+  if(twist.has('dark')&&duo())drawDark();
+  else if(twist.has('dark')&&!P.dead){const x=P.x,y=P.y-46,g=cx.createRadialGradient(x,y,150,x,y,400);g.addColorStop(0,'#1a183000');g.addColorStop(.6,'#1a1830b0');g.addColorStop(1,'#1a1830f0');cx.fillStyle=g;cx.fillRect(XL,TOP,XR-XL,FLOOR-TOP+3);
     /* eyes and bullets still show, so nothing hits you unseen */
     for(const e of E)if(e.spawn<=0&&!e.rig&&hypot(e.x-x,e.y-46-y)>210)for(const d of [0,7]){cx.beginPath();cx.arc(e.x+e.f*d*e.s,e.y-(isEr(e)?72:86)*e.s,3,0,TAU);cx.fillStyle=e.wind>0||e.aim>0||e.jt>0||e.tell>0?'#ff6a52':'#fff';cx.fill()}
     for(const q of shots)if(q.team==='foe'){cx.beginPath();cx.arc(q.x,q.y,5,0,TAU);cx.fillStyle='#ffc917';cx.fill()}
@@ -2556,6 +2647,7 @@ function draw(){
     each(()=>{if(me.pencil.by!==P)edge(me.pencil,(x,y,a)=>drawPencil(x,y,a,1.2,1,players.length>1?me.col:undefined))});
   }
   const bs=S.mode==='play'?E.filter(e=>e.boss):[];if(bs.length){const w=min(440,W-(!touch?184:W>H*1.4&&W>600?380:50)),x=(W-w)/2,y=16+tb,n=bs.length,bw=(w-(n-1)*14)/n;rr(x-10,y-8,w+20,50,8,COL.ink);const more=n+queue.filter(k=>KIND[k].boss).length;if(more>2)txt(more+' bosses left',W/2,y+11,16,'#fff','center');bs.forEach((b,i)=>{const u=x+i*(bw+14);if(more<3)txt(b.boss,u+bw/2,y+11,bw<170?13:16,'#fff','center');rr(u,y+20,bw,12,6,'#46436a');rr(u,y+20,max(10,bw*b.hp/b.mh),12,6,COL.boom)})}
+  if(shared()&&S.mode!=='menu')drawSecond();
   if(banner&&S.mode==='play'){const a=min(1,banner.t*2.5),y=max(110,H*.27),z=clamp(W*.09,44,84);cx.globalAlpha=a;cx.textAlign='center';cx.font=`900 ${z}px "Londrina Solid",Impact,sans-serif`;cx.lineWidth=12;cx.strokeStyle='#fff';cx.strokeText(banner.s,W/2,y);cx.fillStyle=COL.hero;cx.fillText(banner.s,W/2,y);if(banner.sub){cx.font='700 19px "Atkinson Hyperlegible",sans-serif';cx.lineWidth=6;const ls=[''];for(const w of banner.sub.split(' ')){const t=ls[ls.length-1],u=t?t+' '+w:w;if(t&&cx.measureText(u).width>W-36)ls.push(w);else ls[ls.length-1]=u}ls.forEach((t,i)=>cx.strokeText(t,W/2,y+30+i*24));cx.fillStyle=COL.ink;ls.forEach((t,i)=>cx.fillText(t,W/2,y+30+i*24))}cx.globalAlpha=1}
 }
 const shown={};const put=(id,v)=>{if(shown[id]!==v){shown[id]=v;$(id).textContent=v}};
@@ -2578,25 +2670,25 @@ function tooSoon(t){const T=1000/60;if(t<due-2&&due-t<T*2)return true;due=t<=due
 function countFps(t){if($('fps').hidden===opts.fps){$('fps').hidden=!opts.fps;$('fps').textContent='';fpsN=0;fpsT=t}if(!opts.fps)return;fpsN++;const d=t-fpsT;if(d<500)return;if(d<2000)$('fps').textContent=Math.round((fpsN-1)*1000/d)+' fps';fpsN=1;fpsT=t}
 function frame(t){
   requestAnimationFrame(frame);if(!opts.fast&&tooSoon(t))return;countFps(t);const dt=min(.05,(t-last)/1000||0);last=t;if(fieldBook.open)return;real+=dt;
-  camera();
+  camera();testTwo.stepPad?.(dt);
   each(()=>{if(me.holdSlot&&real-me.holdSlot.t>.45){const i=me.holdSlot.i;me.holdSlot=null;saveSlot(i)}});
   if(S.mode==='play'||S.mode==='over'){
-    /* for now slow motion slows everyone. In co-op it will be a circle around whoever started it */
-    let ts=1;each(()=>{me.foc=!!me.keys.focus&&me.stam>0&&!me.sketch&&!P.dead&&S.mode==='play';if(me.foc){me.stam=max(0,me.stam-dt*24*(1-.25*lv('frame')));ts=.3;if(me===you)usedFocus=true;P.puff=now+.5;if(me.stam<=0)me.keys.focus=false}});
+    /* alone, slow motion slows the whole game. With two it is a circle around whoever started it, see slowAt */
+    let ts=1;each(()=>{me.foc=!!me.keys.focus&&me.stam>0&&!me.sketch&&!P.dead&&S.mode==='play';if(me.foc){me.stam=max(0,me.stam-dt*24*(1-.25*lv('frame')));if(!duo())ts=.3;if(me===you)usedFocus=true;P.puff=now+.5;if(me.stam<=0)me.keys.focus=false}});
     if(cine>0){cine-=dt;ts=min(ts,.25)}
     if(stop>0){stop-=dt;ts=min(ts,.12)}
-    each(()=>{if(me.sketch){ts=min(ts,.07);me.sketch.t-=dt;if(!me.sketch.on&&me.sketch.st.length){me.sketch.idle+=dt;if(me.touch&&me.sketch.idle>.65)endSketch()}if(me.sketch&&me.sketch.t<=0)endSketch()}});
+    each(()=>{if(me.sketch){if(!duo())ts=min(ts,.07);me.sketch.t-=dt;if(!me.sketch.on&&me.sketch.st.length){me.sketch.idle+=dt;if(me.touch&&!me.pen&&me.sketch.idle>.65)endSketch()}if(me.sketch&&me.sketch.t<=0)endSketch()}});
     if(S.mode==='over'&&!stop)ts=.4;
-    let left=dt*ts;while(left>0){const d=min(left,1/120);if(S.mode==='play'||P.dead)update(d);left-=d}
-    effects(dt*(players.some(p=>p.sketch)?.12:ts<.1?.15:1));shake*=.002**dt;
+    beat=ts;let left=dt*ts;while(left>0){const d=min(left,1/120);if(S.mode==='play'||P.dead)update(d);left-=d}
+    effects(dt*(!duo()&&me.sketch?.12:ts<.1?.15:1));shake*=.002**dt;
   }else if(S.mode==='menu'){now+=dt;effects(dt)}
-  else if(S.mode==='pick'){effects(dt);if(real>=pickAt)$('cards').classList.remove('wait')}
+  else if(S.mode==='pick'){effects(dt);stepPick()}
   meet();stepNews(dt);draw();drawNews();hud();
 }
 
 /* ---------- input ---------- */
 const HELD=new Set(['left','right','jump','down','dash','focus','guard','alt']);
-function press(k){if(k==='guard')raiseGuard();if(k==='jump')P.buf=.12;if(k==='dash')P.db=.3;if(k==='alt'&&!second(P.form))say(P.x,P.y-104,P.form?'No second attack in this form':touch?'Only in a form':'Hold '+keyName('draw')+' to draw',COL.ink);me.keys[k]=true}
+function press(k){if(k==='guard')raiseGuard();if(k==='jump')P.buf=.12;if(k==='dash')P.db=.3;if(k==='alt'&&!second(P.form))say(P.x,P.y-104,P.form?'No second attack in this form':me.touch?'Only in a form':'Hold '+keyName('draw')+' to draw',COL.ink);me.keys[k]=true}
 function setInk(k){me.sel=k;if(me.sketch&&!me.sketch.st.length)me.sketch.mat=k;if(me===you)document.querySelectorAll('[data-ink]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ink===k))}
 let gulp=false;
 /* ---------- encyclopedia ---------- */
@@ -2865,7 +2957,7 @@ function findEntries(){
   return guideEntries.filter(e=>!unk(e)&&tokens.every(t=>e.search.includes(t))).sort((a,b)=>rank(b)-rank(a));
 }
 function offerIndex(e){
-  return e.cat===0&&(S.mode==='pick'&&!S.test)?1+offered.indexOf(e.key):0;
+  return e.cat===0&&(S.mode==='pick'&&!S.test)?1+me.offered.indexOf(e.key):0;
 }
 function level(e){return e.cat===0&&S.mode!=='menu'?me.UP[e.key]||0:0}
 function badge(e){
@@ -3053,7 +3145,7 @@ function openBook(){
 /* options, parry window, cooldowns and simulation clocks exactly in place. */
   if(me.sketch)endSketch();
   me.keys.hold=me.keys.auto=false;me.mouse.pid=null;me.holdSlot=null;
-  if(S.mode==='pick'&&offered[0]in POWERS){category=5;query.value='';current='f-'+offered[0];trail=[]}
+  if(S.mode==='pick'&&me.offered[0]in POWERS){category=5;query.value='';current='f-'+me.offered[0];trail=[]}
   else if(S.mode==='pick'){category=0;query.value='';current='';trail=[]}
   else if(!current){query.value='';trail=[]}
   fieldBook.showModal();refresh(current);
@@ -3091,7 +3183,7 @@ addEventListener('keydown',e=>{
   if(handleGuide(e,a))return;
   if(S.mode==='pause'&&!e.repeat&&(esc||a==='pause')){e.preventDefault();pause(false);return}
   if(S.mode==='pick'&&S.test){if(!e.repeat&&(a==='ups'||esc))closeUps();return}
-  if(S.mode==='pick'&&!e.repeat&&/^(Digit|Numpad)[123]$/.test(e.code)){choose(offered[e.code.slice(-1)-1]);return}
+  if(S.mode==='pick'&&!e.repeat&&(shared()?/^Digit[123]$/:/^(Digit|Numpad)[123]$/).test(e.code)){choose(me.offered[e.code.slice(-1)-1]);return}
   if(S.mode!=='play'||e.ctrlKey||e.metaKey)return;
   if(a||esc)e.preventDefault();if(e.repeat)return;
   if(esc||a==='pause'){pause(true);return}
@@ -3186,36 +3278,61 @@ $('menu').addEventListener('click',toMenu);
 for(const [id,fn] of [['tdummy',addDummy],['tclear',clearAll],['texit',toMenu],['tfight',()=>setFight(!S.fight)],['tfree',()=>setFree(!S.free)],['tups',()=>offer(true)]])$(id).addEventListener('click',()=>{$(id).blur();fn()});
 $('pdone').addEventListener('click',closeUps);$('uyes').addEventListener('click',()=>answerUndo(true));$('uno').addEventListener('click',()=>answerUndo(false));$('tkind').addEventListener('change',()=>$('tkind').blur());
 $('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(b.dataset.card)});
+$('cards2').addEventListener('click',e=>{const b=e.target.closest('button'),p=players[1];if(b&&p)as(p,()=>choose(b.dataset.card))});
 $('again').addEventListener('click',()=>{if(S.mode==='pause')pause(false);else play()});
 addEventListener('blur',()=>{if(fieldBook.open){allUp()}else pause(true)});
 const ro=new ResizeObserver(size);ro.observe(cv);
 
-/* ---------- a second player, for tests only ---------- */
-/* Open the game with ?two at the end of its address. The number pad plays the second fighter: 4 and 6 run, 8 jumps, 5 goes down, 0 dashes,
-   1 hits, 2 grabs, throws and does special moves, 3 draws, 7 blocks, 9 becomes ink, + is the second attack, - bullet time, * the next ink, . drops.
+/* ---------- a second player at this screen, behind a hidden switch ---------- */
+/* Open the game with ?two at the end of its address. The first controller plays the second fighter, see PADS. Hold the left trigger to draw: the left
+   stick moves the pencil and A puts ink down. The number pad works too: 4 and 6 run, 8 jumps, 5 goes down, 0 dashes,
+   1 hits, 2 grabs, throws and does special moves, 3 draws the next ready-made drawing, or a heart when you are down, 7 blocks, 9 becomes ink, + is the second attack, - bullet time, * the next ink, . drops.
    It aims at the nearest enemy by itself, the way a phone does */
 let testTwo={};
 if(/[?&]two\b/.test(location.search)){
-  const two=bundle(1);two.touch=true;two.SV=readSave(you.SV);players.push(two);
+  const two=bundle(1);two.touch=two.here=true;two.SV=readSave(you.SV);players.push(two);
   const PAD2={Numpad4:'left',Numpad6:'right',Numpad8:'jump',Numpad5:'down',Numpad0:'dash',Numpad1:'hit',Numpad2:'grab',Numpad3:'draw',Numpad7:'guard',Numpad9:'morph',NumpadAdd:'alt',NumpadSubtract:'focus',NumpadMultiply:'ink',NumpadDecimal:'drop'};
   const arcs=(x,y,r,q,a,b)=>Array.from({length:25},(_,i)=>({x:x+cos(a+(b-a)*i/24)*r,y:y+sin(a+(b-a)*i/24)*q}));
   const DOODLES=[[[{x:0,y:0},{x:150,y:-10}]],[arcs(0,0,38,38,0,TAU)],[[{x:-60,y:0},{x:0,y:-52},{x:60,y:0}]],[[{x:0,y:0},{x:0,y:-104}],[{x:-46,y:-104},{x:46,y:-104}]],[[{x:0,y:-60},...arcs(0,0,48,60,Math.PI/2,-Math.PI/2)]]];let next=0;
   /* draws the lines through the real pen, so it costs ink and follows every rule */
   const scrawl=(st,x=P.x,y=P.y-40)=>{if(!beginSketch())return false;const go=(p,q=p,t=1)=>{me.mouse.wx=x+lerp(p.x,q.x,t)*P.f;me.mouse.wy=y+lerp(p.y,q.y,t)};
     for(const s of st){go(s[0]);penDown();for(let i=1;i<s.length;i++)for(let t=1;t<=8;t++){go(s[i-1],s[i],t/8);penMove()}penUp()}endSketch();return true};
+  const HEART=[[[0,0],[-9,-16],[-24,-22],[-38,-14],[-40,2],[-32,18],[-16,32],[0,48],[16,32],[32,18],[40,2],[38,-14],[24,-22],[9,-16],[0,0]].map(([x,y])=>({x,y}))];
+  const ink=d=>setInk(INKS[(INKS.indexOf(me.sel)+d+INKS.length)%INKS.length]);
+  /* on the card screen: left and right point, hit, jump or grab picks */
+  const point=a=>{if(me.picked||S.test)return;const n=me.offered.length;if(a==='left'||a==='right'){me.at=(me.at+(a==='left'?n-1:1))%n;showRows();snd('pop')}else if(a==='hit'||a==='jump'||a==='grab')choose(me.offered[me.at])};
   const act=(a,on=true)=>as(two,()=>{const k=me.keys;
+    if(on&&S.mode==='pick'){point(a);return}
     if(!on){if(HELD.has(a))k[a]=false;else if(a==='hit')k.hold=k.auto=false;else if(a==='grab')letGo()}
     else if(S.mode!=='play')return;
     else if(HELD.has(a))press(a);else if(a==='hit'){k.hitq=.2;k.hold=k.auto=true}else if(a==='grab')grab();else if(a==='drop')drop();else if(a==='morph')become(me.sel);
-    else if(a==='ink')setInk(INKS[(INKS.indexOf(me.sel)+1)%INKS.length]);else if(a==='draw')scrawl(DOODLES[next++%DOODLES.length]);
+    else if(a==='ink')ink(1);else if(a==='inkback')ink(-1);else if(a==='draw'){const f=fallen();if(f)scrawl(HEART,f.P.x,f.P.y-70);else scrawl(DOODLES[next++%DOODLES.length])}
     me.stick.x=(k.right?1:0)-(k.left?1:0);me.stick.y=k.down?1:0});
-  for(const type of ['keydown','keyup'])addEventListener(type,e=>{const a=PAD2[e.code];if(!a||type==='keydown'&&(S.mode!=='play'||fieldBook.open))return;e.preventDefault();if(type==='keydown')e.stopImmediatePropagation();if(!e.repeat)act(a,type==='keydown')},true);
-  testTwo={second:act,scrawl:(...a)=>as(two,()=>scrawl(...a))}}
+  for(const type of ['keydown','keyup'])addEventListener(type,e=>{const a=PAD2[e.code];if(!a||type==='keydown'&&(S.mode!=='play'&&S.mode!=='pick'||fieldBook.open))return;e.preventDefault();if(type==='keydown')e.stopImmediatePropagation();if(!e.repeat)act(a,type==='keydown')},true);
+  /* a controller. The names are the usual ones: 0 A, 1 B, 2 X, 3 Y, 4 and 5 the bumpers, 6 and 7 the triggers, 8 and 9 back and start, 12 to 15 the arrows */
+  const PADS={0:'jump',1:'dash',2:'hit',3:'grab',4:'guard',5:'focus',7:'alt',12:'morph',13:'drop',14:'inkback',15:'ink'},was={};let ax=0;
+  /* the controller went away: let go of everything it held and finish its drawing */
+  const padGone=()=>{if(!was.here)return;as(two,()=>{const k=me.keys;for(const i in PADS)if(was[i])act(PADS[i],false);for(const i in was)was[i]=false;if(me.pen&&me.sketch){penUp();endSketch()}me.pen=false;if(me.padOn){k.left=k.right=k.down=me.padOn=false;me.stick.x=me.stick.y=0}})};
+  const stepPad=dt=>{
+    const g=[...navigator.getGamepads?.()||[]].find(q=>q?.connected&&q.buttons.length>9);if(!g){padGone();return}was.here=true;const on=i=>!!g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.4),edge=(i,v=on(i))=>{const w=was[i];was[i]=v;return v===!!w?0:v?1:-1},dz=v=>abs(v)<.24?0:v,x=dz(g.axes[0]||0),y=dz(g.axes[1]||0);
+    if(edge(9)>0&&!setFrom&&(S.mode==='play'||S.mode==='pause'))pause(S.mode==='play');
+    const go=x>.5||on(15)?1:x<-.5||on(14)?-1:0,turned=go&&!ax;ax=go;
+    if(S.mode==='pick'){if(turned)act(go>0?'right':'left');for(const i in PADS)if(edge(i)>0&&(i==0||i==2||i==3))act('hit');return}
+    if(S.mode!=='play'){for(const i in PADS)edge(i);return}
+    as(two,()=>{const k=me.keys,d=edge(6);
+      /* drawing: the stick moves the pencil */
+      if(d>0&&beginSketch()){for(const i in PADS)if(was[i])act(PADS[i],false);me.pen=true;const f=fallen();me.mouse.wx=f?f.P.x:P.x+P.f*18;me.mouse.wy=f?f.P.y-80:P.y-60}
+      if(d<0){me.pen=false;if(me.sketch){penUp();endSketch()}}
+      if(me.sketch&&me.pen){const a=edge(0);me.mouse.wx=clamp(me.mouse.wx+x*560*dt,max(XL+5,(12-OX)/Z),min(XR-5,(W-12-OX)/Z));me.mouse.wy=clamp(me.mouse.wy+y*560*dt,max(TOP+5,(12-OY)/Z),min(FLOOR-5,(H-12-OY)/Z));if(a>0)penDown();else if(a<0)penUp();else penMove();k.left=k.right=k.down=false;return}
+      me.pen=false;for(const i in PADS){const e=edge(i);if(e)act(PADS[i],e>0)}
+      const l=x<-.3,r=x>.3,dn=y>.6;if(l||r||dn||me.padOn){k.left=l;k.right=r;k.down=dn;k.ax=l||r?min(1,abs(x)*1.15):1;me.stick.x=x;me.stick.y=y;me.padOn=l||r||dn}
+    })};
+  testTwo={second:act,stepPad,scrawl:(...a)=>as(two,()=>scrawl(...a))}}
 
 /* ---------- boot, keeping a run across page updates ---------- */
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>S.test?{test:1,free:S.free}:S.mode==='play'||S.mode==='pause'?{wave,score,up:me.UP,pr:prestige,run}:S.mode==='pick'?{wave,score,up:me.UP,pr:prestige,run,pick:offered[0]in POWERS?0:1}:S.mode==='over'&&canUndo()?{wave,score:back.score,up:me.UP,pr:prestige,run,ask:1}:{});
-const boot=d=>{size();demo();drawHome();if(d?.test){playTest();if(d.free===false)setFree(false);pause(true)}else if(d?.wave>=1){play(d.wave,d.score||0,d.up,d.pr||0,d.run);if(d.pick&&S.mode==='play')offer();else if(d.ask){S.mode='over';askUndo()}else pause(true)}requestAnimationFrame(frame)};
+hot?.snapshot?.(()=>S.test?{test:1,free:S.free}:S.mode==='play'||S.mode==='pause'?{wave,score,up:me.UP,ups:players.map(p=>p.UP),pr:prestige,run}:S.mode==='pick'?(w=>({wave,score,up:w?me.UP:me.had,ups:players.map(p=>w?p.UP:p.had),pr:prestige,run,pick:w?0:1}))(players.some(p=>p.offered[0]in POWERS)):S.mode==='over'&&canUndo()?{wave,score:back.score,up:me.UP,ups:players.map(p=>p.UP),pr:prestige,run,ask:1}:{});
+const boot=d=>{size();demo();drawHome();if(d?.test){playTest();if(d.free===false)setFree(false);pause(true)}else if(d?.wave>=1){play(d.wave,d.score||0,d.up,d.pr||0,d.run);if(duo())ownCards(d.ups);if(d.pick&&S.mode==='play')offer();else if(d.ask){S.mode='over';askUndo()}else pause(true)}requestAnimationFrame(frame)};
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 window.stolenPencil={get P(){return P},get E(){return E},get B(){return B},get pencil(){return me.pencil},get wave(){return wave},get score(){return score},get shots(){return shots},get stam(){return me.stam},get foc(){return me.foc},shoot,get ink(){return me.ink},set ink(v){me.ink=v},S,M,pour,become,dot,setInk,FLOOR,GW,matAt,count:()=>{const c={};for(const m of M)if(m)c[m]=(c[m]||0)+1;return c},get view(){return{Z,OX,OY}},fighter,startWave,classify,dropPencil,get players(){return players},...testTwo};
 }
