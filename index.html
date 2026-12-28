@@ -347,6 +347,8 @@ body.rxLearn .veil{z-index:6}
 @media(max-width:500px){#rxContent .rxGrid{grid-template-columns:1fr}.rxLesson svg{height:62px}.rxLesson small{min-height:0}}
 @media(max-height:540px) and (min-width:761px){.hl,.hr{padding:10px 15px;gap:7px}.links button{min-height:44px;font-size:20px;padding:3px 12px}.sheet h1{font-size:7vw}.hl>p{display:none}#rxContent .rxGrid{gap:8px}.rxLesson svg{height:60px}}
 @media(max-width:920px) or (max-height:560px){#rxDrill{width:calc(100% - 12px);max-width:none;gap:5px;top:4px;padding:4px 6px;box-shadow:1px 2px var(--ink);border-width:2px}#rxDrill button{padding:5px 8px;font-size:14px;min-height:33px}#rxDrillStep{font-size:14px}#rxDrill b{font-size:20px}#rxDrill>div{padding:2px;flex:1 1 180px}}
+body.rxPadOn :is(.veil,dialog) :is(button,input,select):focus{outline:4px solid #f89b17;outline-offset:2px}
+body.rxPadOn #guide :is(button,select):focus{outline:4px solid #f89b17;outline-offset:-4px}
 #rxTabs button[aria-pressed=true]{background:var(--hero);color:#fff}
 #rxPadState{font-size:14px;color:#474460;margin-left:auto}
 #rxBinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -357,14 +359,17 @@ body.rxLearn .veil{z-index:6}
 #rxDialog #rxBindPick button{padding:4px 8px;min-height:34px}
 #rxMonitor,#rxMonitor>div{display:flex;align-items:center;justify-content:center;gap:22px}
 #rxMonitor>div{flex-direction:column;gap:3px}
-#rxMonitor canvas{width:126px;height:126px}
+#rxMonitor canvas{position:static;width:126px;height:126px}
+#rxContent label.rxRow{flex-wrap:nowrap}#rxContent label.rxRow input{flex:none}
 .rxSlider{display:grid;align-items:center;grid-template-columns:minmax(145px,1fr) 2fr 54px;gap:12px;font-size:16px;font-weight:700}
 .rxSlider output{text-align:right}
-#rxWheel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--ink);box-shadow:5px 6px var(--ink);background:#f6f7ffed;width:min(460px,80vh,84vw);aspect-ratio:1;z-index:3;pointer-events:none}
+#rxWheel{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--ink);box-shadow:5px 6px var(--ink);background:#f6f7ffc8;width:min(460px,63vh,84vw);aspect-ratio:1;z-index:3;pointer-events:none}
 #rxWheel div,#rxWheel strong{position:absolute;transform:translate(-50%,-50%);text-align:center;display:grid;justify-items:center;align-items:center;gap:2px;font:900 clamp(14px,2.5vmin,21px)/1 "Londrina Solid",Impact,sans-serif}
 #rxWheel div{border:2.5px solid var(--ink);background:#fff;box-shadow:2px 2px var(--ink);padding:6px 8px;border-radius:9px;min-width:17%;max-width:25%}
 #rxWheel div i{width:100%;height:10px;border-radius:12px;background:var(--tone)}
 #rxWheel .chosen{background:var(--desk);transform:translate(-50%,-50%) scale(1.14) rotate(-3deg);z-index:1}
+/* with two on one screen it stays on its player's half, as time does not slow down */
+#rxWheel.p0,#rxWheel.p1{left:26%;width:min(400px,56vh,46vw)}#rxWheel.p1{left:74%}
 #rxWheel strong{left:50%;top:50%;font-size:clamp(24px,5vmin,39px)}
 @media(max-width:570px){#rxBinds{grid-template-columns:1fr}#rxPadState{margin:0}.rxSlider{grid-template-columns:1fr 1fr 40px;font-size:14px;gap:5px}#rxWheel div{padding:4px}}
 </style>
@@ -2797,7 +2802,7 @@ function hud(){
   document.querySelectorAll('[data-slot]').forEach((b,i)=>{const d=!me.slots[i]||!canDraw()||!gratis(me.slots[i].mat)&&me.ink<slotCost(me.slots[i]);if(shown['s'+i]!==d){shown['s'+i]=d;b.classList.toggle('dim',d)}});
   const pen=S.mode==='play'&&canDraw()&&!P.dead;if(shown.pen!==pen){shown.pen=pen;document.body.classList.toggle('pen',pen)}
   document.body.classList.toggle('bossy',S.mode==='play'&&E.some(e=>e.boss));
-  const h=max(0,Math.ceil(P.hp)),i=floor(me.ink/me.INKMAX*100);put('hpn',h);put('inkn',floor(me.ink/14+.001));$('inkm').classList.toggle('off',!!P.form||!canDraw());put('inkl',P.form?FORM[P.form].n+(touch?'':' form'):me.pencil.by===P?'Ink':canDraw()?'Spare ink':'Pencil lost');put('morphb',P.form&&P.form===me.sel?'Undo':'Morph');put('wave',S.test?'Test mode':(prestige?`P${prestige} `:'')+'Wave '+max(1,wave));put('score',S.test?'':score.toLocaleString());put('hint',kt(hintText()));
+  const h=max(0,Math.ceil(P.hp)),i=floor(me.ink/me.INKMAX*100);put('hpn',h);put('inkn',floor(me.ink/14+.001));$('inkm').classList.toggle('off',!!P.form||!canDraw());put('inkl',P.form?FORM[P.form].n+(touch?'':' form'):me.pencil.by===P?'Ink':canDraw()?'Spare ink':'Pencil lost');put('morphb',P.form&&P.form===me.sel?'Undo':'Morph');put('wave',S.test?'Test mode':(prestige?`P${prestige} `:'')+'Wave '+max(1,wave));put('score',S.test?'':score.toLocaleString());put('hint',padManager.hint(hintText()));
   put('fon',floor(me.stam));$('fobar').style.transform=`scaleX(${me.stam/me.STMAX})`;$('fobar').classList.toggle('low',me.stam<dashCost());$('fobar').parentNode.classList.toggle('tired',me.tired>real);$('hpbar').style.transform=`scaleX(${h/P.mh})`;$('inkbar').style.transform=`scaleX(${canDraw()||P.form?i/100:0})`;
   showCombos();
 }
@@ -3732,8 +3737,8 @@ Object.defineProperty(net,'ms',{configurable:true,get:()=>link?.ms||0,set(){}});
 }
 
 /* ---------- a second player at this screen, behind a hidden switch ---------- */
-/* Open the game with ?two at the end of its address. The first controller plays the second fighter, see PADS. Hold the left trigger to draw: the left
-   stick moves the pencil and A puts ink down. The number pad works too: 4 and 6 run, 8 jumps, 5 goes down, 0 dashes,
+/* Open the game with ?two at the end of its address. A controller plays the second fighter, see padManager.
+   The number pad works too: 4 and 6 run, 8 jumps, 5 goes down, 0 dashes,
    1 hits, 2 grabs, throws and does special moves, 3 draws the next ready-made drawing, or a heart when you are down, 7 blocks, 9 becomes ink, + is the second attack, - bullet time, * the next ink, . drops.
    It aims at the nearest enemy by itself, the way a phone does */
 let testTwo={};
@@ -4235,79 +4240,98 @@ function drawPadAim(){
   }
 }
 
-/* Standard physical positions, with a right-stick drawing cursor. A solo
-   controller drives the hero, or the second fighter in keyboard + pad play. */
+/* Controllers, by where the buttons sit. The right stick aims and moves the pencil. Alone, the pad in use drives you. With two on one screen
+   a single pad is the second player, next to the keyboard. The Thor app has its own buttons, so nothing here runs there */
 const padManager=(()=>{
+  if(window.Thor)return{step(){},using:()=>false,choosing:()=>false,hint:kt};
   const storage='stolen-pencil-controller';
-  const base={jump:0,dash:1,drop:2,morph:3,focus:4,guard:5,grab:6,hit:7,down:10,draw:11,swap:12,rub:13,prev:14,next:15,alt:null,special:null};
-  const words={jump:'Jump / climb',dash:'Dash / evade',drop:'Drop item',morph:'Morph',focus:'Bullet time',guard:'Guard / parry',grab:'Grab / throw',hit:'Attack',down:'Melt / drop down',draw:'Draw',swap:'Swap drawing',rub:'Erase enemy',prev:'Previous ink',next:'Next ink',alt:'Form action',special:'Form special'};
+  const base={jump:0,dash:1,drop:2,morph:3,focus:4,guard:5,grab:6,hit:7,melt:10,draw:11,swap:12,rub:13,prev:14,next:15,down:null,alt:null,special:null};
+  const extra={prev:'Previous ink',next:'Next ink',special:'Special move only'},word=k=>extra[k]||actName(k);
   const names=['A','B','X','Y','L1','R1','L2','R2','Select','Start','L3','R3','D-pad up','D-pad down','D-pad left','D-pad right','Home','Extra'];
   const xbox=['A','B','X','Y','LB','RB','LT','RT','View','Menu','LS','RS'];
   const sony=['Cross','Circle','Square','Triangle','L1','R1','L2','R2','Create','Options','L3','R3'];
   const sharedKeys={alt:'drop',special:'grab'},valid=[0,1,2,3,4,5,6,7,10,11,12,13,14,15,17];
   const fresh=()=>({map:{...base},move:16,aim:15,turn:100,pen:100,invert:false,swap:false,repeat:true,layout:'Auto',direct:true});
-  const ranges={move:[0,40,1,'Movement dead zone'],aim:[0,40,1,'Aim dead zone'],turn:[35,220,5,'Aim sensitivity'],pen:[30,220,5,'Pencil speed']};
-  const layouts=['Auto','Thor','Xbox','PlayStation'];
-  let cfg=fresh(),active=false,system='',listening='',which=0,pageTab='Buttons',lastPad='',slotWheel=null;
-  const states=new Map();
+  const ranges={move:[0,40,1,'Move dead zone'],aim:[0,40,1,'Aim dead zone'],turn:[35,220,5,'Aim speed'],pen:[30,220,5,'Pencil speed']};
+  const layouts=['Auto','Xbox','PlayStation'];
+  let cfg=fresh(),active=false,system='',listening='',pageTab='Buttons',lastPad='',slotWheel=null,lead=null;
+  const states=new Map(),seats=new Map();
   try{
     const d=JSON.parse(localStorage.getItem(storage));
     if(d){
       for(const k in ranges)if(Number.isFinite(d[k]))cfg[k]=clamp(d[k],ranges[k][0],ranges[k][1]);
       for(const k of ['invert','swap','repeat','direct'])if(typeof d[k]==='boolean')cfg[k]=d[k];
       if(layouts.includes(d.layout))cfg.layout=d.layout;
-      const keys=Object.keys(base),map=d.map||{},values=keys.map(k=>map[k]).filter(v=>v!==null);
-      if(values.every(n=>valid.includes(n))&&new Set(values).size===values.length)for(const k of keys)cfg.map[k]=map[k];
+      if(d.map&&typeof d.map==='object'){
+        const map={...d.map},used=new Set();
+        /* settings saved before melt existed held down on that button */
+        if(!Object.hasOwn(map,'melt')&&map.down===base.melt){map.melt=map.down;map.down=null}
+        for(const k in base)if(Object.hasOwn(map,k)){cfg.map[k]=valid.includes(map[k])&&!used.has(map[k])?map[k]:null;used.add(cfg.map[k])}
+        for(const k in base)if(!Object.hasOwn(map,k)){if(used.has(base[k]))cfg.map[k]=null;used.add(cfg.map[k])}
+      }
     }
   }catch{}
   const persist=()=>{try{localStorage.setItem(storage,JSON.stringify(cfg))}catch{}};
-  const layout=()=>cfg.layout!=='Auto'?cfg.layout:/dualsense|dualshock|playstation|054c/i.test(system)?'PlayStation':/xbox|xinput/i.test(system)?'Xbox':'Thor';
-  const labelAt=i=>i==null?'Unassigned':(layout()==='Xbox'?xbox:layout()==='PlayStation'?sony:names)[i]||names[i]||'Button '+(i+1);
+  const layout=()=>cfg.layout!=='Auto'?cfg.layout:/dualsense|dualshock|playstation|054c/i.test(system)?'PlayStation':'Xbox';
+  const labelAt=i=>i==null?'Not set':i===17&&layout()==='PlayStation'?'Touchpad':(layout()==='Xbox'?xbox:sony)[i]||names[i]||'Button '+(i+1);
   const name=k=>labelAt(cfg.map[k]??cfg.map[sharedKeys[k]]);
-  const inkName=k=>INKS[(INKS.indexOf(you.sel)+1)%11]===k?name('next'):INKS[(INKS.indexOf(you.sel)+10)%11]===k?name('prev'):labelAt(8)+' + stick';
+  const aimStick=()=>(cfg.swap?'left':'right')+' stick';
+  const inkName=k=>INKS[(INKS.indexOf(you.sel)+1)%11]===k&&cfg.map.next!==null?name('next'):INKS[(INKS.indexOf(you.sel)+10)%11]===k&&cfg.map.prev!==null?name('prev'):labelAt(8)+' + stick';
+  /* the hints are written for keys and a mouse */
+  function hint(s){
+    if(!active)return kt(s);
+    const hit=name('hit');
+    return s.replace('Hold the right mouse button and drag to draw','Press '+name('draw')+', then hold '+hit+' and move the '+aimStick()+' to draw')
+      .replace('Left click','Press '+hit).replace('click below you','aim down and press '+hit)
+      .replace(/\{([\w-]+)(\*?)\}/g,(m,k)=>k==='inks'?labelAt(8)+' and the '+aimStick():k==='down'&&cfg.map.down===null?'the '+(cfg.swap?'right':'left')+' stick down':Object.hasOwn(base,k)?name(k):kt(m));
+  }
+  const said=k=>word(k)+(cfg.map[k]!==null?' is now '+name(k):sharedKeys[k]?' is now the same button as '+word(sharedKeys[k]):k==='down'?' is only on the stick now':' has no button now')+'.';
   function remap(k,n){
     if(!Object.hasOwn(base,k)||n!==null&&!valid.includes(n))return;
     const old=cfg.map[k],taken=Object.keys(base).find(q=>n!==null&&cfg.map[q]===n);
     if(taken&&taken!==k)cfg.map[taken]=old;
     cfg.map[k]=n;listening='';persist();
-    showTab(k,taken&&taken!==k?words[taken]+' now uses '+name(taken)+'.':words[k]+' now uses '+name(k)+'.');
+    showTab(k,said(k)+(taken&&taken!==k&&usable(taken)?' '+said(taken):''));
   }
   function showTab(focus='',msg=''){
     const scroll=$('rxDialog').scrollTop;
     const nav='<div id="rxTabs" class="rxRow">'+['Buttons','Sticks','Options'].map(t=>'<button data-tab="'+t+'" aria-pressed="'+(pageTab===t)+'">'+t+'</button>').join('')+'<span id="rxPadState"></span></div>';
-    let html=nav;
+    let html=nav+'<p id="rxPadMsg" role="status"></p>';
     if(pageTab==='Buttons'){
-      html+='<p id="rxPadMsg" role="status"></p><div id="rxBinds">';
-      for(const k in words){
+      html+='<div id="rxBinds">';
+      for(const k in base){
+        if(!usable(k))continue;
         const shared=cfg.map[k]===null&&sharedKeys[k];
-        html+='<button data-bind="'+k+'"><span>'+words[k]+'</span><kbd>'+(shared?'With ':'')+name(k)+'</kbd></button>';
+        html+='<button data-bind="'+k+'"><span>'+word(k)+'</span><kbd>'+(shared?'With '+name(k):k==='down'&&cfg.map.down===null?'Stick down':name(k))+'</kbd></button>';
       }
-      html+='</div><p class="rxMuted">Hold '+labelAt(8)+' and point the right stick to pick an ink. Release to switch. '+labelAt(9)+' pauses. Menu controls stay fixed.</p>';
+      html+='</div><p class="rxMuted">Hold '+labelAt(8)+' and point the '+aimStick()+' to pick an ink, then let go. '+labelAt(9)+' pauses. These two never change. '+labelAt(10)+' and '+labelAt(11)+' are the sticks, pressed in.</p>'+
+        '<p class="rxMuted">In Test mode, hold '+labelAt(8)+' and press D-pad down to add an enemy, or up to clear all.</p>';
     }else if(pageTab==='Sticks'){
       html+='<div id="rxMonitor">'+['Move','Aim'].map((t,i)=>'<div><canvas width="136" height="136" id="rxAxis'+i+'"></canvas><strong>'+t+'</strong></div>').join('')+'</div>';
       for(const [key,[lo,hi,step,title]] of Object.entries(ranges)){
-        html+='<label class="rxSlider">'+title+'<input type="range" data-range="'+key+'" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+cfg[key]+'"><output>'+cfg[key]+'%</output></label>';
+        html+='<label class="rxSlider"><span>'+title+'</span><input type="range" data-range="'+key+'" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+cfg[key]+'"><output>'+cfg[key]+'%</output></label>';
       }
+      html+='<p class="rxMuted">If you move or aim without touching a stick, make its dead zone bigger. Use the D-pad on this page.</p>';
     }else{
-      html+='<label class="rxRow">Button labels <select id="rxLayout">'+layouts.map(x=>'<option '+(cfg.layout===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
-      for(const [k,t] of Object.entries({invert:'Invert vertical aim',swap:'Swap movement and aim sticks',repeat:'Keep attacking while held',direct:'Switch forms directly from the ink wheel'})){
+      html+='<label class="rxRow">Button names <select id="rxLayout">'+layouts.map(x=>'<option '+(cfg.layout===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+      for(const [k,t] of Object.entries({invert:'Flip aiming up and down',swap:'Swap the two sticks',repeat:'Hold Hit to keep hitting',direct:'In a form, picking an ink changes you at once'})){
         html+='<label class="rxRow"><input type="checkbox" data-option="'+k+'" '+(cfg[k]?'checked':'')+'>'+t+'</label>';
       }
-      html+='<div class="rxInfo"><h3>Draw with a controller</h3><p>'+name('draw')+' starts a drawing. Move the pencil with the aim stick. Hold '+name('hit')+' for ink, release it to lift the pencil. '+name('focus')+' slows the pencil. '+name('draw')+' or '+labelAt(0)+' finishes.</p></div>';
-      if(S.mode==='menu'&&!net.role)html+='<button id="rxPlayers">'+(shared()?'Use one player':'Play with two on this screen')+'</button><p class="rxMuted">This reloads the menu. With two players, the first controller joins the keyboard player. Connect two pads to play without the keyboard.</p>';
+      html+='<div class="rxInfo"><h3>Draw with a controller</h3><p>Press '+name('draw')+' to start. Hold '+name('hit')+' and move the '+aimStick()+' to draw a line. '+(cfg.map.focus===null?'':'Hold '+name('focus')+' for a slower pencil. ')+'Press '+name('draw')+' or '+labelAt(0)+' when you are done'+(net.role==='guest'?'':', or '+labelAt(1)+' to cancel')+'.</p></div>';
+      if(S.mode==='menu'&&!net.role)html+='<button id="rxPlayers">'+(shared()?'Use one player':'Two players on this screen')+'</button><p class="rxMuted">One of you plays with the keyboard and one with a controller. With two controllers, both can use one.</p>';
     }
     html+='<div class="rxRow"><button id="rxPadReset">Reset controller</button></div>';
     showSheet('controller','Controller',html,$('rxPadOpen'));
-    if($('rxPadMsg'))$('rxPadMsg').textContent=msg||'Choose an action, then press a new button. Occupied buttons swap.';
+    $('rxPadMsg').textContent=msg||(pageTab==='Buttons'?'Pick an action, then press a button for it.':'');$('rxPadMsg').hidden=!$('rxPadMsg').textContent;
     $('rxContent').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{listening='';pageTab=b.dataset.tab;showTab();$('rxContent').querySelector('[data-tab="'+pageTab+'"]').focus()});
     for(const b of document.querySelectorAll('[data-bind]'))b.onclick=()=>listen(b.dataset.bind);
     for(const b of document.querySelectorAll('[data-range]'))b.oninput=()=>{cfg[b.dataset.range]=+b.value;b.nextElementSibling.value=b.value+'%';persist()};
-    if($('rxLayout'))$('rxLayout').onchange=e=>{cfg.layout=e.target.value;persist();showTab()};
-    for(const b of document.querySelectorAll('[data-option]'))b.onchange=()=>{cfg[b.dataset.option]=b.checked;persist()};
+    if($('rxLayout'))$('rxLayout').onchange=e=>{cfg.layout=e.target.value;persist();showTab();$('rxLayout').focus({preventScroll:true})};
+    for(const b of document.querySelectorAll('[data-option]'))b.onchange=()=>{cfg[b.dataset.option]=b.checked;persist();if(b.dataset.option==='swap'){showTab();document.querySelector('[data-option=swap]').focus({preventScroll:true})}};
     if($('rxPlayers'))$('rxPlayers').onclick=()=>{const u=new URL(location.href);if(shared())u.searchParams.delete('two');else u.searchParams.set('two','1');location.href=u.href};
     $('rxPadReset').onclick=()=>{
-      if($('rxPadReset').dataset.again){cfg=fresh();persist();showTab('','Controller settings restored.');return}
-      $('rxPadReset').dataset.again='1';$('rxPadReset').textContent='Reset this controller? Press again';
+      if($('rxPadReset').dataset.again){cfg=fresh();persist();showTab('','The controller is back to normal.');$('rxPadReset').focus({preventScroll:true});return}
+      $('rxPadReset').dataset.again='1';$('rxPadReset').textContent='Press again to reset';
     };
     if(focus){document.querySelector('[data-bind="'+focus+'"]')?.focus({preventScroll:true});$('rxDialog').scrollTop=scroll}
     lastPad='';meter(null);
@@ -4315,16 +4339,16 @@ const padManager=(()=>{
   function listen(k){
     listening=k;
     const root=$('rxBinds');root.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.bind===k));
-    $('rxPadMsg').textContent='Press a button for '+words[k]+', or choose below. '+labelAt(9)+' cancels.';
+    $('rxPadMsg').textContent='Press a button for '+word(k)+', or pick one below. '+labelAt(9)+' cancels.';
     let pick=$('rxBindPick');
     if(!pick){pick=document.createElement('div');pick.id='rxBindPick';pick.className='rxRow';root.before(pick)}
-    pick.innerHTML=valid.map(i=>'<button data-assign="'+i+'">'+labelAt(i)+'</button>').join('')+'<button id="rxUnassign">'+(sharedKeys[k]?'Share with '+words[sharedKeys[k]]:'Unassign')+'</button>';
+    pick.innerHTML=valid.map(i=>'<button data-assign="'+i+'">'+labelAt(i)+'</button>').join('')+'<button id="rxUnassign">'+(sharedKeys[k]?'Same as '+word(sharedKeys[k]):k==='down'?'Stick only':'No button')+'</button>';
     for(const b of pick.querySelectorAll('[data-assign]'))b.onclick=()=>remap(k,+b.dataset.assign);
-    $('rxUnassign').onclick=()=>remap(k,null);pick.scrollIntoView({block:'nearest'});
+    $('rxUnassign').onclick=()=>remap(k,null);$('rxPadMsg').scrollIntoView({block:'nearest'});
   }
   function meter(g){
     if(!$('rxPadState'))return;
-    const title=g?'Connected • '+layout():'Press a controller button';
+    const title=g?'Controller connected':'Press a button on your controller';
     if(title!==lastPad){lastPad=title;$('rxPadState').textContent=title}
     if(pageTab!=='Sticks')return;
     for(let i=0;i<2;i++){
@@ -4342,20 +4366,23 @@ const padManager=(()=>{
     const f=l<=dead?0:min(1,(l-dead)/(1-dead))/l;
     return [x*f,y*f];
   };
+  /* the same names as the ink buttons: in a form they are the forms */
+  const inkWord=k=>P.form?FORM[k].n:actName('ink-'+k);
   function wheel(s,on,x,y){
     const el=$('rxWheel');
     if(on){
       if(!s.wheel){
         if(slotWheel&&slotWheel!==s)return false;
+        release(s);el.style.borderColor=shared()?me.col:'';el.className=shared()?'p'+me.no:'';
         slotWheel=s;s.wheel=true;s.pick=INKS.indexOf(me.sel);s.select=false;
         el.innerHTML=INKS.map((k,i)=>{
-          const a=TAU*i/INKS.length;return '<div style="left:'+(50+40*sin(a))+'%;top:'+(50-40*cos(a))+'%;--tone:'+COL[k]+'"><i></i><b>'+FORM[k].n+'</b></div>'
+          const a=TAU*i/INKS.length;return '<div style="left:'+(50+40*sin(a))+'%;top:'+(50-40*cos(a))+'%;--tone:'+COL[k]+'"><i></i><b>'+inkWord(k)+'</b></div>'
         }).join('')+'<strong></strong>';
         el.hidden=false;
       }
       if(hypot(x,y)>.48){s.pick=(Math.round(atan2(x,-y)/TAU*INKS.length)+INKS.length)%INKS.length;s.select=true}
       const ink=INKS[s.pick];
-      el.lastChild.textContent=FORM[ink].n;
+      el.lastChild.textContent=inkWord(ink);
       [...el.children].forEach((c,i)=>c.classList.toggle('chosen',i===s.pick));return true;
     }
     if(!s.wheel)return false;
@@ -4367,19 +4394,25 @@ const padManager=(()=>{
     return true;
   }
 
-  function navigation(s,pressed,x,y,held){
+  /* a long page has no button to walk to at the end, so the other stick scrolls it */
+  function scroll(inside,y,dt){
+    let box=null,big=0;
+    for(const o of [inside,...inside.querySelectorAll('*')])if(o.scrollHeight>o.clientHeight+4&&o.clientWidth*o.clientHeight>big&&/auto|scroll/.test(getComputedStyle(o).overflowY)){box=o;big=o.clientWidth*o.clientHeight}
+    box?.scrollBy(0,y*dt*1100);
+  }
+  function navigation(s,pressed,x,y,held,y2,dt){
     const inside=sheetOpen() ? $('rxDialog'):fieldBook.open?fieldBook:$('set').hidden===false?$('set'):[...document.querySelectorAll('.veil')].reverse().find(el=>!el.hidden&&el.getClientRects().length);
     if(!inside)return;
-    if(pressed(1)||pressed(9)&&sheetOpen()){
+    if(pressed(1)||pressed(9)&&(sheetOpen()||fieldBook.open||setFrom)){
       if(sheetOpen())closeSheet();
       else if(fieldBook.open)fieldBook.close();
       else if(setFrom)closeSet();else if(shopFrom)closeShop();else if(sub){if(!lobby.esc())closeSub()}
-      else if(S.mode==='pause')pause(false);
+      else if(S.mode==='pause'&&inside===$('over'))pause(false);
       else if(S.mode==='pick'&&S.test)closeUps();
       return;
     }
     if(pressed(9)){
-      if(S.mode==='pause'&&!setFrom)pause(false);
+      if(S.mode==='pause'&&inside===$('over'))pause(false);
       else if(S.mode==='menu'&&inside===$('start'))$('play').click();
       return;
     }
@@ -4390,6 +4423,9 @@ const padManager=(()=>{
       else inside.querySelector('button:not([hidden],[disabled])')?.focus();
       return;
     }
+    /* the page for trying the sticks must not walk away under them */
+    if(sheetOpen()&&modalName==='controller'&&pageTab==='Sticks')x=y=y2=0;
+    if(abs(y2)>.2)scroll(inside,y2,dt);
     const h=(held(15)?1:0)-(held(14)?1:0),v=(held(13)?1:0)-(held(12)?1:0);
     const dx=h||(!v&&abs(x)>.53&&abs(x)>abs(y)?sign(x):0);
     const dy=v||(!dx&&abs(y)>.53?sign(y):0);
@@ -4417,43 +4453,48 @@ const padManager=(()=>{
     if(!best)best=items[(items.indexOf(cur)+(dx+dy)+items.length)%items.length];
     best.focus();best.scrollIntoView({block:'nearest'});
   }
-  function release(s){
+  /* let go of everything this pad holds. gone: it is unplugged, or drives someone else now */
+  function release(s,gone){
     if(s.wheel){s.wheel=false;if(slotWheel===s){slotWheel=null;$('rxWheel').hidden=true}}
     if(!s.user?.P)return;
     as(s.user,()=>{
       for(const a of s.held){if(HELD.has(a))me.keys[a]=false;if(a==='hit')me.keys.hold=me.keys.auto=false}
-      s.held.clear();s.alt=s.special=false;
+      s.held.clear();s.alt=false;
       if(s.walk){me.keys.left=me.keys.right=me.keys.down=false;me.stick.x=me.stick.y=0;me.keys.ax=1;s.walk=false}
       if(s.pen){if(me.sketch){penUp();endSketch()}me.pen=false;s.pen=false}
-      me.rxPadAim=false;
+      if(gone)me.rxPadAim=false;
     });
   }
-  function playInput(s,g,dt,pressed,held,mx,my,x,y){
+  function playInput(s,dt,pressed,held,mx,my,x,y){
     const k=me.keys,btn=a=>cfg.map[a]!==null&&held(cfg.map[a]),edge=a=>cfg.map[a]!==null&&pressed(cfg.map[a]);
     const stopWalk=()=>{if(s.walk){k.left=k.right=k.down=false;me.stick.x=me.stick.y=0;k.ax=1;s.walk=false}};
     const hold=(a,on)=>{
       if(on&&!s.held.has(a)){s.held.add(a);press(a)}
       if(!on&&s.held.delete(a))k[a]=false;
     };
-    if(s.pen&&!me.sketch){s.pen=false;me.pen=false}
+    /* time ran out while drawing */
+    if(s.pen&&!me.sketch){s.pen=me.pen=false;mute(s);return}
     if(!me.sketch&&edge('draw')&&beginSketch()){
       release(s);s.pen=me.pen=true;me.rxPadAim=true;
       const fallenPlayer=fallen()?.P;
-      me.mouse.wx=fallenPlayer?fallenPlayer.x:P.x+P.f*16;me.mouse.wy=fallenPlayer?fallenPlayer.y-76:P.y-55;
-      return;
+      s.px=fallenPlayer?fallenPlayer.x:P.x+P.f*16;s.py=fallenPlayer?fallenPlayer.y-76:P.y-55;
+      me.mouse.wx=s.px;me.mouse.wy=s.py;return;
     }
-    if(s.pen&&me.sketch){
+    if(s.pen){
+      /* the pencil stays with the pad, even if the mouse is bumped */
+      me.rxPadAim=true;me.mouse.wx=s.px;me.mouse.wy=s.py;
       if(edge('draw')||pressed(0)||pressed(1)){
-        penUp();if(pressed(1)&&!net.role&&!POUR[me.sketch.mat])me.sketch.st=[];
-        endSketch();me.pen=s.pen=false;return;
+        /* a guest's lines are already on the other side, so B only finishes there */
+        penUp();if(pressed(1)&&!edge('draw')&&net.role!=='guest'&&!POUR[me.sketch.mat])me.sketch.st=[];
+        endSketch();me.pen=s.pen=false;mute(s);return;
       }
       const speed=dt*cfg.pen*5.75*(btn('focus')?.35:1);
-      me.mouse.wx=clamp(me.mouse.wx+x*speed,max(XL+4,(12-OX)/Z),min(XR-4,(W-12-OX)/Z));
-      me.mouse.wy=clamp(me.mouse.wy+y*speed,max(TOP+4,(12-OY)/Z),min(FLOOR-4,(H-12-OY)/Z));
+      me.mouse.wx=s.px=clamp(s.px+x*speed,max(XL+4,(12-OX)/Z),min(XR-4,(W-12-OX)/Z));
+      me.mouse.wy=s.py=clamp(s.py+y*speed,max(TOP+4,(12-OY)/Z),min(FLOOR-4,(H-12-OY)/Z));
       if(btn('hit')&&!me.sketch.on)penDown();else if(btn('hit'))penMove();else if(me.sketch.on)penUp();
       return;
     }
-    if(me.sketch)return;
+    if(me.sketch){stopWalk();return}
     if(held(8)&&S.test&&(pressed(13)||pressed(12))){
       release(s);s.mod=true;
       if(lesson)beginLesson(pressed(13)?lesson.i:(lesson.i+1)%lessons.length);
@@ -4461,84 +4502,108 @@ const padManager=(()=>{
       return;
     }
     if(s.mod){if(!held(8))s.mod=false;return}
-    if(held(8)&&!s.wheel)release(s);
     if(wheel(s,held(8),x,y))return;
     if(abs(mx)>.05||abs(my)>.2||btn('down')){
-      s.walk=true;k.left=mx<-.08;k.right=mx>.08;k.down=my>.56||btn('down');k.ax=max(.12,abs(mx));me.stick.x=mx;me.stick.y=my;
+      s.walk=true;k.left=mx<-.08;k.right=mx>.08;k.down=my>.56&&my>abs(mx)*.8||btn('down');k.ax=max(.12,abs(mx));me.stick.x=mx;me.stick.y=my;
     }else stopWalk();
+    if(cfg.invert)y=-y;
     if(hypot(x,y)>.12){
       const a=atan2(y,x);
       if(!me.rxPadAim||s.theta===undefined)s.theta=a;
       else s.theta+=atan2(sin(a-s.theta),cos(a-s.theta))*(1-Math.exp(-dt*cfg.turn*.42));
-      me.rxPadAim=true;me.mouse.wx=P.x+cos(s.theta)*310;me.mouse.wy=P.y-49+sin(s.theta)*310;
-    }else if(me.rxPadAim){
-      if(abs(mx)>.25)s.theta=mx<0?Math.PI:0;
-      me.mouse.wx=P.x+cos(s.theta??0)*310;me.mouse.wy=P.y-49+sin(s.theta??0)*310;
-    }
+      me.rxPadAim=true;
+    }else if(!me.rxPadAim&&!me.touch&&s.used){
+      /* before the aim stick is touched, aim ahead and not at where the mouse was left */
+      s.theta=P.f<0?Math.PI:0;me.rxPadAim=true;
+    }else if(me.rxPadAim&&abs(mx)>.25)s.theta=mx<0?Math.PI:0;
+    if(me.rxPadAim){me.mouse.wx=P.x+cos(s.theta??0)*310;me.mouse.wy=P.y-49+sin(s.theta??0)*310}
     for(const [a,d] of [['prev',-1],['next',1]])if(edge(a)){
       const f=INKS[(INKS.indexOf(me.sel)+d+11)%11];
       if(cfg.direct)chooseInk(f,true);else setInk(f)
     }
     if(edge('morph'))become(me.sel);
+    if(edge('melt'))puddle();
     if(edge('drop')){if(cfg.map.alt===null&&P.form&&!P.item)s.alt=true;else drop()}
     if(!btn('drop'))s.alt=false;
-    if(edge('grab')){
-      if(cfg.map.special===null&&P.form&&!P.item){s.special=true;callSpecial()}
-      else grab();
-    }
-    const useSp=btn('special')||s.special&&btn('grab');
+    /* the same as the grab key: grab, throw or special move, whichever fits */
+    if(edge('grab'))grab();
     if(edge('special'))callSpecial();
-    if(s.wasSpecial&&!useSp)letGo();
-    s.wasSpecial=useSp;if(!btn('grab'))s.special=false;
+    const sling=btn('grab')||btn('special');if(s.sling&&!sling)letGo();s.sling=sling;
     if(edge('swap')&&usable('swap'))swapHands();if(edge('rub')&&usable('rub'))rubFoe();
     for(const a of ['guard','jump','focus','dash'])hold(a,btn(a));
-    hold('alt',btn('alt')||s.alt);
+    hold('alt',!!P.form&&btn('alt')||s.alt);
     if(edge('hit')){s.held.add('hit');k.hitq=.2;k.hold=true;k.auto=cfg.repeat}
     else if(!btn('hit')&&s.held.delete('hit'))k.hold=k.auto=false;
   }
-  function step(dt){
-    let devices=[];
-    try{devices=[...navigator.getGamepads?.()||[]].filter(q=>q?.connected&&q.buttons.length>9)}catch{}
-    for(const [idx,s] of states)if(!devices.some(g=>g.index===idx)){release(s);states.delete(idx)}
-    if(!devices.length)active=false;
-    if(!sheetOpen()||modalName!=='controller')listening='';
-    else meter(devices[0]);
-    const first=devices[0]?.index;
-    for(const g of devices.slice(0,2)){
-      if(!shared()&&g.index!==first)continue;
-      let s=states.get(g.index);if(!s){s={old:[],held:new Set(),wait:0};states.set(g.index,s)}
-      s.wait-=dt;
-      const prev=s.old,buttons=Array.from(g.buttons,b=>!!b?.pressed||b?.value>.45);
-      const held=i=>!!buttons[i],pressed=i=>!!buttons[i]&&!prev[i];s.old=buttons;
-      const [mx,my]=stick(g,cfg.swap?2:0,cfg.move),[x,y]=stick(g,cfg.swap?0:2,cfg.aim);
-      if(buttons.some(Boolean)||hypot(mx,my)>.17||hypot(x,y)>.17){active=true;system=g.id||''}
-      const user=shared()&&(devices.length===1||g.index!==first)?players[1]:you;
-      if(s.user!==user){release(s);s.user=user}
-      if(sheetOpen()&&modalName==='controller'&&listening){
-        if(pressed(9)||pressed(8)){listening='';showTab();continue}
-        const i=valid.find(pressed);if(i!==undefined)remap(listening,i);
-        continue;
-      }
-      if(S.mode==='pick'&&shared()&&!S.test&&!sheetOpen()&&!fieldBook.open){
-        as(user,()=>{
-          const way=pressed(14)?-1:pressed(15)?1:0,n=me.offered.length;
-          if(way&&n){me.at=(me.at+way+n)%n;showRows()}
-          if(pressed(0))choose(me.offered[me.at||0]);
-        });continue;
-      }
-      if(S.mode!=='play'||fieldBook.open||sheetOpen()||net.hold){
-        if(s.played){release(s);s.played=false}
-        if(g.index===first)navigation(s,pressed,mx,my,held);
-        continue;
-      }
-      if(pressed(9)){release(s);pause(true);continue}
-      if(!s.played){s.played=true;s.nav=''}
-      as(user,()=>playInput(s,g,dt,pressed,held,mx,my,x,cfg.invert?-y:y))
+  /* a button that did something in a menu or finished a drawing does nothing more until it is let go */
+  const mute=s=>s.old.forEach((on,i)=>{if(on)s.muted.add(i)});
+  /* cards for two on one screen: each pad points in its own row */
+  function pickCard(s,pressed,held,mx){
+    const n=me.offered.length;if(!n||me.picked)return;
+    const way=held(14)||held(12)||mx<-.53?-1:held(15)||held(13)||mx>.53?1:0,mark=()=>{if(me===you)rowOf().querySelectorAll('button')[me.at]?.focus()};
+    if(!way)s.nav='';
+    else if(s.nav!==way||s.wait<=0){s.wait=s.nav===way?.135:.35;s.nav=way;me.at=((me.at||0)+way+n)%n;showRows();mark()}
+    if(!pressed(0))return;
+    if(me===you&&!rowOf().contains(document.activeElement))mark();else choose(me.offered[me.at||0]);
+  }
+  /* who drives whom, with two on one screen. A pad keeps its player when the other one is plugged in or out */
+  function seat(pads){
+    for(const i of [...seats.keys()])if(!pads.some(g=>g.index===i))seats.delete(i);
+    for(const g of pads)if(!seats.has(g.index)){
+      const taken=[...seats.values()],no=pads.length===1?1:[0,1].find(n=>!taken.includes(n));
+      if(no!==undefined)seats.set(g.index,no);
     }
   }
-  for(const type of ['keydown','pointerdown'])addEventListener(type,()=>{active=false;you.rxPadAim=false},{capture:true});
+  const down=g=>Array.from(g.buttons,b=>!!b?.pressed||b?.value>.45);
+  function step(dt){
+    let pads=[];
+    try{pads=[...navigator.getGamepads?.()||[]].filter(q=>q?.connected&&q.buttons.length>9)}catch{}
+    for(const [idx,s] of states)if(!pads.some(g=>g.index===idx)){release(s,true);states.delete(idx)}
+    if(!pads.length)active=false;
+    for(const g of pads){
+      let s=states.get(g.index);if(!s){s={old:[],now:[],held:new Set(),muted:new Set(),stale:new Set(),wait:0};states.set(g.index,s)}
+      s.wait-=dt;s.now=down(g);s.move=stick(g,cfg.swap?2:0,cfg.move);s.aim=stick(g,cfg.swap?0:2,cfg.aim);
+      s.used=s.now.some(Boolean)||hypot(...s.move)>.17||hypot(...s.aim)>.17;
+    }
+    /* alone, the pad you touch is the one that counts */
+    if(!pads.some(g=>g.index===lead))lead=pads[0]?.index??null;
+    if(!states.get(lead)?.used)lead=pads.find(g=>states.get(g.index).used)?.index??lead;
+    if(shared())seat(pads);
+    if(!sheetOpen()||modalName!=='controller')listening='';
+    else meter(pads.find(g=>g.index===lead));
+    for(const g of pads){const s=states.get(g.index),user=players[shared()?seats.get(g.index):g.index===lead?0:-1];if(s.user!==user){release(s,true);s.user=user}}
+    for(const g of pads){
+      const s=states.get(g.index),prev=s.old,now=s.now,user=s.user;
+      s.old=now;for(const q of [s.muted,s.stale])for(const i of q)if(!now[i])q.delete(i);
+      if(!user)continue;
+      const raw=i=>!!now[i]&&!s.stale.has(i),held=i=>!!now[i]&&!s.muted.has(i),pressed=i=>held(i)&&!prev[i],[x,y]=s.aim;let [mx,my]=s.move;
+      if(now.some((on,i)=>on&&!prev[i]))audio();
+      const playing=S.mode==='play'&&!fieldBook.open&&!sheetOpen()&&!net.hold;
+      if(s.used){
+        system=g.id||'';if(user===you||!playing)active=true;
+        if(!playing)document.body.classList.add('rxPadOn');
+      }
+      if(playing){
+        if(pressed(9)){release(s);pause(true);continue}
+        s.played=true;s.nav='';
+        as(user,()=>playInput(s,dt,pressed,held,mx,my,x,y));continue;
+      }
+      /* the run you were on must not walk through the cards */
+      if(s.played){release(s);s.played=false;s.still=true;s.stale=new Set(now.keys());for(const i of s.stale)if(!now[i])s.stale.delete(i)}
+      if(s.still&&hypot(mx,my)>.2)mx=my=0;else s.still=false;
+      if(sheetOpen()&&modalName==='controller'&&listening){
+        if(pressed(9)||pressed(8)){const k=listening;listening='';showTab(k)}
+        else{const i=valid.find(pressed);if(i!==undefined)remap(listening,i)}
+      }else if(S.mode==='pick'&&shared()&&!S.test&&!sheetOpen()&&!fieldBook.open)as(user,()=>pickCard(s,pressed,raw,mx));
+      else navigation(s,pressed,mx,my,raw,y,dt);
+      mute(s);
+    }
+  }
+  for(const type of ['keydown','pointerdown'])addEventListener(type,()=>{active=false;you.rxPadAim=false;document.body.classList.remove('rxPadOn')},{capture:true});
   addEventListener('blur',()=>{for(const s of states.values())release(s)});
-  return {step,using:()=>active,name,inkName,choosing:()=>!!slotWheel,open(){pageTab='Buttons';listening='';showTab()}};
+  /* with something in your hands the shared button drops that first */
+  const called=k=>name(k)+(k==='alt'&&cfg.map.alt===null&&you.P.item?' twice':'');
+  return {step,using:()=>active,name:called,inkName,hint,choosing:()=>!!slotWheel,open(){pageTab='Buttons';listening='';showTab()}};
 })();
 
 /* Try combos: small practice scenes use the very same damage, drawing and form paths
@@ -4696,7 +4761,7 @@ function setUpCombos(){
   $('rxDialog').addEventListener('cancel',e=>{e.preventDefault();closeSheet()});
   $('rxDialog').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeSheet()}});
   $('rxDialog').addEventListener('keyup',e=>e.stopPropagation());
-  $('rxPadOpen').onclick=()=>padManager.open?.();
+  $('rxPadOpen').onclick=()=>padManager.open?.();$('rxPadOpen').parentNode.hidden=!padManager.open;
   if(shared())$('coopA').hidden=true;
   document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&e.target===cv)you.rxPadAim=false});
 }
