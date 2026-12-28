@@ -29,6 +29,7 @@ header button:focus-visible{outline-color:var(--desk)}
 #stat{margin-left:auto;font:400 22px/1 "Londrina Solid",Impact,sans-serif;display:flex;gap:16px;white-space:nowrap}
 main{position:relative;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#fps{position:absolute;right:84px;top:calc(10px + var(--tb,0px));z-index:6;padding:4px 9px;border-radius:7px;background:#1a1830c9;color:#fff;font-weight:700;font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums;pointer-events:none}.touch #fps{right:10px}.touch.land #fps{top:calc(66px + var(--tb,0px))}
 #hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:8px;padding:9px 16px;text-align:center;pointer-events:none}
 #hint:empty{display:none}
 .veil{position:absolute;inset:0;display:grid;place-items:safe center;padding:16px;overflow:auto}
@@ -305,6 +306,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
 <main>
   <canvas id="c" aria-label="Game arena"></canvas>
   <div id="hint" role="status"></div>
+  <div id="fps" aria-hidden="true" hidden></div>
   <div id="tbar" role="group" aria-label="Test mode"><select id="tkind" aria-label="Enemy to add"><option value="dummy">Training dummy</option><option value="grunt">Stickman</option><option value="thief">Thief</option><option value="suit">Gunman</option><option value="brute">Brute</option><option value="eraser">Eraser</option><option value="cut">Cut-out</option><option value="spray">Spray can</option><option value="rubber">Boss: giant eraser</option><option value="copy">Boss: copycat</option><option value="anim">Boss: animator</option><option value="rough">Rough copy</option><option value="map">Bigger canvas</option><option value="tw-leak">Twist: leaky ceiling</option><option value="tw-dark">Twist: lights out</option><option value="tw-ice">Twist: ice sheet</option><option value="tw-gone">Twist: missing panels</option><option value="tw-small">Twist: shrunk</option></select><button id="tdummy">Add<span class="key" data-t=" ({add})"></span></button><button id="tfight" aria-pressed="false">Fight back<span class="key" data-t=" ({fight})"></span></button><button id="tfree" aria-pressed="true" title="Unlimited health, stamina and ink">Unlimited<span class="key" data-t=" ({free})"></span></button><button id="tups">Upgrades<span class="key" data-t=" ({ups})"></span></button><button id="tclear">Clear all<span class="key" data-t=" ({clear})"></span></button><button id="texit">Exit</button></div>
   <div id="slots" role="group" aria-label="Saved drawings"><button data-slot="0"><canvas width="88" height="88"></canvas><span data-t="{slot0}"></span></button><button data-slot="1"><canvas width="88" height="88"></canvas><span data-t="{slot1}"></span></button><button data-slot="2"><canvas width="88" height="88"></canvas><span data-t="{slot2}"></span></button></div>
   <div class="veil" id="start"><div class="sheet">
@@ -360,7 +362,7 @@ body.home #start{padding:20px 30px 30px 20px;place-items:stretch}
   <div class="veil" id="set" role="dialog" aria-labelledby="st" tabindex="-1" hidden><div class="card">
     <div><h2 id="st">Settings</h2><p>Changes save as you make them.</p></div>
     <section>
-      <div class="wide opts"><label>Volume<input type="range" id="vol" min="0" max="100" step="5"><output id="volo" for="vol"></output></label><label><input type="checkbox" id="shk">Screen shake</label><label class="tonly"><input type="checkbox" id="lft">Stick on the right</label></div>
+      <div class="wide opts"><label>Volume<input type="range" id="vol" min="0" max="100" step="5"><output id="volo" for="vol"></output></label><label><input type="checkbox" id="shk">Screen shake</label><label><input type="checkbox" id="hz">120 Hz or higher (off: 60)</label><label><input type="checkbox" id="fpc">Show fps</label><label class="tonly"><input type="checkbox" id="lft">Stick on the right</label></div>
       <div id="kl" class="konly"></div><div id="kr" class="konly"></div><div id="ki" class="wide konly"></div>
     </section>
     <div class="foot"><p id="kmsg" class="konly" role="status"></p><button class="go alt konly" id="kreset">Reset keys</button><button class="go" id="sdone">Done</button></div></div></div>
@@ -685,10 +687,10 @@ const ACTS=[
 const ALLACTS=ACTS.flatMap(g=>g[2]),actName=id=>ALLACTS.find(a=>a[0]===id)[1],defBinds=()=>Object.fromEntries(ALLACTS.map(a=>[a[0],a[2].split(' ')]));
 /* difficulty: 0 very easy, 1 easy, 2 normal, 3 hard. by() picks the number for the one in play; a short list means the harder ones share its last number */
 const LEVELS=[['Very easy','Enemies have 20% less health and hit 20% softer. Stronger cards, more ink and more healing.'],['Easy','Full-strength enemies, and less ink and healing than on Very easy.'],['Normal','Enemies have 5% more health and hit 20% harder, and you heal less between waves.'],['Hard','Enemies have 15% more health and hit 40% harder, and you heal least between waves.']],by=(...a)=>a[min(opts.diff,a.length-1)];
-let opts={vol:100,shake:true,lefty:false,diff:1},binds=defBinds(),KEY={},layout=null,hear=null,setFrom=null;
+let opts={vol:100,shake:true,lefty:false,diff:1,fast:true,fps:false},binds=defBinds(),KEY={},layout=null,hear=null,setFrom=null;
 /* keys the browser or the system needs */
 const NOKEY=/^(Escape|Control|Alt|Meta|OS|ContextMenu|F\d+$|PrintScreen|Unidentified|$)/;
-try{const o=JSON.parse(localStorage.getItem('stolen-pencil-settings'));if(o){if(o.vol>=0&&o.vol<=100)opts.vol=+o.vol;opts.shake=o.shake!==false;opts.lefty=o.lefty===true;if(LEVELS[o.diff])opts.diff=o.diff;
+try{const o=JSON.parse(localStorage.getItem('stolen-pencil-settings'));if(o){if(o.vol>=0&&o.vol<=100)opts.vol=+o.vol;opts.shake=o.shake!==false;opts.lefty=o.lefty===true;opts.fast=o.fast!==false;opts.fps=o.fps===true;if(LEVELS[o.diff])opts.diff=o.diff;
   /* X was the second saved drawing before Block took it */
   if(o.binds&&!o.binds.guard&&o.binds.slot1?.[0]==='KeyX')o.binds.slot1=Object.values(o.binds).flat().includes('KeyN')?o.binds.slot1.slice(1):['KeyN',...o.binds.slot1.slice(1)];
   /* Q was the draw key before the second attack took it */
@@ -739,7 +741,7 @@ function hearKey(e){
   if(was)binds[was]=binds[was].filter(k=>k!==c);
   binds[id][i]=c;applyKeys();saveOpts();done(was&&usable(was)?`${label(c)} moved from ${actName(was)} to ${actName(id)}.${binds[was].length?'':` ${actName(was)} has no key now.`}`:`${actName(id)} is now ${label(c)}.`);
 }
-function openSet(from){setFrom=from;$(from).hidden=true;$('set').hidden=false;hear=null;$('vol').value=opts.vol;$('volo').textContent=opts.vol;$('shk').checked=opts.shake;$('lft').checked=opts.lefty;drawKeys();kmsg(KTIP);$('set').scrollTop=0;$('set').focus()}
+function openSet(from){setFrom=from;$(from).hidden=true;$('set').hidden=false;hear=null;$('vol').value=opts.vol;$('volo').textContent=opts.vol;$('shk').checked=opts.shake;$('lft').checked=opts.lefty;$('hz').checked=opts.fast;$('fpc').checked=opts.fps;drawKeys();kmsg(KTIP);$('set').scrollTop=0;$('set').focus()}
 function closeSet(){if(!setFrom)return;hear=null;$('set').hidden=true;$(setFrom).hidden=false;$(setFrom==='start'?'setA':'setB').focus();setFrom=null}
 
 /* ---------- start screen ---------- */
@@ -2570,9 +2572,12 @@ function hud(){
   const h=max(0,Math.ceil(P.hp)),i=floor(me.ink/me.INKMAX*100);put('hpn',h);put('inkn',floor(me.ink/14+.001));$('inkm').classList.toggle('off',!!P.form||!canDraw());put('inkl',P.form?FORM[P.form].n+' form':me.pencil.by===P?'Ink':canDraw()?'Spare ink':'Pencil lost');put('morphb',P.form&&P.form===me.sel?'Undo':'Morph');put('wave',S.test?'Test mode':(prestige?`P${prestige} `:'')+'Wave '+max(1,wave));put('score',S.test?'':score.toLocaleString());put('hint',kt(hintText()));
   put('fon',floor(me.stam));$('fobar').style.transform=`scaleX(${me.stam/me.STMAX})`;$('fobar').classList.toggle('low',me.stam<dashCost());$('fobar').parentNode.classList.toggle('tired',me.tired>real);$('hpbar').style.transform=`scaleX(${h/P.mh})`;$('inkbar').style.transform=`scaleX(${canDraw()||P.form?i/100:0})`;
 }
-let last=0;
+let last=0,due=0,fpsN=0,fpsT=0;
+/* with the fast setting off, skip screen refreshes so 60 of them a second are drawn, whatever the screen runs at */
+function tooSoon(t){const T=1000/60;if(t<due-2&&due-t<T*2)return true;due=t<=due||t-due>T?t+T:due+T;return false}
+function countFps(t){if($('fps').hidden===opts.fps){$('fps').hidden=!opts.fps;$('fps').textContent='';fpsN=0;fpsT=t}if(!opts.fps)return;fpsN++;const d=t-fpsT;if(d<500)return;if(d<2000)$('fps').textContent=Math.round((fpsN-1)*1000/d)+' fps';fpsN=1;fpsT=t}
 function frame(t){
-  requestAnimationFrame(frame);const dt=min(.05,(t-last)/1000||0);last=t;if(fieldBook.open)return;real+=dt;
+  requestAnimationFrame(frame);if(!opts.fast&&tooSoon(t))return;countFps(t);const dt=min(.05,(t-last)/1000||0);last=t;if(fieldBook.open)return;real+=dt;
   camera();
   each(()=>{if(me.holdSlot&&real-me.holdSlot.t>.45){const i=me.holdSlot.i;me.holdSlot=null;saveSlot(i)}});
   if(S.mode==='play'||S.mode==='over'){
@@ -3112,6 +3117,8 @@ $('vol').addEventListener('change',()=>{audio();snd('pop')});
 $('shk').addEventListener('change',()=>{opts.shake=$('shk').checked;saveOpts()});
 const showDiff=()=>{for(const b of document.querySelectorAll('[data-diff]'))b.setAttribute('aria-pressed',+b.dataset.diff===opts.diff);$('dfp').textContent=LEVELS[opts.diff][1]};
 for(const b of document.querySelectorAll('[data-diff]'))b.addEventListener('click',()=>{opts.diff=+b.dataset.diff;showDiff();saveOpts()});showDiff();
+$('hz').addEventListener('change',()=>{opts.fast=$('hz').checked;saveOpts()});
+$('fpc').addEventListener('change',()=>{opts.fps=$('fpc').checked;saveOpts()});
 $('lft').addEventListener('change',()=>{opts.lefty=$('lft').checked;saveOpts();place()});
 $('kreset').addEventListener('click',()=>{hear=null;binds=defBinds();applyKeys();saveOpts();drawKeys();kmsg('All keys are back to normal.')});
 $('shd').addEventListener('click',closeShop);$('shopA').addEventListener('click',()=>openShop('start'));$('shopB').addEventListener('click',()=>openShop('over'));
