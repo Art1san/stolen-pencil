@@ -182,8 +182,8 @@ group('7 friends and drawings',async T=>{
     'sprays':Object.fromEntries(['sand','water','fire','oil','lava','acid','ice'].map(k=>[k,`I('become("${k}")');ptr("pointermove",960,F-46);key('KeyQ');step(40);key('KeyQ',0);I('endForm()')`])),
     'poured ink':Object.fromEntries(['sand','water','oil','powder','ice','fire','lava','acid'].map(k=>[k,`I('setInk("${k}")');pen([[[-40,0],[40,0],[-40,4]]],900,F-60);I('setInk("solid")')`]))};
   for(const[what,list]of Object.entries(near)){const hurt=[];for(const[k,how]of Object.entries(list)){await run(`fresh();put(a,850);put(b,900);I('clearPowder()');a.ink=a.INKMAX;step(1);${how};step(80);0`);const h=await run('b.P.mh-b.P.hp');if(h>0)hurt.push(k+' -'+Math.round(h*10)/10)}
-    /* not decided yet: fire, lava and acid burn whoever stands in them, friends too */
-    const open=hurt.filter(x=>/^(fire|lava|acid) /.test(x)),rest=hurt.filter(x=>!open.includes(x));if(open.length)T.note('burning ink still hurts a friend, '+what+': '+open.join(', '));T.ok('a friend cannot hurt you with '+what,!rest.length,rest)}
+    /* agreed: fire, lava and acid burn whoever stands in them, friends too */
+    const burns=x=>/^(fire|lava|acid) /.test(x),rest=hurt.filter(x=>!burns(x));T.ok('apart from burning ink, a friend cannot hurt you with '+what,!rest.length,rest);if(what==='poured ink')T.ok('burning ink hurts a friend too',hurt.filter(burns).length===3,hurt)}
   /* drawings */
   await run('fresh();put(a,300);put(b,1100);window.w=blade(b);g.second("drop");step(60);put(a,w.x-30);step(1);tap("KeyE");step(2)');T.ok('the first picks up a drawing the second dropped',await run('a.P.item===w&&w.held===a.P'));
   await run('window.e=add("brute",a.P.x+300,F,{dummy:true});ptr("pointermove",e.x,F-60);put(b,a.P.x+150);b.P.hp=b.P.mh;tap("KeyE");step(60)');T.ok('and throws it: through the friend, into the enemy',await run('!a.P.item&&e.hp<e.mh&&b.P.hp===b.P.mh'),await run('[!!a.P.item,e.hp,e.mh,b.P.hp]'));
@@ -212,7 +212,7 @@ group('8 starting again',async T=>{
 
 /* each group prints its lines when it is done */
 let bad=0,done=0;const todo=groups.filter(x=>x.name.includes(only)),t0=Date.now();
-const work=async()=>{for(let x;x=todo.shift();){const lines=[],T={pages:[],held:0,note(x){lines.push('open   '+x)},ok(what,yes,more=''){done++;if(!yes)bad++;lines.push([yes?'ok    ':'FAILED',what,...(yes?[]:[JSON.stringify(more)])].join(' '))}};
+const work=async()=>{for(let x;x=todo.shift();){const lines=[],T={pages:[],held:0,ok(what,yes,more=''){done++;if(!yes)bad++;lines.push([yes?'ok    ':'FAILED',what,...(yes?[]:[JSON.stringify(more)])].join(' '))}};
   try{await x.fn(T);const e=[];for(const p of T.pages)e.push(...p.errors,...await p.run('__fight.errors'));T.ok('no page errors',!e.length,e.slice(0,3))}catch(e){T.ok('the group ran to its end',false,[String(e.message||e).slice(0,600),...T.pages.flatMap(p=>p.errors)])}
   for(const p of T.pages)await p.close();while(T.held-->0)leave();console.log('--- '+x.name+'\n'+lines.join('\n'))}};
 await Promise.all([work(),work(),work()]);
