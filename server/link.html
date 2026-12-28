@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stolen Pencil: link test</title>
+<style>
+body{margin:0;min-height:100vh;box-sizing:border-box;padding:24px;background:#ffc917;color:#1a1830;font:18px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:720px;margin:auto;background:#fff;border:3px solid #1a1830;border-radius:12px;padding:20px 24px 24px}
+h1{margin:0 0 6px;font-size:30px}form,.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+button,input{font:700 18px/1 inherit;font-family:inherit;padding:14px 18px;border:3px solid #1a1830;border-radius:10px;background:#1f4fff;color:#fff}
+input{background:#fff;color:#1a1830;width:9em;text-transform:uppercase;letter-spacing:.12em}button:focus-visible,input:focus-visible{outline:4px solid #9333d6;outline-offset:2px}
+#code{font-size:44px;font-weight:700;letter-spacing:.14em}#say{min-height:1.4em;font-weight:700}
+canvas{display:block;width:100%;height:300px;border:3px solid #1a1830;border-radius:10px;touch-action:none;background:#f3f2fb}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Link test</h1><p>Open this page in two windows. Make a code in one and type it in the other.</p>
+<div class="row" id="pick"><button id="make">Make a code</button><form id="join" style="margin:0"><input id="in" aria-label="Friend code" placeholder="Code" autocomplete="off" autocapitalize="characters" maxlength="9"><button>Join</button></form></div>
+<div id="code"></div><p id="say" role="status"></p>
+<div id="play" hidden><p>Move your pointer over the box. Your friend sees your dot.</p><canvas id="c"></canvas><p id="ping"></p></div>
+</main><script src="link.js"></script><script>
+{
+const $=i=>document.getElementById(i),h=location.hostname,near=/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h);
+/* only two computers far apart need a public service that tells each its own address */
+const ice=near?[]:[{urls:'stun:stun.cloudflare.com:3478'}];
+const SAY={waiting:'Waiting for your friend. Give them this code.',linking:'Linking...',linked:'Linked! The two windows now talk directly.',lost:'The link was lost.',closed:'Closed.',failed:'Could not link.'},WHY={blocked:'Could not link. One of the networks blocks direct links.',server:'Could not reach the server. Is it still running?',closed:'That code is closed.'};
+const ERR={'no such code':'No game has that code. Check the letters.',full:'Someone already joined with that code.','slow down':'Too many tries. Wait a minute.',busy:'The server is full.'};
+let link,mine=null,other=null,sent=0,back=0,ms=[],seq=0;const at=new Map();
+const fresh=()=>link=makeLink({ice,onState:(s,why)=>{$('say').textContent=WHY[why]||SAY[s]||s;$('play').hidden=s!=='linked';if(s!=='waiting'&&s!=='linking')$('code').textContent='';if(s==='lost'||s==='failed')$('pick').hidden=false},
+  onFast:d=>{if(d.p!==undefined){link.fast({b:d.p});if(d.x!==undefined)other=[d.x,d.y]}else if(d.b!==undefined&&at.has(d.b)){back++;ms.push(performance.now()-at.get(d.b));at.delete(d.b);if(ms.length>40)ms.shift()}}});
+const trying=async fn=>{$('pick').hidden=true;$('say').textContent='';other=null;sent=back=0;ms=[];at.clear();try{await fn(fresh())}catch(e){$('pick').hidden=false;$('say').textContent=ERR[e.message]||'Could not reach the server. Is it still running?'}};
+$('make').onclick=()=>trying(async l=>{$('code').textContent=await l.host()});
+$('join').onsubmit=e=>{e.preventDefault();if($('in').value.trim())trying(l=>l.join($('in').value))};
+const c=$('c'),g=c.getContext('2d');c.onpointermove=e=>{const r=c.getBoundingClientRect();mine=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+setInterval(()=>{if(link?.state!=='linked')return;const p=++seq;at.set(p,performance.now());sent++;link.fast(mine?{p,x:mine[0],y:mine[1]}:{p});if(at.size>60)at.delete(at.keys().next().value);
+  c.width=c.clientWidth;c.height=c.clientHeight;for(const [d,col] of [[mine,'#1f4fff'],[other,'#9333d6']])if(d){g.beginPath();g.arc(d[0]*c.width,d[1]*c.height,12,0,7);g.fillStyle=col;g.fill()}
+  if(ms.length&&seq%15===0)$('ping').textContent=`There and back: ${Math.round([...ms].sort((a,b)=>a-b)[ms.length>>1])} ms. Lost: ${Math.max(0,Math.round(100*(1-(back+at.size)/sent)))}%`},33);
+}
+</script></body></html>
